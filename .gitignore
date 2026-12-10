@@ -1,0 +1,14 @@
+# gerados pelos builds
+_netlify/
+_artifact/
+curriculo/_artifact_en/
+banners/_banner_*.html
+# arquivos de produção pesados do demo reel
+reel/
+# fotos pessoais (a original tem outra pessoa)
+foto/
+# rascunhos
+linkedin_ai_first.md
+videos_para_youtube.md
+.netlify/
+__pycache__/

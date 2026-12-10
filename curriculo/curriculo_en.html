@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Resume - Vitor Augusto</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=block">
+<style>
+@page { size: A4; margin: 0; }
+:root { --ink:#111827; --ink-2:#4B5563; --ink-3:#8A919E; --line:#E8E6E1; --bg:#F6F4F0;
+  --orange:#F26A1B; --orange-s:#FFF1E6; --green:#0E9F6E; --green-s:#E7F6EF; --blue:#2E5BFF; --blue-s:#ECF0FF; --violet:#7A5AF8; --violet-s:#F1EDFF; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: "Figtree", Arial, sans-serif; color: var(--ink); font-size: 9.6pt; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 210mm; height: 297mm; display: grid; grid-template-rows: auto 1fr; overflow: hidden; }
+header { padding: 13mm 14mm 7mm; position: relative; }
+header::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2.2mm; background: linear-gradient(90deg, var(--orange), var(--green) 38%, var(--blue) 70%, var(--violet)); }
+.mark { display: inline-grid; grid-template-columns: repeat(2, 2.4mm); gap: .8mm; vertical-align: middle; margin-right: 3mm; transform: translateY(-1.2mm); }
+.mark i { width: 2.4mm; height: 2.4mm; border-radius: 50%; }
+h1 { font-size: 27pt; font-weight: 800; letter-spacing: -.03em; line-height: 1; margin: 0; }
+.role { font-size: 11.5pt; font-weight: 600; color: var(--ink-2); margin: 2.2mm 0 3.2mm; }
+.contact { display: flex; flex-wrap: wrap; gap: 1.2mm 5mm; font-size: 8.6pt; color: var(--ink-2); }
+.contact a { color: var(--ink); text-decoration: none; font-weight: 600; }
+.contact span b { color: var(--ink-3); font-weight: 600; margin-right: 1.2mm; }
+.cols { display: grid; grid-template-columns: 1fr 66mm; min-height: 0; }
+main { padding: 7mm 8mm 10mm 14mm; }
+aside { background: var(--bg); padding: 7mm 12mm 10mm 7mm; }
+h2 { font-size: 8.2pt; font-weight: 800; text-transform: uppercase; letter-spacing: .14em; margin: 0 0 2.6mm; display: flex; align-items: center; gap: 2mm; }
+h2::before { content: ""; width: 2.2mm; height: 2.2mm; border-radius: 50%; background: var(--c, var(--ink)); }
+section + section { margin-top: 5.2mm; }
+.summary { margin: 0; color: var(--ink-2); font-size: 9.9pt; }
+.job { position: relative; padding-left: 4.6mm; margin-bottom: 4.2mm; }
+.job::before { content: ""; position: absolute; left: .6mm; top: 1.6mm; bottom: 0; width: .45mm; background: var(--line); }
+.job::after { content: ""; position: absolute; left: 0; top: 1.1mm; width: 1.7mm; height: 1.7mm; border-radius: 50%; background: var(--c); }
+.co { display: flex; justify-content: space-between; align-items: baseline; gap: 3mm; }
+.co b { font-size: 11pt; font-weight: 800; }
+.co span, .pos span { color: var(--ink-3); font-size: 8.2pt; white-space: nowrap; font-weight: 600; }
+.co-sub { color: var(--ink-3); font-size: 8.3pt; margin: .3mm 0 1.6mm; }
+.pos { display: flex; justify-content: space-between; align-items: baseline; gap: 3mm; margin-top: 2.2mm; }
+.pos b { font-size: 9.4pt; font-weight: 700; }
+ul { margin: .8mm 0 0; padding-left: 3.6mm; }
+li { margin: 0 0 1.2mm; color: var(--ink-2); }
+li::marker { color: var(--ink-3); }
+li b { color: var(--ink); font-weight: 700; }
+.pf { display: inline-flex; align-items: baseline; gap: 2.4mm; margin: 0 0 3.4mm; padding: 1.6mm 3.2mm; border-radius: 99px; background: var(--ink); color: #fff; text-decoration: none; font-size: 8.8pt; }
+.pf b { font-weight: 800; } .pf span { color: #C9CDD4; } .pf u { text-decoration: none; color: #fff; font-weight: 600; }
+.num { display: grid; grid-template-columns: 17mm 1fr; gap: 2.5mm; align-items: center; padding: 2.3mm 0; border-top: .3mm solid var(--line); }
+.num:first-of-type { border-top: 0; padding-top: 0; }
+.num b { font-size: 15pt; font-weight: 800; letter-spacing: -.03em; line-height: 1; color: var(--c); }
+.num span { font-size: 8.1pt; color: var(--ink-2); line-height: 1.3; }
+.sk { margin-bottom: 3mm; }
+.sk h3 { font-size: 8.4pt; font-weight: 700; margin: 0 0 1.4mm; color: var(--c); }
+.chips { display: flex; flex-wrap: wrap; gap: 1.2mm; }
+.chips span { font-size: 7.8pt; font-weight: 600; padding: .7mm 2.2mm; border-radius: 99px; background: var(--s); color: var(--ink); }
+.tools { font-size: 8.2pt; color: var(--ink-2); margin: 0; line-height: 1.55; }
+.bottom { display: grid; grid-template-columns: 1.4fr 1fr; gap: 6mm; margin-top: 5.2mm; }
+.bottom section + section { margin-top: 0; }
+.langs div { display: flex; justify-content: space-between; border-bottom: .3mm solid var(--line); padding: .9mm 0; }
+.langs div b { font-weight: 700; font-size: 9pt; } .langs div span { color: var(--ink-2); font-size: 8.4pt; }
+.edu b { display: block; font-size: 9.2pt; font-weight: 700; }
+.edu span { display: block; color: var(--ink-2); font-size: 8.4pt; }
+.edu small { display: block; color: var(--ink-3); font-size: 8.1pt; font-weight: 600; margin-top: .4mm; }
+</style></head>
+<body><div class="page">
+<header>
+  <h1><span class="mark"><i style="background:var(--orange)"></i><i style="background:var(--green)"></i><i style="background:var(--blue)"></i><i style="background:var(--violet)"></i></span>Vitor Augusto</h1>
+  <p class="role">Marketing AI &amp; Automation · AI agents, content pipelines, generative AI</p>
+  <a class="pf" href="https://vitor-augusto.netlify.app"><b>Portfolio ↗</b><span>videos, live demos and case studies</span><u>vitor-augusto.netlify.app</u></a>
+  <div class="contact">
+    <span>São Carlos, Brazil</span>
+    <a href="mailto:vitorgbs@hotmail.com">vitorgbs@hotmail.com</a>
+    <a href="https://wa.me/5516981456737">+55 16 98145-6737</a>
+    <a href="https://www.linkedin.com/in/vitor-augusto-7a34b2143/">linkedin.com/in/vitor-augusto-7a34b2143</a>
+  </div>
+</header>
+<div class="cols">
+  <main>
+    <section><h2>Summary</h2><p class="summary">I build AI tools and agents that take the manual work out of B2B marketing: video production, webinars and sales demos. 6 years in design, motion and growth, 5 of them at Cobli (B2B fleet SaaS), on the team that grew the company more than tenfold.</p></section>
+    <section><h2>Experience</h2><div class="job" style="--c:var(--orange)"><div class="co"><b>Cobli</b><span>Aug 2021 – present</span></div><div class="co-sub">B2B fleet management SaaS · remote</div><div class="pos"><b>Senior Designer</b><span>Oct 2025 – present</span></div><ul><li><b>Video production from 3 days to 38 minutes</b> per first cut: built an AI pipeline with a Python editing engine, from request in Notion to delivery in Drive. 20+ projects in 6 weeks.</li><li><b>20 of 28 webinar tasks</b> now start from an AI draft: turned the monthly webinar into a playbook an agent runs across 7 teams, with a UTM per creative and a dashboard down to MQL.</li><li><b>1,611 sessions since May 2026, 55% returning:</b> built the sales demo copilot reps use in live meetings (React/TypeScript).</li><li>Wrote the rules and checks the AI agents follow, so output ships on brand.</li></ul><div class="pos"><b>Motion Designer</b><span>Jan 2023 – Nov 2025</span></div><ul><li>Video ads for Meta and Google, product feature videos and customer cases, from storyboard to delivery.</li><li>Built templates and scripts that cut creative production time.</li></ul><div class="pos"><b>Junior Motion Designer</b><span>Aug 2021 – Jan 2023</span></div></div><div class="job" style="--c:var(--violet)"><div class="co"><b>Performma Online</b><span>Jul 2020 – Aug 2021</span></div><div class="co-sub">Digital marketing agency · São Carlos, Brazil</div><div class="pos"><b>Junior Graphic Designer</b><span>Apr 2021 – Aug 2021</span></div><ul><li>Ads, landing pages and launch key visuals, optimized with campaign data.</li></ul><div class="pos"><b>Graphic Design Intern</b><span>Jul 2020 – Apr 2021</span></div></div></section>
+    <div class="bottom">
+      <section><h2>Education</h2><div class="edu"><b>B.A. in Graphic Design</b><span>São Paulo State University (Unesp), Bauru</span><small>2018 – 2023</small></div></section>
+      <section><h2>Languages</h2><div class="langs"><div><b>Portuguese</b><span>native</span></div><div><b>English</b><span>fluent</span></div></div></section>
+    </div>
+  </main>
+  <aside>
+    <section style="--c:var(--orange)"><h2>By the numbers</h2><div class="num" style="--c:var(--orange)"><b>38 min</b><span>from request to first cut of a video (was 3 days)</span></div><div class="num" style="--c:var(--green)"><b>20/28</b><span>webinar tasks that start with an AI draft</span></div><div class="num" style="--c:var(--blue)"><b>1,611</b><span>sales copilot sessions since May 2026, 55% returning</span></div><div class="num" style="--c:var(--violet)"><b>10x+</b><span>Cobli's growth since 2021, as part of the team</span></div></section>
+    <section><h2>Skills</h2><div class="sk" style="--c:var(--blue);--s:var(--blue-s)"><h3>AI &amp; automation</h3><div class="chips"><span>AI agents</span><span>Marketing automation</span><span>Content pipelines</span><span>Generative AI</span><span>Internal tools</span></div></div><div class="sk" style="--c:var(--green);--s:var(--green-s)"><h3>Growth</h3><div class="chips"><span>Performance creatives</span><span>Landing pages</span><span>A/B testing</span><span>Email nurturing</span><span>Funnel to MQL</span></div></div><div class="sk" style="--c:var(--orange);--s:var(--orange-s)"><h3>Design</h3><div class="chips"><span>Motion design</span><span>Video editing</span><span>2D animation</span><span>Art direction</span></div></div></section>
+    <section><h2>Tools</h2><p class="tools">Claude Code · Python · TypeScript · React · HubSpot · Notion · Slack · Kling · Gemini · ElevenLabs · HeyGen · After Effects · Premiere · Figma</p></section>
+  </aside>
+</div>
+</div></body></html>
