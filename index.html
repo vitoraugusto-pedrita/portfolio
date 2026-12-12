@@ -88,6 +88,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .mark { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; letter-spacing: -.02em; text-decoration: none; }
 .mark-dots { display: grid; grid-template-columns: 8px 8px; gap: 3px; }
 .mark-dots i { width: 8px; height: 8px; border-radius: 50%; }
+.mark .av { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; display: block; box-shadow: 0 0 0 2px #fff, 0 2px 8px -2px rgba(17,24,39,.25); }
 .nav { display: flex; gap: 24px; margin-left: auto; }
 .nav a { text-decoration: none; font-size: 15px; font-weight: 500; color: var(--ink-2); }
 .nav a:hover { color: var(--ink); }
@@ -96,7 +97,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .lang button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
 .top .btn { height: 40px; font-size: 14px; }
 @media (max-width: 760px) { .nav { display: none; } .lang { margin-left: auto; } }
-@media (max-width: 480px) { .top .btn .lbl { display: none; } .top .btn { padding: 0 12px; } .top .wrap { gap: 8px; } .mark { white-space: nowrap; font-size: 17px; } }
+@media (max-width: 480px) { .top .btn .lbl { display: none; } .top .btn { padding: 0 12px; } .top .wrap { gap: 8px; } .mark { white-space: nowrap; font-size: 17px; gap: 8px; } .top .mark-dots { display: none; } .mark .av { width: 30px; height: 30px; } }
 
 /* ---------- hero ---------- */
 .hero { padding-block: 56px 24px; }
@@ -499,6 +500,7 @@ h3 { font-size: 22px; letter-spacing: -.015em; line-height: 1.2; margin: 0 0 6px
 .tools { display: flex; flex-wrap: wrap; gap: 8px; }
 .tools .badge { height: 36px; padding: 0 14px; font-size: 14px; }
 .story { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+.me-photo { display: block; width: 168px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 20px; margin: 0 0 20px; box-shadow: 0 18px 40px -24px rgba(17,24,39,.4); }
 .story p { margin: 0 0 14px; color: var(--ink-2); font-size: 18px; max-width: 54ch; }
 .tl { display: grid; gap: 10px; }
 .tl .card { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; padding: 16px 18px; }
@@ -897,7 +899,7 @@ html.choosing body { overflow: hidden; }
 <header class="top">
   <div class="wrap">
     <a class="mark" href="#" data-home aria-label="Vitor Augusto">
-      <span class="mark-dots" aria-hidden="true"><i style="background:var(--orange)"></i><i style="background:var(--green)"></i><i style="background:var(--blue)"></i><i style="background:var(--violet)"></i></span>
+      <span class="mark-dots" aria-hidden="true"><i style="background:var(--orange)"></i><i style="background:var(--green)"></i><i style="background:var(--blue)"></i><i style="background:var(--violet)"></i></span><img class="av" src="img/vitor-avatar.webp" width="34" height="34" alt="">
       Vitor Augusto
     </a>
     <nav class="nav" aria-label="Seções">
@@ -1025,6 +1027,7 @@ html.choosing body { overflow: hidden; }
       <h2 class="sec-title rv" style="margin-bottom:28px"><span lang="pt">Sobre mim</span><span lang="en">About me</span></h2>
       <div class="block story rv">
         <div>
+          <img class="me-photo" src="img/vitor.webp" width="168" height="210" loading="lazy" alt="Vitor Augusto">
           <p class="kicker"><span lang="pt">Por que eu automatizo</span><span lang="en">Why I automate</span></p>
           <p lang="pt">Comecei no design gráfico de performance e virei motion designer na Cobli. Eu fazia as mesmas animações toda semana, então aprendi a escrever scripts para o After Effects e o Premiere e montei meus próprios presets.</p><p lang="pt">Com IA, fazer à mão a parte repetitiva deixou de fazer sentido. Com contexto suficiente, ela chega no resultado que eu chegaria. Isso libera meu tempo para estratégia, conversas com vendas e projetos novos.</p>
           <p lang="en">I started in performance graphic design and became a motion designer at Cobli. I was making the same animations every week, so I learned to script After Effects and Premiere and built my own presets.</p><p lang="en">With AI, doing the repetitive part by hand stopped making sense. With enough context, it gets the result I would. That frees my time for strategy, sales conversations and new projects.</p>
@@ -1339,7 +1342,7 @@ html.choosing body { overflow: hidden; }
 <!-- ======================= ESCOLHA DO FORMATO ======================= -->
 <div id="chooser" class="chooser" hidden>
   <div class="ch-top">
-    <span class="mark"><span class="mark-dots" aria-hidden="true"><i style="background:var(--orange)"></i><i style="background:var(--green)"></i><i style="background:var(--blue)"></i><i style="background:var(--violet)"></i></span>Vitor Augusto</span>
+    <span class="mark"><span class="mark-dots" aria-hidden="true"><i style="background:var(--orange)"></i><i style="background:var(--green)"></i><i style="background:var(--blue)"></i><i style="background:var(--violet)"></i></span><img class="av" src="img/vitor-avatar.webp" width="34" height="34" alt="">Vitor Augusto</span>
     <span class="lang" role="group" aria-label="Idioma / Language">
       <button type="button" data-set-lang="pt" aria-pressed="false">PT</button>
       <button type="button" data-set-lang="en" aria-pressed="true">EN</button>

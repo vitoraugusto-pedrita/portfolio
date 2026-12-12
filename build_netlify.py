@@ -33,6 +33,7 @@ shutil.copy(HERE / "na-pista-demo.html", OUT / "na-pista-demo.html")
 from PIL import Image
 Image.open(HERE / "banners" / "banner_portfolio_en.png").convert("RGB").resize((1200, 675), Image.LANCZOS).save(OUT / "thumb.jpg", quality=88)
 shutil.copytree(HERE / "copiloto", OUT / "copiloto")
+shutil.copytree(HERE / "img", OUT / "img")
 (OUT / "v").mkdir()
 for f in (HERE / "v").iterdir():
     if f.suffix in (".mp4", ".jpg"):
