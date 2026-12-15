@@ -1,0 +1,23 @@
+[
+  {
+    "severidade": "alta",
+    "item": "idiomas",
+    "pagina": "index.html",
+    "problema": "Conteúdo em ['en', 'pt'] na mesma URL, trocado por CSS, sem hreflang.",
+    "por_que": "O Google lê a página num idioma só e tende a ignorar o texto escondido. Uma URL por idioma, ligadas por hreflang, deixa cada versão aparecer para o seu público."
+  },
+  {
+    "severidade": "alta",
+    "item": "rotas-hash",
+    "pagina": "index.html",
+    "problema": "6 páginas abertas por # sem URL própria: #copiloto, #jogo, #medir, #motor, #napista, #webinars.",
+    "por_que": "O Google ignora tudo depois do #. Para ele essas páginas não existem: nenhuma delas pode aparecer sozinha numa busca."
+  },
+  {
+    "severidade": "media",
+    "item": "h1",
+    "pagina": "index.html",
+    "problema": "7 títulos h1 na página (ideal 1).",
+    "por_que": "O h1 é o principal sinal de \"do que esta página trata\". Vários diluem o sinal."
+  }
+]

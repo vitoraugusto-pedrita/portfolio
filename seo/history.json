@@ -1,0 +1,36 @@
+[
+  {
+    "data": "2026-12-15T18:44:30+00:00",
+    "rodada": "Antes (main)",
+    "commit": "7870802",
+    "problemas_alta": 3,
+    "problemas_media": 7,
+    "problemas_baixa": 0,
+    "paginas_indexaveis": 1,
+    "urls_no_sitemap": 0,
+    "problemas_total": 10,
+    "lh_seo": 100,
+    "lh_performance": 90,
+    "lh_acessibilidade": 91,
+    "lh_boas_praticas": 100,
+    "lcp_s": 2.88,
+    "fcp_s": 2.88
+  },
+  {
+    "data": "2026-12-15T18:44:44+00:00",
+    "rodada": "Fase 1 (PR 1)",
+    "commit": "a7b8f9e",
+    "problemas_alta": 2,
+    "problemas_media": 1,
+    "problemas_baixa": 0,
+    "paginas_indexaveis": 1,
+    "urls_no_sitemap": 1,
+    "problemas_total": 3,
+    "lh_seo": 100,
+    "lh_performance": 86,
+    "lh_acessibilidade": 91,
+    "lh_boas_praticas": 100,
+    "lcp_s": 2.82,
+    "fcp_s": 2.82
+  }
+]
