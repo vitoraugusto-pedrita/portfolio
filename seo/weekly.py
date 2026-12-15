@@ -8,6 +8,7 @@ O painel lê esses dois arquivos. A tarefa semanal roda este script, propõe as 
 num PR e explica cada uma.
 """
 import json
+import os
 import shutil
 import socket
 import subprocess
@@ -45,7 +46,6 @@ def lighthouse(folder):
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     out = Path("/tmp/seo-lh.json")
     env = {"CHROME_PATH": CHROME} if Path(CHROME).exists() else {}
-    import os
     try:
         subprocess.run([str(lh), f"http://127.0.0.1:{port}/", "--quiet", "--output=json", f"--output-path={out}",
                         "--chrome-flags=--headless --no-sandbox",
@@ -80,6 +80,15 @@ def run(label=None, build=True):
     }
     row["problemas_total"] = row["problemas_alta"] + row["problemas_media"] + row["problemas_baixa"]
     row.update(lighthouse(OUT) or {})
+    # Search Console (só com a conta de serviço configurada; ver seo/gsc.py)
+    if os.environ.get("GSC_SERVICE_ACCOUNT_JSON"):
+        try:
+            import gsc
+            g = gsc.summary(7)
+            row.update({k: v for k, v in g.items() if k.startswith("gsc_")})
+            (ROOT / "seo" / "gsc.json").write_text(json.dumps(g, ensure_ascii=False, indent=2) + "\n")
+        except Exception as e:  # sem dados não trava a rodada
+            print(f"Search Console indisponível: {e}", file=sys.stderr)
     hist = json.loads(HIST.read_text()) if HIST.exists() else []
     hist.append(row)
     HIST.write_text(json.dumps(hist, ensure_ascii=False, indent=2) + "\n")
