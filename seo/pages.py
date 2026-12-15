@@ -150,7 +150,7 @@ def make(src, lang, view, site, person, verification):
               "author": {"@type": "Person", "name": person["name"], "url": person["url"]}}
     head = (
         '<base href="/">\n'
-        f'<meta name="google-site-verification" content="{verification}">\n'
+        + "".join(f'<meta name="google-site-verification" content="{v}">\n' for v in verification) +
         f'<link rel="canonical" href="{url}">\n'
         f'<link rel="alternate" hreflang="en" href="{site}{path("en", view)}">\n'
         f'<link rel="alternate" hreflang="pt-BR" href="{site}{path("pt", view)}">\n'
