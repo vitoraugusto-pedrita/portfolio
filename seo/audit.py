@@ -32,12 +32,20 @@ class Page(HTMLParser):
         self.jsonld = []
         self.lang_blocks = {}  # lang -> quantos elementos marcados com aquele idioma
         self._stack = []
+        self._open = []  # pilha de (tag, escondido?) para saber o que está visível
         self._in = None
         self._buf = []
         self._a = None
 
+    VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
+
+    def hidden(self):
+        return any(h for _, h in self._open)
+
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag not in self.VOID:
+            self._open.append((tag, "hidden" in a))
         if a.get("lang") and tag != "html":
             self.lang_blocks[a["lang"]] = self.lang_blocks.get(a["lang"], 0) + 1
         if tag == "html":
@@ -53,18 +61,23 @@ class Page(HTMLParser):
         elif tag in ("title", "h1") or (tag == "script" and a.get("type") == "application/ld+json"):
             self._in, self._buf = (tag if tag != "script" else "jsonld"), []
             self._h1lang = a.get("lang")
+            self._h1hidden = self.hidden()
         elif tag == "a":
             self._a = [a.get("href", ""), [], a.get("aria-label"), a.get("title")]
         if tag == "svg" and self._a is not None:
             self._stack.append("svg")
 
     def handle_endtag(self, tag):
+        for i in range(len(self._open) - 1, -1, -1):
+            if self._open[i][0] == tag:
+                del self._open[i:]
+                break
         if self._in and tag in ("title", "h1", "script"):
             text = " ".join("".join(self._buf).split())
             if self._in == "title":
                 self.title = text
             elif self._in == "h1":
-                self.h1.append((text, self._h1lang))
+                self.h1.append((text, self._h1lang, self._h1hidden))
             elif self._in == "jsonld":
                 self.jsonld.append("".join(self._buf))
             self._in = None
@@ -111,6 +124,9 @@ def audit_page(rel, html):
     if len(canon) != 1:
         add("media", "canonical", f"{len(canon)} links canonical (deveria ser 1).",
             "O canonical diz ao Google qual é o endereço oficial da página e evita duplicatas.")
+    elif rel and SITE + "/" + rel.removesuffix("index.html") != canon[0]:
+        add("media", "canonical", f"canonical aponta para {canon[0]}, não para a própria página.",
+            "Se o canonical aponta para outra página, o Google entende que esta é uma cópia e não a mostra.")
     if not p.lang:
         add("media", "lang", "<html> sem atributo lang.", "Ajuda o Google a saber para quem mostrar a página.")
     hreflang = [h for _, _, h in p.links if h]
@@ -121,9 +137,9 @@ def audit_page(rel, html):
             "Uma URL por idioma, ligadas por hreflang, deixa cada versão aparecer para o seu público.")
 
     # estrutura do conteúdo
-    h1_visible = [t for t, lang in p.h1 if lang in (None, p.lang)]
+    h1_visible = [t for t, lang, hid in p.h1 if not hid and (lang is None or (p.lang or "").startswith(lang))]
     if len(h1_visible) != 1:
-        add("media", "h1", f"{len(h1_visible)} títulos h1 na página (ideal 1).",
+        add("media", "h1", f"{len(h1_visible)} títulos h1 visíveis na página (ideal 1).",
             "O h1 é o principal sinal de \"do que esta página trata\". Vários diluem o sinal.")
     hash_pages = sorted({h for h, *_ in p.anchors if re.fullmatch(r"#[a-z][\w-]+", h or "")})
     sections = set(re.findall(r'id="([\w-]+)"', html))
@@ -178,8 +194,8 @@ def audit_site(folder):
         site("media", "sitemap", "Sem sitemap.xml.", "O sitemap é a lista de páginas que você quer no Google.")
     else:
         locs = re.findall(r"<loc>(.*?)</loc>", sm.read_text())
-        listed = {l.removeprefix(SITE).lstrip("/") or "index.html" for l in locs}
-        listed = {l + "index.html" if l.endswith("/") else l for l in listed}
+        listed = {l.removeprefix(SITE).lstrip("/") for l in locs}
+        listed = {l + "index.html" if (l.endswith("/") or not l) else l for l in listed}
         missing = [r for r in pages if r not in listed]
         if missing:
             site("baixa", "sitemap", f"Páginas fora do sitemap: {missing}", "Página fora do sitemap demora mais a ser achada.")

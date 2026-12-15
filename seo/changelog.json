@@ -1,8 +1,106 @@
 [
-  {"data": "2026-12-15", "pr": "1", "status": "em revisão", "item": "description e og:title", "mudanca": "O build parou de injetar uma segunda description, og:title e og:description.", "por_que": "Com duas descrições o Google escolhe uma sem avisar, e a prévia do link pode sair com o texto errado."},
-  {"data": "2026-12-15", "pr": "1", "status": "em revisão", "item": "canonical", "mudanca": "Link canonical apontando para https://vitor-augusto.netlify.app/.", "por_que": "Diz ao Google qual é o endereço oficial da página e evita que versões com outros endereços contem como duplicatas."},
-  {"data": "2026-12-15", "pr": "1", "status": "em revisão", "item": "dados estruturados", "mudanca": "Bloco JSON-LD do tipo Person: nome, cargo, Cobli, LinkedIn, foto e temas.", "por_que": "Diz explicitamente ao Google e aos assistentes de IA quem é a pessoa do site, o que ajuda na busca pelo seu nome."},
-  {"data": "2026-12-15", "pr": "1", "status": "em revisão", "item": "robots.txt", "mudanca": "robots.txt na raiz, apontando o sitemap e deixando os demos embutidos fora do índice.", "por_que": "É o primeiro arquivo que o robô do Google lê: diz o que ele pode visitar e onde está a lista de páginas."},
-  {"data": "2026-12-15", "pr": "1", "status": "em revisão", "item": "sitemap.xml", "mudanca": "sitemap.xml gerado no build com as páginas do site.", "por_que": "É a lista de páginas que você quer no Google. Página fora dela demora mais a ser encontrada."},
-  {"data": "2026-12-15", "pr": "1", "status": "em revisão", "item": "auditoria", "mudanca": "seo/audit.py e seo/weekly.py: auditoria técnica e rodada semanal com histórico.", "por_que": "Mede o site do mesmo jeito toda semana, para saber se cada correção fez diferença."}
+  {
+    "data": "2026-12-15",
+    "pr": "1",
+    "status": "em revisão",
+    "item": "description e og:title",
+    "mudanca": "O build parou de injetar uma segunda description, og:title e og:description.",
+    "por_que": "Com duas descrições o Google escolhe uma sem avisar, e a prévia do link pode sair com o texto errado."
+  },
+  {
+    "data": "2026-12-15",
+    "pr": "1",
+    "status": "em revisão",
+    "item": "canonical",
+    "mudanca": "Link canonical apontando para https://vitor-augusto.netlify.app/.",
+    "por_que": "Diz ao Google qual é o endereço oficial da página e evita que versões com outros endereços contem como duplicatas."
+  },
+  {
+    "data": "2026-12-15",
+    "pr": "1",
+    "status": "em revisão",
+    "item": "dados estruturados",
+    "mudanca": "Bloco JSON-LD do tipo Person: nome, cargo, Cobli, LinkedIn, foto e temas.",
+    "por_que": "Diz explicitamente ao Google e aos assistentes de IA quem é a pessoa do site, o que ajuda na busca pelo seu nome."
+  },
+  {
+    "data": "2026-12-15",
+    "pr": "1",
+    "status": "em revisão",
+    "item": "robots.txt",
+    "mudanca": "robots.txt na raiz, apontando o sitemap e deixando os demos embutidos fora do índice.",
+    "por_que": "É o primeiro arquivo que o robô do Google lê: diz o que ele pode visitar e onde está a lista de páginas."
+  },
+  {
+    "data": "2026-12-15",
+    "pr": "1",
+    "status": "em revisão",
+    "item": "sitemap.xml",
+    "mudanca": "sitemap.xml gerado no build com as páginas do site.",
+    "por_que": "É a lista de páginas que você quer no Google. Página fora dela demora mais a ser encontrada."
+  },
+  {
+    "data": "2026-12-15",
+    "pr": "1",
+    "status": "em revisão",
+    "item": "auditoria",
+    "mudanca": "seo/audit.py e seo/weekly.py: auditoria técnica e rodada semanal com histórico.",
+    "por_que": "Mede o site do mesmo jeito toda semana, para saber se cada correção fez diferença."
+  },
+  {
+    "data": "2026-12-15",
+    "pr": "1",
+    "status": "em revisão",
+    "item": "uma página por case",
+    "mudanca": "Cada case ganhou endereço próprio (/cases/copiloto/, /cases/motor/...), com título e descrição próprios. Os links do site apontam para esses endereços.",
+    "por_que": "O Google ignora tudo depois do #. Antes os cases não existiam para ele; agora cada um pode aparecer sozinho numa busca."
+  },
+  {
+    "data": "2026-12-15",
+    "pr": "1",
+    "status": "em revisão",
+    "item": "versão em português",
+    "mudanca": "Versão em /pt/ com o texto só em português, ligada à versão em inglês por hreflang. O botão PT/EN troca de endereço.",
+    "por_que": "O português estava escondido por CSS e o Google lia o site como inglês. Agora quem pesquisa em português pode encontrar o site."
+  },
+  {
+    "data": "2026-12-15",
+    "pr": "1",
+    "status": "em revisão",
+    "item": "um h1 por página",
+    "mudanca": "Cada página já vem com a sua view visível no HTML e as outras escondidas, então o Google vê um título principal só.",
+    "por_que": "O h1 é o principal sinal de \"do que esta página trata\"; vários diluem o sinal."
+  },
+  {
+    "data": "2026-12-15",
+    "pr": "1",
+    "status": "em revisão",
+    "item": "sitemap com idiomas",
+    "mudanca": "O sitemap lista as 12 páginas, cada uma com o par no outro idioma.",
+    "por_que": "Ajuda o Google a achar todas as páginas e a entender quais são traduções."
+  },
+  {
+    "data": "2026-12-15",
+    "pr": "1",
+    "status": "em revisão",
+    "item": "verificação do Search Console",
+    "mudanca": "Tag google-site-verification em todas as páginas.",
+    "por_que": "Prova ao Google que o site é seu e libera os dados de busca: cliques, impressões e termos."
+  },
+  {
+    "data": "2026-12-15",
+    "pr": "1",
+    "status": "em revisão",
+    "item": "contraste do texto cinza",
+    "mudanca": "O cinza mais claro do site passou de #8A919E para #6B7280.",
+    "por_que": "Texto com pouco contraste é difícil de ler e conta contra o site no Lighthouse. Acessibilidade foi de 91 para 100."
+  },
+  {
+    "data": "2026-12-15",
+    "pr": "1",
+    "status": "em revisão",
+    "item": "botão de contato",
+    "mudanca": "aria-label no botão Falar comigo, que no celular mostra só o ícone.",
+    "por_que": "Sem texto, leitor de tela e Google não sabem para onde o link leva."
+  }
 ]

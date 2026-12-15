@@ -18,5 +18,10 @@ Sai com código 1 quando há problema de severidade alta, para poder travar um b
 python seo/weekly.py --label "2026-12-21"
 ```
 
-Próximas camadas: uma página por case e uma versão por idioma (`/pt/`), o Claude lendo o
-conteúdo e abrindo um PR explicado toda semana, e os dados do Google Search Console.
+`pages.py` gera, a partir do `index.html`, uma página por idioma e por case (`/`, `/pt/`,
+`/cases/<case>/`, `/pt/cases/<case>/`), cada uma com título, descrição, canonical e hreflang.
+`changelog.json` registra cada correção de SEO com o porquê; o painel mostra esse histórico.
+
+A rodada semanal é uma tarefa agendada no projeto do Claude (sem API paga): roda `weekly.py`,
+abre um PR com as correções explicadas e atualiza o painel. Próximo passo: dados do Google
+Search Console (variável `GSC_SERVICE_ACCOUNT_JSON`).
