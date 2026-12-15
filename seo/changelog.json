@@ -1,0 +1,8 @@
+[
+  {"data": "2026-12-15", "pr": "1", "status": "em revisão", "item": "description e og:title", "mudanca": "O build parou de injetar uma segunda description, og:title e og:description.", "por_que": "Com duas descrições o Google escolhe uma sem avisar, e a prévia do link pode sair com o texto errado."},
+  {"data": "2026-12-15", "pr": "1", "status": "em revisão", "item": "canonical", "mudanca": "Link canonical apontando para https://vitor-augusto.netlify.app/.", "por_que": "Diz ao Google qual é o endereço oficial da página e evita que versões com outros endereços contem como duplicatas."},
+  {"data": "2026-12-15", "pr": "1", "status": "em revisão", "item": "dados estruturados", "mudanca": "Bloco JSON-LD do tipo Person: nome, cargo, Cobli, LinkedIn, foto e temas.", "por_que": "Diz explicitamente ao Google e aos assistentes de IA quem é a pessoa do site, o que ajuda na busca pelo seu nome."},
+  {"data": "2026-12-15", "pr": "1", "status": "em revisão", "item": "robots.txt", "mudanca": "robots.txt na raiz, apontando o sitemap e deixando os demos embutidos fora do índice.", "por_que": "É o primeiro arquivo que o robô do Google lê: diz o que ele pode visitar e onde está a lista de páginas."},
+  {"data": "2026-12-15", "pr": "1", "status": "em revisão", "item": "sitemap.xml", "mudanca": "sitemap.xml gerado no build com as páginas do site.", "por_que": "É a lista de páginas que você quer no Google. Página fora dela demora mais a ser encontrada."},
+  {"data": "2026-12-15", "pr": "1", "status": "em revisão", "item": "auditoria", "mudanca": "seo/audit.py e seo/weekly.py: auditoria técnica e rodada semanal com histórico.", "por_que": "Mede o site do mesmo jeito toda semana, para saber se cada correção fez diferença."}
+]
