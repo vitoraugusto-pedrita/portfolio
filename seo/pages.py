@@ -17,7 +17,7 @@ from html import escape
 from html.parser import HTMLParser
 
 LANGS = {"en": {"html": "en", "prefix": ""}, "pt": {"html": "pt-BR", "prefix": "/pt"}}
-CASES = ["medir", "motor", "copiloto", "webinars", "napista"]
+CASES = ["medir", "motor", "copiloto", "webinars", "napista", "seo"]
 
 META = {
     "home": {
@@ -49,6 +49,12 @@ META = {
                "I run our monthly B2B webinar and turned the process into a playbook that an AI agent executes."),
         "pt": ("Webinars com agente de IA · Vitor Augusto",
                "Coordeno o webinar mensal B2B e transformei o processo num playbook que um agente de IA executa."),
+    },
+    "seo": {
+        "en": ("SEO agent: the site on Google, week by week · Vitor Augusto",
+               "An AI agent audits this portfolio every week, fixes what it can and explains each change: from 1 to 12 indexable pages."),
+        "pt": ("Agente de SEO: o site no Google · Vitor Augusto",
+               "Um agente de IA audita este portfolio toda semana, corrige o que pode e explica cada mudança: de 1 para 12 páginas indexáveis."),
     },
     "napista": {
         "en": ("Na Pista: driver training game · Vitor Augusto",
@@ -150,7 +156,7 @@ def make(src, lang, view, site, person, verification):
               "author": {"@type": "Person", "name": person["name"], "url": person["url"]}}
     head = (
         '<base href="/">\n'
-        f'<meta name="google-site-verification" content="{verification}">\n'
+        + "".join(f'<meta name="google-site-verification" content="{v}">\n' for v in verification) +
         f'<link rel="canonical" href="{url}">\n'
         f'<link rel="alternate" hreflang="en" href="{site}{path("en", view)}">\n'
         f'<link rel="alternate" hreflang="pt-BR" href="{site}{path("pt", view)}">\n'

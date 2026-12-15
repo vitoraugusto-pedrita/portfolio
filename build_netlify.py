@@ -34,8 +34,10 @@ person = {
     "sameAs": ["https://www.linkedin.com/in/vitor-augusto-7a34b2143/"],
     "knowsAbout": ["Marketing automation", "AI agents", "Generative AI", "Motion design", "B2B marketing"],
 }
-# verificação de propriedade do Google Search Console (código público, não é segredo)
-VERIFICATION = "8c4Nw3GEdIR9G8TBUxp1qzmlmuu54AMVBip7gYqNIR0"
+# verificação de propriedade do Google Search Console (códigos públicos, não são segredo):
+# o primeiro é da conta Google do dono do site; o segundo é da conta de serviço do agente de SEO,
+# que se verifica sozinha porque o Search Console não deixa adicionar conta de serviço como usuário.
+VERIFICATION = ["8c4Nw3GEdIR9G8TBUxp1qzmlmuu54AMVBip7gYqNIR0", "iPVR-5QUDugi0nQJ0pAEmmrk9WQJmeUKslPiOMvwYL8"]
 for lang in pages.LANGS:
     for view in ["home"] + pages.CASES:
         f = OUT / pages.out_file(lang, view)
