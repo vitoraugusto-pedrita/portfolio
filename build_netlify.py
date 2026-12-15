@@ -16,13 +16,30 @@ if OUT.exists():
 OUT.mkdir()
 
 s = (HERE / "index.html").read_text(encoding="utf-8")
+# SEO: o index.html já traz title, description, og:title e og:description (fonte única desses textos).
+# Aqui só entra o que precisa do endereço absoluto do site: canonical, og:image, og:url e dados estruturados.
+# Antes este script injetava uma segunda description e um segundo og:title, e o Google escolhia um dos dois.
+import json
+for tag in ('name="description"', 'property="og:title"', 'property="og:description"'):
+    assert s.count(tag) == 1, f"esperava exatamente um {tag} no index.html"
+person = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Vitor Augusto",
+    "jobTitle": "Senior Designer · Marketing AI & Automation",
+    "worksFor": {"@type": "Organization", "name": "Cobli"},
+    "url": f"{SITE}/",
+    "image": f"{SITE}/img/vitor.webp",
+    "sameAs": ["https://www.linkedin.com/in/vitor-augusto-7a34b2143/"],
+    "knowsAbout": ["Marketing automation", "AI agents", "Generative AI", "Motion design", "B2B marketing"],
+}
 og = (
-    f'<meta name="description" content="Vitor Augusto · Marketing AI & Automation. AI agents, content pipelines and generative AI for B2B marketing.">\n'
-    f'<meta property="og:title" content="Vitor Augusto · Marketing AI & Automation">\n'
-    f'<meta property="og:description" content="AI agents, content pipelines and generative AI for B2B marketing. Videos, live demos and case studies.">\n'
+    f'<link rel="canonical" href="{SITE}/">\n'
+    f'<meta property="og:type" content="website">\n'
     f'<meta property="og:image" content="{SITE}/thumb.jpg">\n'
     f'<meta property="og:url" content="{SITE}/">\n'
     f'<meta name="twitter:card" content="summary_large_image">\n'
+    f'<script type="application/ld+json">{json.dumps(person, ensure_ascii=False)}</script>\n'
 )
 assert s.count("</title>") == 1
 s = s.replace("</title>", "</title>\n" + og, 1)
@@ -38,6 +55,17 @@ shutil.copytree(HERE / "img", OUT / "img")
 for f in (HERE / "v").iterdir():
     if f.suffix in (".mp4", ".jpg"):
         shutil.copy(f, OUT / "v" / f.name)
+
+# SEO: robots.txt e sitemap.xml precisam ficar na raiz do site.
+# /copiloto/ e o Na Pista são demos embutidos nas páginas dos cases (o copiloto já vinha marcado como "não indexar").
+(OUT / "robots.txt").write_text(
+    f"User-agent: *\nDisallow: /copiloto/\nDisallow: /na-pista-demo.html\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+from datetime import date
+(OUT / "sitemap.xml").write_text(
+    '<?xml version="1.0" encoding="UTF-8"?>\n'
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    f'  <url><loc>{SITE}/</loc><lastmod>{date.today().isoformat()}</lastmod></url>\n'
+    '</urlset>\n', encoding="utf-8")
 
 (OUT / "netlify.toml").write_text('[build]\n  publish = "."\n  command = ""\n', encoding="utf-8")
 
