@@ -34,6 +34,8 @@ person = {
     "knowsAbout": ["Marketing automation", "AI agents", "Generative AI", "Motion design", "B2B marketing"],
 }
 og = (
+    # verificação de propriedade do Google Search Console (código público, não é segredo)
+    '<meta name="google-site-verification" content="8c4Nw3GEdIR9G8TBUxp1qzmlmuu54AMVBip7gYqNIR0">\n'
     f'<link rel="canonical" href="{SITE}/">\n'
     f'<meta property="og:type" content="website">\n'
     f'<meta property="og:image" content="{SITE}/thumb.jpg">\n'
