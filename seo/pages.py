@@ -21,10 +21,10 @@ CASES = ["medir", "motor", "copiloto", "webinars", "napista", "seo"]
 
 META = {
     "home": {
-        "en": ("Vitor Augusto · Marketing AI & Automation",
-               "Marketing AI & Automation with a designer's eye: AI agents, content pipelines and internal tools that move the funnel."),
-        "pt": ("Vitor Augusto · IA e automação de marketing",
-               "IA e automação de marketing com olhar de designer: agentes de IA, pipelines de conteúdo e ferramentas internas que movem o funil."),
+        "en": ("Vitor Augusto · AI Builder & Automation",
+               "Internal tools, workflow automations and API integrations built with AI to solve real marketing and sales problems."),
+        "pt": ("Vitor Augusto · AI Builder e automação",
+               "Ferramentas internas, automações e integrações via API construídas com IA para resolver problemas reais de marketing e vendas."),
     },
     "medir": {
         "en": ("How I read a creative: video to revenue · Vitor Augusto",
@@ -40,9 +40,9 @@ META = {
     },
     "copiloto": {
         "en": ("AI demo copilot for sales · Vitor Augusto",
-               "An app that guides the sales demo by the buyer's questions and builds the solution live. A sales enablement case."),
+               "An internal React tool that guides live sales demos, integrated with the Notion API through Google Apps Script. 1,611 sessions."),
         "pt": ("Copiloto de demo para vendas · Vitor Augusto",
-               "Um app que guia a demo pelas perguntas do gestor e monta a solução ao vivo. Um case de enablement de vendas."),
+               "Ferramenta interna em React que guia a demo de vendas, integrada à API do Notion via Google Apps Script. 1.611 sessões."),
     },
     "webinars": {
         "en": ("Webinars run by an AI agent · Vitor Augusto",

@@ -1,6 +1,6 @@
 # Vitor Augusto · portfolio
 
-Live at **https://vitor-augusto.netlify.app** (Marketing AI & Automation).
+Live at **https://vitor-augusto.netlify.app** (AI Builder & Automation).
 
 Static site: `index.html` (EN/PT), the case videos in `v/`, the sales demo copilot build in `copiloto/` and the Na Pista demo.
 
