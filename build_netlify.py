@@ -27,12 +27,12 @@ person = {
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Vitor Augusto",
-    "jobTitle": "Senior Designer · Marketing AI & Automation",
+    "jobTitle": "Senior Designer · AI Builder & Automation",
     "worksFor": {"@type": "Organization", "name": "Cobli"},
     "url": f"{SITE}/",
     "image": f"{SITE}/img/vitor.webp",
     "sameAs": ["https://www.linkedin.com/in/vitor-augusto-7a34b2143/"],
-    "knowsAbout": ["Marketing automation", "AI agents", "Generative AI", "Motion design", "B2B marketing"],
+    "knowsAbout": ["Internal tools", "Workflow automation", "API integration", "AI agents", "Generative AI", "Marketing automation", "B2B marketing"],
 }
 # verificação de propriedade do Google Search Console (códigos públicos, não são segredo):
 # o primeiro é da conta Google do dono do site; o segundo é da conta de serviço do agente de SEO,
