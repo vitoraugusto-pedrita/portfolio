@@ -1,0 +1,22 @@
+{
+  "nome": "Portfolio do Vitor Augusto",
+  "site_url": "https://vitor-augusto.netlify.app",
+  "build": ["python", "build_netlify.py"],
+  "pasta_build": "_netlify",
+  "ignorar": ["copiloto/", "na-pista-demo.html"],
+  "pasta_dados": "seo",
+  "gsc_propriedade": "https://vitor-augusto.netlify.app/",
+  "lighthouse": true,
+  "painel": {
+    "url": "https://claude.ai/artifact/CezHWxXZEiqjHrDcAuAwRo",
+    "slug": "5e625905-a02e-46ea-8f8e-0e8aa0c4623e",
+    "datasets": {"semanas": "history.json", "problemas": "findings.json", "correcoes": "changelog.json"}
+  },
+  "deploy": "Manual na Netlify (site 2565edd3-0ac0-46be-9ca3-bc4febd62dda): rode build_netlify.py e publique _netlify/. A rotina semanal não publica, só abre PR.",
+  "notas": [
+    "Conteúdo único em index.html (EN e PT trocados por CSS). seo/pages.py gera 12 páginas: /, /pt/, /cases/<case>/ e /pt/cases/<case>/.",
+    "Títulos e descrições de cada página ficam em META, em seo/pages.py. robots.txt, sitemap e JSON-LD Person saem de build_netlify.py.",
+    "/copiloto/ e na-pista-demo.html são demos embutidos, fora do índice de propósito (Disallow no robots.txt).",
+    "Mudança de layout ou navegação do site: só propor no PR, nunca aplicar sem a Pedrita aprovar."
+  ]
+}
