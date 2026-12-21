@@ -28,9 +28,9 @@ META = {
     },
     "medir": {
         "en": ("How I read a creative: video to revenue · Vitor Augusto",
-               "I join ad, YouTube and CRM data to see which video brought customers who pay back. A marketing analytics case."),
+               "A model of how I join ad, YouTube and CRM data per creative to see which video brought customers who pay back."),
         "pt": ("Como eu leio um criativo: do vídeo à receita · Vitor Augusto",
-               "Junto mídia, YouTube e CRM para ver qual vídeo trouxe cliente que se paga. Um case de análise de marketing."),
+               "Um modelo de como junto mídia, YouTube e CRM por criativo para ver qual vídeo trouxe cliente que se paga."),
     },
     "motor": {
         "en": ("In-house AI video engine · Vitor Augusto",
@@ -52,9 +52,9 @@ META = {
     },
     "seo": {
         "en": ("SEO agent: the site on Google, week by week · Vitor Augusto",
-               "An AI agent audits this portfolio every week, fixes what it can and explains each change: from 1 to 12 indexable pages."),
+               "An AI agent audits this portfolio every week, fixes what it can and explains each change. First run: 1 to 12 indexable pages."),
         "pt": ("Agente de SEO: o site no Google · Vitor Augusto",
-               "Um agente de IA audita este portfolio toda semana, corrige o que pode e explica cada mudança: de 1 para 12 páginas indexáveis."),
+               "Um agente de IA audita este portfolio toda semana, corrige o que pode e explica cada mudança. Primeira rodada: 1 para 12 páginas indexáveis."),
     },
     "napista": {
         "en": ("Na Pista: driver training game · Vitor Augusto",
