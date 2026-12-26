@@ -170,7 +170,7 @@ def make(src, lang, view, site, person, verification):
         # quem já escolheu o outro idioma vai direto para a versão dele (o robô do Google não guarda escolha)
         f'<script>window.VA_LANG={json.dumps(lang)};window.VA_VIEW={json.dumps("" if view == "home" else view)};'
         f'window.VA_ALT={json.dumps(alt)};'
-        'try{var c=localStorage.getItem("va-lang-choice");if(c&&c!==window.VA_LANG)location.replace(window.VA_ALT+location.hash);'
+        'try{var c=localStorage.getItem("va-lang-choice");if(c&&c!==window.VA_LANG)location.replace(window.VA_ALT+location.search+location.hash);'
         # quem chegou direto num case já escolheu o modo site: a home não pergunta de novo site × jogo
         'if(window.VA_VIEW)sessionStorage.setItem("va-mode","site")}catch(e){}</script>\n'
     )
@@ -179,6 +179,8 @@ def make(src, lang, view, site, person, verification):
     # links: cases viram endereços de verdade; âncoras da home apontam para a home do mesmo idioma
     home = path(lang, "home")
     s = re.sub(r'href="#(%s)"' % "|".join(CASES), lambda m: f'href="{path(lang, m.group(1))}"', s)
+    # "pular para o conteúdo" fica na própria página
+    s = sub1(s, 'href="#conteudo"', f'href="{path(lang, view)}#conteudo"')
     s = re.sub(r'href="#([a-z][\w-]*)"', lambda m: f'href="{home}#{m.group(1)}"', s)
 
     # a view certa já vem visível no HTML (é o que o Google lê), as outras escondidas
@@ -193,7 +195,7 @@ def make(src, lang, view, site, person, verification):
     s = sub1(s, 'b.addEventListener("click", function () { setLang(b.getAttribute("data-set-lang"), true); });',
              'b.addEventListener("click", function () { var l = b.getAttribute("data-set-lang"); '
              'try { localStorage.setItem("va-lang-choice", l); } catch (e) {} '
-             'if (l !== window.VA_LANG) location.href = window.VA_ALT + location.hash; });')
+             'if (l !== window.VA_LANG) location.href = window.VA_ALT + location.search + location.hash; });')
     s = sub1(s, 'href="#" data-home', f'href="{home}" data-home')
     # no celular o botão de contato mostra só o ícone: sem aria-label ele fica sem nome para leitor de tela
     contact = "Falar comigo" if lang == "pt" else "Get in touch"
