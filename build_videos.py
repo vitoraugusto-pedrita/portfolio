@@ -30,6 +30,7 @@ VIDEOS = {  # nome: (arquivo, segundo da capa)
     "orcs-dark-portal": (ORCS / "01 - The Dark Portal.mp4", 0.8),
     "orcs-corrupted-blood": (ORCS / "02 - Corrupted Blood.mp4", 6),
     "orcs-mankriks-wife": (ORCS / "03 - Mankrik's Wife.mp4", 12),
+    "orcs-frostmourne": (ORCS / "04 - Frostmourne.mp4", 0.8),
 }
 
 
