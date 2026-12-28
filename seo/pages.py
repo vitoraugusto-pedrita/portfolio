@@ -57,9 +57,9 @@ META = {
                "Um agente de IA audita este portfolio toda semana, corrige o que pode e explica cada mudança. Primeira rodada: 1 para 12 páginas indexáveis."),
     },
     "orcs": {
-        "en": ("Two Clueless Orcs: evaluating an AI checker · Vitor Augusto",
+        "en": ("Eval agent for AI video: Two Clueless Orcs · Vitor Augusto",
                "AI agents make short Warcraft videos, a separate agent judges every scene, and I measure how reliable that judge is. A v0."),
-        "pt": ("Two Clueless Orcs: um agente verificador · Vitor Augusto",
+        "pt": ("Agente de eval para vídeos de IA · Vitor Augusto",
                "Agentes de IA fazem vídeos curtos sobre Warcraft, outro julga cada cena e eu meço a confiabilidade desse juiz. Uma v0."),
     },
     "napista": {
