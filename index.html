@@ -927,6 +927,49 @@ html.choosing body { overflow: hidden; }
 .c-orange .sys .k { color: var(--orange-d); } .c-green .sys .k { color: var(--green-d); } .c-blue .sys .k { color: var(--blue-d); }
 @media (max-width: 980px) { .sys-flow { grid-template-columns: repeat(3, minmax(0, 1fr)); } .sys-step + .sys-step::before { display: none; } }
 @media (max-width: 560px) { .sys-flow { grid-template-columns: minmax(0, 1fr); gap: 14px; } }
+/* ---------- Two Clueless Orcs: verificador e índices de confiabilidade ---------- */
+.orc-follow { margin-top: 22px; max-width: 100%; height: auto; min-height: 46px; padding-block: 8px; white-space: normal; line-height: 1.3; }
+.orc-steps { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.orc-steps li { grid-column: span 2; } .orc-steps li:nth-child(n+4) { grid-column: span 3; }
+.c-ink .steps .ic { background: #EEF0F5; color: var(--ink); }
+.c-ink .steps li.hot .card { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-s); }
+.c-ink .steps li.hot .num { background: var(--blue); } .c-ink .steps li.hot .ic { background: var(--blue-s); color: var(--blue-d); }
+@media (max-width: 860px) { .orc-steps { grid-template-columns: minmax(0, 1fr); } .orc-steps li, .orc-steps li:nth-child(n+4) { grid-column: auto; } }
+.idx { display: flex; flex-direction: column; gap: 12px; }
+.idx-h { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 28px; }
+.idx-h h3 { font-size: 18px; margin: 0; }
+.idx .q { margin: 0; min-height: 3.1em; font-size: 15px; color: var(--ink-2); }
+.idx-n { display: flex; align-items: flex-end; gap: 14px; }
+.idx-n strong { font-size: 56px; font-weight: 800; letter-spacing: -.04em; line-height: .95; font-variant-numeric: tabular-nums; }
+.idx-n span { font-size: 14px; line-height: 1.35; color: var(--ink-2); } .idx-n b { display: block; font-size: 18px; color: var(--ink); }
+.idx .calc { margin: 0; font-size: 14px; color: var(--ink-2); }
+.idx-sq { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; align-content: start; }
+.idx-sq i { aspect-ratio: 1; border-radius: 4px; background: var(--ink); border: 2px solid var(--ink); }
+.idx-sq i.o { background: transparent; border-color: #A9AFBB; }
+.idx-key { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--ink-2); }
+.idx-key span span { display: inline; } .idx-key > span::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 3px; background: var(--ink); border: 2px solid var(--ink); }
+.idx-key > span.o::before { background: transparent; border-color: #A9AFBB; }
+.idx .floor { margin: auto 0 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-2); } .idx .floor b { color: var(--ink); }
+.idx.main { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-s); }
+.idx.main .idx-n strong { color: var(--blue-d); }
+.idx.main .idx-sq i:not(.o), .idx.main .idx-key > span:not(.o)::before { background: var(--blue); border-color: var(--blue); }
+@media (max-width: 980px) { .idx-grid { grid-template-columns: minmax(0, 1fr); } .idx .q { min-height: 0; } }
+.orc-note { margin: 14px 0 0; font-size: 15px; color: var(--ink-2); max-width: 80ch; }
+.orc-note + .orc-note { margin-top: 8px; }
+.curve { margin-top: 28px; border: 1.5px dashed #A9AFBB; }
+.curve-h { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; } .curve-h h3 { font-size: 18px; margin: 0; }
+.curve-plot { position: relative; height: 220px; margin: 18px 0 8px 44px; border-left: 1.5px solid #A9AFBB; border-bottom: 1.5px solid #A9AFBB; background: linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 100% 50%; display: grid; place-items: center; }
+.curve-plot small { position: absolute; right: calc(100% + 8px); font-size: 12px; color: var(--ink-3); transform: translateY(-50%); }
+.curve-plot p { margin: 0 16px; padding: 8px 14px; background: var(--surface); font-size: 15px; color: var(--ink-2); text-align: center; max-width: 44ch; }
+.curve-x { margin: 0; text-align: right; font-size: 13px; color: var(--ink-3); }
+.orc-learn { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.orc-learn .fig { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; font-size: 40px; font-weight: 800; letter-spacing: -.02em; line-height: 1; font-variant-numeric: tabular-nums; }
+.orc-learn .fig .was { font-size: 26px; color: var(--ink-3); } .orc-learn .fig svg.lucide { font-size: 24px; color: var(--ink-3); }
+.orc-learn .card > p { margin: 0; font-size: 15px; color: var(--ink-2); } .orc-learn .card > p.cav { margin-top: 8px; }
+.orc-lim { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.orc-lim li { display: flex; gap: 12px; font-size: 16px; color: var(--ink-2); } .orc-lim svg.lucide { margin-top: 4px; font-size: 18px; color: var(--ink-3); } .orc-lim b { color: var(--ink); }
+.c-ink .status { border-color: #A9AFBB; margin-top: 56px; } .c-ink .status svg.lucide { color: var(--ink-2); }
+@media (max-width: 760px) { .orc-learn { grid-template-columns: minmax(0, 1fr); } }
 </style>
 </head>
 <body>
@@ -1046,6 +1089,16 @@ html.choosing body { overflow: hidden; }
             <div class="badges"><span class="badge orange"><span lang="pt">Atrair</span><span lang="en">Attract</span></span><span class="badge"><span lang="pt">Em andamento</span><span lang="en">In progress</span></span></div>
             <h3><span lang="pt">Agente de SEO</span><span lang="en">SEO agent</span></h3>
             <p lang="pt">Lê a API do Search Console por uma conta de serviço do Google Cloud, audita o site toda semana e propõe correções explicadas por pull request.</p><p lang="en">Reads the Search Console API through a Google Cloud service account, audits the site every week and proposes explained fixes as pull requests.</p>
+            <span class="more"><span lang="pt">Ver projeto</span><span lang="en">View project</span><i data-lucide="arrow-right"></i></span>
+          </div>
+        </a>
+        <a class="pcard ink wide rv" href="#orcs" data-stages="medir atrair">
+          <div class="thumb"><canvas data-scene="orcs" aria-hidden="true"></canvas></div>
+          <div class="body">
+            <div class="badges"><span class="badge grad"><span lang="pt">Medir</span><span lang="en">Measure</span></span><span class="badge">v0</span><span class="badge"><span lang="pt">Projeto de fã</span><span lang="en">Fan project</span></span></div>
+            <h3><span translate="no">Two Clueless Orcs</span></h3>
+            <p lang="pt">Agentes de IA produzem vídeos curtos sobre a história de Warcraft. Um agente separado julga cada cena, e eu comparo a nota dele com a minha decisão.</p><p lang="en">AI agents produce short videos about Warcraft lore. A separate agent judges every scene, and I check its verdicts against my own decisions.</p>
+            <p lang="pt">Na primeira medição, 17 das 21 cenas que ele deixou passar estavam boas.</p><p lang="en">In the first measurement, 17 of the 21 scenes it let through were good.</p>
             <span class="more"><span lang="pt">Ver projeto</span><span lang="en">View project</span><i data-lucide="arrow-right"></i></span>
           </div>
         </a>
@@ -1402,6 +1455,94 @@ html.choosing body { overflow: hidden; }
         <p class="seo-note" lang="pt">Uma página por projeto, versão em português com hreflang, sitemap, dados estruturados e contraste de texto.</p><p class="seo-note" lang="en">One page per project, a Portuguese version with hreflang, a sitemap, structured data and text contrast.</p>
       </div>
     </div>
+    <a class="next rv" href="#orcs"><span><small lang="pt">Próximo projeto</small><small lang="en">Next project</small><b translate="no">Two Clueless Orcs</b></span><span class="arr"><i data-lucide="arrow-right"></i></span></a>
+  </div></div>
+</article>
+
+<!-- ======================= TWO CLUELESS ORCS ======================= -->
+<article id="view-orcs" class="pview c-ink" hidden>
+  <section class="pv-hero ink">
+    <div class="bg" data-parallax><canvas data-scene="orcs" aria-hidden="true"></canvas></div>
+    <div class="wrap">
+      <a class="back" href="#projetos"><i data-lucide="arrow-left"></i><span lang="pt">Projetos</span><span lang="en">Work</span></a>
+      <div class="p-head">
+        <div class="badges"><span class="badge grad"><i data-lucide="chart-line"></i><span lang="pt">Medir</span><span lang="en">Measure</span></span><span class="badge"><i data-lucide="flask-conical"></i>v0</span><span class="badge"><i data-lucide="bot"></i><span lang="pt">Agente verificador · eval</span><span lang="en">Checker agent · eval</span></span><span class="badge"><span lang="pt">Projeto de fã</span><span lang="en">Fan project</span></span></div>
+        <h1><span lang="pt">Two Clueless Orcs: um agente julga, eu meço o juiz</span><span lang="en">Two Clueless Orcs: an agent judges, I measure the judge</span></h1>
+        <p><span lang="pt">Agentes de IA fazem vídeos sobre Warcraft. Outro agente julga cada cena, e <span class="mk">eu meço quanto dá para confiar nele.</span></span><span lang="en">AI agents make videos about Warcraft. Another agent judges every scene, and <span class="mk">I measure how far I can trust it.</span></span></p>
+      </div>
+      <a class="btn orc-follow" href="https://www.instagram.com/two.clueless.orcs/" target="_blank" rel="noopener"><i data-lucide="play"></i><span><span lang="pt">Ver os vídeos no Instagram</span><span lang="en">Watch on Instagram</span> · <span translate="no">@two.clueless.orcs</span></span></a>
+    </div>
+  </section>
+  <div class="pv-body"><div class="wrap">
+    <div class="block rv" style="margin-top:24px">
+      <h2 class="kicker"><span lang="pt">O problema</span><span lang="en">The problem</span></h2>
+      <p class="stance" lang="pt">Quando dá para confiar no “passa” de um agente a ponto de não olhar mais?</p><p class="stance" lang="en">When can I trust an agent's “pass” enough to stop looking?</p>
+      <div class="prose"><p lang="pt">Os agentes já faziam o vídeo quase todo, e o gargalo virou a minha aprovação: eu olhava cena por cena. Para liberar essa aprovação aos poucos, eu precisava saber quanto o julgamento de um agente acerta.</p><p lang="en">The agents already made almost the whole video, and my approval became the bottleneck: I was checking scene by scene. To hand that approval over gradually, I needed to know how often an agent's judgment is right.</p></div>
+    </div>
+
+    <div class="block">
+      <h2 class="kicker rv"><span lang="pt">A solução</span><span lang="en">The solution</span></h2>
+      <ol class="steps orc-steps rv" data-fx="stack"><li><div class="card"><div class="top-row"><span class="num">1</span><h3><span lang="pt">Produzir</span><span lang="en">Produce</span></h3><span class="ic"><i data-lucide="clapperboard"></i></span></div><p lang="pt">Os agentes escrevem o roteiro, desenham a pixel art por código, montam o vídeo e programam a publicação no Instagram e no YouTube. As vozes dos dois orcs sou eu que gero e aprovo.</p><p lang="en">The agents write the script, draw the pixel art in code, edit the video and schedule it on Instagram and YouTube. I generate and approve the two orcs' voices myself.</p></div></li><li><div class="card"><div class="top-row"><span class="num">2</span><h3><span lang="pt">Corrigir a regra</span><span lang="en">Fix the rule</span></h3><span class="ic"><i data-lucide="pen-line"></i></span></div><p lang="pt">Cada correção minha vira regra escrita, que vale para os próximos vídeos.</p><p lang="en">Each correction I make becomes a written rule that applies to the next videos.</p></div></li><li class="hot"><div class="card"><div class="top-row"><span class="num">3</span><h3><span lang="pt">Julgar sem contexto</span><span lang="en">Judge without context</span></h3><span class="ic"><i data-lucide="search"></i></span></div><p lang="pt">O verificador é um agente novo a cada rodada. Ele não sabe quem fez a peça, nem a versão, nem o que eu já disse dela. Recebe os critérios, quadros do vídeo, o que o roteiro pede e pares de imagens do que recusei e aprovei.</p><p lang="en">The checker is a fresh agent every round. It doesn't know who made the piece, which version it is or what I've said about it. It gets the criteria, video frames, what the script asks for and image pairs of what I rejected and approved.</p></div></li><li class="hot"><div class="card"><div class="top-row"><span class="num">4</span><h3><span lang="pt">Dar a nota</span><span lang="en">Give the verdict</span></h3><span class="ic"><i data-lucide="list-checks"></i></span></div><p lang="pt">Cada cena recebe “volta”, “dúvida” ou “passa”, com o lugar do defeito apontado.</p><p lang="en">Each scene gets “redo”, “unsure” or “pass”, with the defect's location marked.</p></div></li><li><div class="card"><div class="top-row"><span class="num">5</span><h3><span lang="pt">Registrar</span><span lang="en">Log it</span></h3><span class="ic"><i data-lucide="database"></i></span></div><p lang="pt">Cada nota entra num registro, ao lado do que eu decidi. Dele saem os índices de confiabilidade.</p><p lang="en">Each verdict goes into a log next to what I decided. The reliability scores come from that log.</p></div></li></ol>
+    </div>
+
+    <div class="block">
+      <h2 class="kicker rv"><span lang="pt">Índices de confiabilidade · primeira rodada, 27/12/2026</span><span lang="en">Reliability scores · first round, Dec 27, 2026</span></h2>
+      <div class="grid3 idx-grid">
+        <div class="card idx rv" data-fx="scale">
+          <div class="idx-h"><h3><span lang="pt">Cobertura</span><span lang="en">Coverage</span></h3></div>
+          <p class="q"><span lang="pt">Dos problemas que existiam, quantos ele achou?</span><span lang="en">Of the problems that existed, how many did it find?</span></p>
+          <div class="idx-n"><strong>83%</strong><span><b><span lang="pt">20 de 24</span><span lang="en">20 of 24</span></b><span lang="pt">cenas</span><span lang="en">scenes</span></span></div>
+          <div class="idx-sq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i></div>
+          <div class="idx-key"><span><span lang="pt">20 achados</span><span lang="en">20 found</span></span><span class="o"><span lang="pt">4 escaparam</span><span lang="en">4 missed</span></span></div>
+          <p class="calc"><span lang="pt">Conta: apontados com problema ÷ total com problema</span><span lang="en">Formula: flagged with a problem ÷ all with a problem</span></p>
+          <p class="floor"><span lang="pt">Piso do intervalo de 95%: <b>64%</b></span><span lang="en">Lower bound of the 95% interval: <b>64%</b></span></p>
+        </div>
+        <div class="card idx rv" data-fx="scale">
+          <div class="idx-h"><h3><span lang="pt">Precisão</span><span lang="en">Precision</span></h3></div>
+          <p class="q"><span lang="pt">Do que ele apontou, quanto era problema?</span><span lang="en">Of what it flagged, how much was a real problem?</span></p>
+          <div class="idx-n"><strong>65%</strong><span><b><span lang="pt">20 de 31</span><span lang="en">20 of 31</span></b><span lang="pt">cenas</span><span lang="en">scenes</span></span></div>
+          <div class="idx-sq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i></div>
+          <div class="idx-key"><span><span lang="pt">20 eram problema</span><span lang="en">20 were problems</span></span><span class="o"><span lang="pt">11 alarmes falsos</span><span lang="en">11 false alarms</span></span></div>
+          <p class="calc"><span lang="pt">Conta: apontados com problema ÷ total apontado</span><span lang="en">Formula: flagged with a problem ÷ all flagged</span></p>
+          <p class="floor"><span lang="pt">Piso do intervalo de 95%: <b>47%</b></span><span lang="en">Lower bound of the 95% interval: <b>47%</b></span></p>
+        </div>
+        <div class="card idx main rv" data-fx="scale">
+          <div class="idx-h"><h3><span lang="pt">Confiança no “passa”</span><span lang="en">Trust in a “pass”</span></h3><span class="badge blue"><span lang="pt">O principal</span><span lang="en">The key one</span></span></div>
+          <p class="q"><span lang="pt">Do que ele deixou passar, quanto estava bom?</span><span lang="en">Of what it let through, how much was good?</span></p>
+          <div class="idx-n"><strong>81%</strong><span><b><span lang="pt">17 de 21</span><span lang="en">17 of 21</span></b><span lang="pt">cenas</span><span lang="en">scenes</span></span></div>
+          <div class="idx-sq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i></div>
+          <div class="idx-key"><span><span lang="pt">17 boas</span><span lang="en">17 good</span></span><span class="o"><span lang="pt">4 com problema</span><span lang="en">4 with a problem</span></span></div>
+          <p class="calc"><span lang="pt">Conta: boas que passaram ÷ total que passou</span><span lang="en">Formula: good ones passed ÷ all passed</span></p>
+          <p class="floor"><span lang="pt">Piso do intervalo de 95%: <b>60%</b></span><span lang="en">Lower bound of the 95% interval: <b>60%</b></span></p>
+        </div>
+      </div>
+      <p class="orc-note rv"><span lang="pt">Amostra: 3 vídeos antigos, 52 cenas. Apontar é dar “volta” ou “dúvida”. Cada quadrado é uma cena.</span><span lang="en">Sample: 3 old videos, 52 scenes. Flagging means a “redo” or “unsure” verdict. Each square is one scene.</span></p>
+      <p class="orc-note rv"><span lang="pt">Com tão poucas cenas, o valor real pode ser bem menor que o número grande. O piso é a ponta de baixo dessa margem, por isso ele aparece em cada índice.</span><span lang="en">With so few scenes, the real value could be well below the big number. The lower bound is the low end of that margin, so it appears on every score.</span></p>
+      <div class="card curve rv">
+        <div class="curve-h"><h3><span lang="pt">Confiança no “passa”, vídeo a vídeo</span><span lang="en">Trust in a “pass”, video by video</span></h3><span class="badge"><i data-lucide="hourglass"></i><span lang="pt">Em medição</span><span lang="en">Being measured</span></span></div>
+        <div class="curve-plot"><small style="top:0">100%</small><small style="top:50%">50%</small><small style="top:100%">0%</small><p><span lang="pt">A curva entra aqui conforme os próximos vídeos forem medidos.</span><span lang="en">The curve goes here as the next videos are measured.</span></p></div>
+        <p class="curve-x"><span lang="pt">Vídeos novos, em ordem de publicação</span><span lang="en">New videos, in publishing order</span></p>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2 class="kicker rv"><span lang="pt">O que aprendi</span><span lang="en">What I learned</span></h2>
+      <div class="orc-learn">
+        <div class="card rv" data-fx="scale"><div class="fig"><span lang="pt">5 de 5</span><span lang="en">5 of 5</span></div><h3 lang="pt">Ele apontou o que eu tinha deixado passar</h3><h3 lang="en">It flagged what I had let slide</h3><p lang="pt">No teste às cegas, o verificador mandou refazer 5 cenas que eu já tinha aprovado. Quando vi a lista, concordei com as cinco: eram coisas que eu tinha pensado e escolhido não comentar.</p><p lang="en">In the blind test, the checker sent back 5 scenes I had already approved. When I saw the list, I agreed with all five: they were things I had thought about and chosen not to mention.</p></div>
+        <div class="card rv" data-fx="scale"><div class="fig"><span class="was"><span class="sr"><span lang="pt">antes:</span><span lang="en">before:</span> </span>37%</span><i data-lucide="arrow-right"></i><span><span class="sr"><span lang="pt">depois:</span><span lang="en">after:</span> </span>6%</span></div><h3 lang="pt">O alarme falso caiu quando mostrei exemplos</h3><h3 lang="en">False alarms dropped once I showed examples</h3><p lang="pt">Ele mandava refazer 11 de 30 cenas aprovadas. Depois de ver pares do que recusei e aprovei, mandou 3 de 47.</p><p lang="en">It was sending back 11 of 30 approved scenes. After seeing pairs of what I rejected and approved, it sent back 3 of 47.</p><p class="cav" lang="pt">Os reels das duas rodadas eram diferentes, então parte da queda pode vir daí.</p><p class="cav" lang="en">The two rounds used different reels, so part of the drop may come from that.</p></div>
+      </div>
+    </div>
+
+    <div class="block rv">
+      <h2 class="kicker"><span lang="pt">O que esta v0 ainda não mostra</span><span lang="en">What this v0 doesn't show yet</span></h2>
+      <div class="card"><ul class="orc-lim"><li><i data-lucide="info"></i><span><span lang="pt"><b>É uma rodada de teste.</b> Os índices vêm de 3 vídeos antigos e são o ponto de partida, sem valor de prova.</span><span lang="en"><b>This is one test round.</b> The scores come from 3 old videos and are a starting point, not proof.</span></span></li><li><i data-lucide="info"></i><span><span lang="pt"><b>Cinco cenas ajudam a cobertura.</b> As 5 que confirmei só entraram na conta porque ele as apontou. Sem elas, a cobertura é de 15 em 19 (79%).</span><span lang="en"><b>Five scenes help coverage.</b> The 5 I confirmed only entered the count because it flagged them. Without them, coverage is 15 of 19 (79%).</span></span></li><li><i data-lucide="info"></i><span><span lang="pt"><b>A aprovação final ainda é minha.</b> A aprovação automática é o objetivo.</span><span lang="en"><b>Final approval is still mine.</b> Automatic approval is the goal.</span></span></li><li><i data-lucide="info"></i><span><span lang="pt"><b>Roteiro, piada e som ficaram de fora.</b> O verificador ainda não foi medido neles.</span><span lang="en"><b>Script, jokes and sound are not covered.</b> The checker hasn't been measured on them yet.</span></span></li><li><i data-lucide="info"></i><span><span lang="pt"><b>A audiência ainda não muda os vídeos.</b> Por enquanto eu só acompanho os números.</span><span lang="en"><b>Audience numbers don't change the videos yet.</b> For now I only track them.</span></span></li></ul></div>
+    </div>
+
+    <div class="block">
+      <h2 class="kicker rv"><span lang="pt">Próximos passos</span><span lang="en">Next steps</span></h2>
+      <div class="grid3"><div class="card feat rv" data-fx="stack"><div class="ic"><i data-lucide="chart-line"></i></div><h3 lang="pt">Medir a cada vídeo</h3><h3 lang="en">Measure every video</h3><p lang="pt">Calcular os três índices a cada vídeo novo e mostrar a curva.</p><p lang="en">Compute the three scores for each new video and show the curve.</p></div><div class="card feat rv" data-fx="stack"><div class="ic"><i data-lucide="user-check"></i></div><h3 lang="pt">Definir a regra de liberação</h3><h3 lang="en">Set the release rule</h3><p lang="pt">Por exemplo: a cena que “passa” sai da minha fila quando o piso da confiança chegar a um valor que eu escolher.</p><p lang="en">For example: a scene that gets a “pass” leaves my queue once the lower bound of trust reaches a value I choose.</p></div><div class="card feat rv" data-fx="stack"><div class="ic"><i data-lucide="repeat"></i></div><h3 lang="pt">Ligar resultado e regra</h3><h3 lang="en">Connect results to rules</h3><p lang="pt">Fazer os resultados dos vídeos chegarem às regras de produção.</p><p lang="en">Feed the videos' results back into the production rules.</p></div></div>
+    </div>
+    <div class="status"><i data-lucide="info"></i><span lang="pt">Projeto de fã, sem fim comercial e sem ligação com a Blizzard.</span><span lang="en">A non-commercial fan project, not affiliated with Blizzard.</span></div>
     <a class="next rv" href="#motor"><span><small lang="pt">Próximo projeto</small><small lang="en">Next project</small><b lang="pt">Motor de vídeo próprio</b><b lang="en">In-house video engine</b></span><span class="arr"><i data-lucide="arrow-right"></i></span></a>
   </div></div>
 </article>
@@ -1623,6 +1764,35 @@ function renderIcons() {
         ctx.fillStyle = "#F26A1B"; rr(ctx, x + 14, fy + rowH * .2, W0 * .42, rowH * .14, 3); ctx.fill();
         ctx.fillStyle = "rgba(180,71,10,.3)"; rr(ctx, x + 14, fy + rowH * .46, W0 * .62, rowH * .1, 3); ctx.fill();
         ctx.fillStyle = "#0E9F6E"; ctx.beginPath(); ctx.arc(x + W0 - 18, fy + rowH * .39, 5, 0, 7); ctx.fill();
+      }
+    },
+    /* Two Clueless Orcs: storyboard em pixel art; o verificador passa cena por cena e deixa volta, dúvida ou passa */
+    orcs: {
+      init: function (s) { s.v = [0, 0, 1, 0, 2, 0, 0, 1, 0, 2, 0, 0]; s.m = ["..gggg..", ".gggggg.", "gwkggwkg", "gggggggg", ".gwggwg.", "..gggg.."]; },
+      draw: function (ctx, w, h, t, s) {
+        var C = 4, R = 3, gap = Math.max(6, w * .018), tw = Math.min((w * .86 - gap * 3) / C, (h * .8 - gap * 2) / R * 1.25), th = tw / 1.25;
+        var x0 = (w - tw * C - gap * 3) / 2, y0 = (h - th * R - gap * 2) / 2, u = (t * 1.1) % 16, cur = Math.floor(u), COL = ["#34D399", "#FBBF24", "#FB7185"];
+        for (var i = 0; i < 12; i++) {
+          var x = x0 + (i % C) * (tw + gap), y = y0 + Math.floor(i / C) * (th + gap), px = Math.max(1, Math.floor(tw / 22)), done = i < cur, on = i === cur;
+          ctx.fillStyle = ["#24345C", "#2C2A55", "#1F3F4C"][i % 3]; rr(ctx, x, y, tw, th, 6); ctx.fill();
+          ctx.save(); rr(ctx, x, y, tw, th, 6); ctx.clip();
+          ctx.fillStyle = "rgba(0,0,0,.28)"; ctx.fillRect(x, y + th * .74, tw, th * .26);
+          (i % 3 === 2 ? [.28, .72] : [i % 2 ? .62 : .38]).forEach(function (k, n) {
+            var ox = Math.round(x + tw * k - px * 4), oy = Math.round(y + th * .74 - px * 6 + (on && Math.floor(t * 5 + n) % 2 ? -px : 0));
+            s.m.forEach(function (row, r) { for (var c = 0; c < 8; c++) { var q = row[c]; if (q === ".") continue; ctx.fillStyle = q === "w" ? "#F3F4F6" : q === "k" ? "#111827" : (n + i) % 2 ? "#5FA052" : "#7DBB5B"; ctx.fillRect(ox + c * px, oy + r * px, px, px); } });
+          });
+          if (on) { ctx.fillStyle = "rgba(255,255,255,.35)"; ctx.fillRect(x + tw * (u - cur) - 2, y, 3, th); }
+          ctx.restore();
+          ctx.lineWidth = 2; ctx.strokeStyle = done ? COL[s.v[i]] : on ? "#FFFFFF" : "rgba(255,255,255,.14)"; rr(ctx, x, y, tw, th, 6); ctx.stroke();
+          if (!done) continue;
+          var r = Math.max(6, tw * .1), bx = x + tw - r - 4, by = y + r + 4;
+          ctx.fillStyle = COL[s.v[i]]; ctx.beginPath(); ctx.arc(bx, by, r, 0, 7); ctx.fill();
+          ctx.strokeStyle = "#0F1420"; ctx.lineWidth = Math.max(1.5, r * .24); ctx.beginPath();
+          if (s.v[i] === 0) { ctx.moveTo(bx - r * .45, by); ctx.lineTo(bx - r * .1, by + r * .38); ctx.lineTo(bx + r * .48, by - r * .35); }
+          else if (s.v[i] === 1) { ctx.moveTo(bx - r * .45, by); ctx.lineTo(bx + r * .45, by); }
+          else { ctx.moveTo(bx - r * .35, by - r * .35); ctx.lineTo(bx + r * .35, by + r * .35); ctx.moveTo(bx + r * .35, by - r * .35); ctx.lineTo(bx - r * .35, by + r * .35); }
+          ctx.stroke();
+        }
       }
     },
     /* Na Pista: estrada em perspectiva, faixas passando, luz de freio do carro da frente */
@@ -1885,9 +2055,9 @@ function renderIcons() {
   document.querySelectorAll(".tab").forEach(function (b) { b.addEventListener("click", function () { pickStage(b.dataset.stage, false); }); });
 
   /* =====================================================================
-     ROTAS: #medir #motor #copiloto #webinars #napista #seo = página do projeto; o resto = home
+     ROTAS: #medir #motor #copiloto #webinars #napista #seo #orcs = página do projeto; o resto = home
      ===================================================================== */
-  var PROJ = ["medir", "motor", "copiloto", "webinars", "napista", "seo"];
+  var PROJ = ["medir", "motor", "copiloto", "webinars", "napista", "seo", "orcs"];
   function route() {
     var h = location.hash.slice(1), home = document.getElementById("view-home");
     var isG = h === "jogo";

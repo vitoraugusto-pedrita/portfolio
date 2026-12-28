@@ -1,7 +1,7 @@
 """Monta _netlify/: o portfólio como site estático (Netlify), com os vídeos servidos da pasta v/.
 
 Uso: python build_netlify.py   (depois publicar a pasta _netlify na Netlify)
-Fora do claude.ai o index.html já busca os vídeos em v/ (ver vSrc). Do index.html saem 12 páginas
+Fora do claude.ai o index.html já busca os vídeos em v/ (ver vSrc). Do index.html saem 16 páginas
 (EN e PT, home e um endereço por case, ver seo/pages.py), com as tags de SEO e de prévia de link.
 """
 import shutil
