@@ -58,9 +58,9 @@ META = {
     },
     "orcs": {
         "en": ("Two Clueless Orcs: evaluating an AI checker · Vitor Augusto",
-               "AI agents make short Warcraft videos, a separate agent judges every scene, and I measure how reliable that judge is. A v0 with the math."),
+               "AI agents make short Warcraft videos, a separate agent judges every scene, and I measure how reliable that judge is. A v0."),
         "pt": ("Two Clueless Orcs: um agente verificador · Vitor Augusto",
-               "Agentes de IA fazem vídeos curtos sobre Warcraft, outro julga cada cena e eu meço a confiabilidade desse juiz. Uma v0, com as contas abertas."),
+               "Agentes de IA fazem vídeos curtos sobre Warcraft, outro julga cada cena e eu meço a confiabilidade desse juiz. Uma v0."),
     },
     "napista": {
         "en": ("Na Pista: driver training game · Vitor Augusto",
