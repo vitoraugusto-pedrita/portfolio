@@ -927,23 +927,24 @@ html.choosing body { overflow: hidden; }
 .c-orange .sys .k { color: var(--orange-d); } .c-green .sys .k { color: var(--green-d); } .c-blue .sys .k { color: var(--blue-d); }
 @media (max-width: 980px) { .sys-flow { grid-template-columns: repeat(3, minmax(0, 1fr)); } .sys-step + .sys-step::before { display: none; } }
 @media (max-width: 560px) { .sys-flow { grid-template-columns: minmax(0, 1fr); gap: 14px; } }
-/* ---------- Two Clueless Orcs: quase sem cards; o único destaque é o índice principal ---------- */
+/* ---------- Two Clueless Orcs: card só no sistema e nos índices ---------- */
 .orc-follow { margin-top: 22px; max-width: 100%; height: auto; min-height: 46px; padding-block: 8px; white-space: normal; line-height: 1.3; }
-.orc-arch { margin: 16px 0 0; }
 .orc-arch .sys-step:last-child p { font-weight: 400; }
 @media (min-width: 981px) { .orc-arch .sys-flow { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px; } .orc-arch .sys-step + .sys-step::before { left: -19px; } }
 .orc-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
 .orc-list h3 { font-size: 18px; } .orc-list h3 .n { color: var(--blue-d); margin-right: 8px; font-variant-numeric: tabular-nums; }
 .orc-list p { margin: 0; font-size: 16px; color: var(--ink-2); }
-.orc-idx { margin: 0; }
-.orc-idx > div { display: grid; grid-template-columns: 240px minmax(0, 1fr) minmax(0, 1fr); gap: 4px 28px; align-items: baseline; padding: 18px 20px; border-top: 1px solid var(--line); }
-.orc-idx > div:first-child { border-top: 0; }
-.orc-idx > .main { border: 0; border-radius: var(--r); background: var(--blue-s); }
-.orc-idx dt { font-size: 20px; font-weight: 700; letter-spacing: -.015em; line-height: 1.2; } .orc-idx .main dt { color: var(--blue-d); }
-.orc-idx dt small { display: block; margin-top: 4px; font-size: 13px; font-weight: 600; letter-spacing: 0; }
-.orc-idx dd { margin: 0; font-size: 16px; } .orc-idx dd + dd { font-size: 15px; color: var(--ink-2); }
+.idx { display: grid; gap: 10px; align-content: start; }
+.idx-h { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 28px; }
+.idx h3 { font-size: 20px; margin: 0; }
+.idx-n { display: flex; align-items: baseline; gap: 12px; }
+.idx-n strong { font-size: 56px; font-weight: 800; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+.idx-n > span { font-size: 15px; font-weight: 600; color: var(--ink-2); }
+.idx p { margin: 0; font-size: 16px; } .idx p.calc { font-size: 14px; color: var(--ink-2); }
+.idx.main { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-s); } .idx.main strong { color: var(--blue-d); }
+@media (max-width: 980px) { .idx-grid { grid-template-columns: minmax(0, 1fr); } }
 .orc-note { margin: 18px 0 0; font-size: 15px; color: var(--ink-2); max-width: 80ch; } .orc-note b { color: var(--ink); }
-@media (max-width: 860px) { .orc-list { grid-template-columns: minmax(0, 1fr); gap: 20px; } .orc-idx > div { grid-template-columns: minmax(0, 1fr); padding-inline: 0; } .orc-idx > .main { padding: 18px 20px; } }
+@media (max-width: 860px) { .orc-list { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
 </style>
 </head>
 <body>
@@ -1447,7 +1448,7 @@ html.choosing body { overflow: hidden; }
     </div>
   </section>
   <div class="pv-body"><div class="wrap">
-    <div class="sys orc-arch rv"><h2 class="kicker"><i data-lucide="workflow"></i><span lang="pt">O que eu montei para isso funcionar</span><span lang="en">What I put together to make it work</span></h2><div class="sys-flow"><div class="sys-step"><span class="k"><i data-lucide="palette"></i><span lang="pt">Skill de desenho</span><span lang="en">Drawing skill</span></span><p lang="pt">Ensina o agente a desenhar a pixel art por código, no estilo do canal</p><p lang="en">Teaches the agent to draw the pixel art in code, in the channel's style</p></div><div class="sys-step"><span class="k"><i data-lucide="list-checks"></i><span lang="pt">Regras do canal</span><span lang="en">Channel rules</span></span><p lang="pt">Regras escritas, atualizadas a cada correção minha</p><p lang="en">Written rules, updated with every correction I make</p></div><div class="sys-step"><span class="k"><i data-lucide="code-xml"></i><span lang="pt">Motor de vídeo</span><span lang="en">Video engine</span></span><p lang="pt">Em Python, monta o vídeo. As vozes dos orcs sou eu que gero e aprovo</p><p lang="en">Python, assembles the video. I generate and approve the orcs' voices myself</p></div><div class="sys-step"><span class="k"><i data-lucide="link"></i><span lang="pt">APIs</span><span lang="en">APIs</span></span><p lang="pt">Conexões que programam a publicação no Instagram e no YouTube</p><p lang="en">Connections that schedule posts on Instagram and YouTube</p></div><div class="sys-step"><span class="k"><i data-lucide="bot"></i><span lang="pt">Verificador</span><span lang="en">Checker</span></span><p lang="pt">Um agente separado julga cada cena antes de mim</p><p lang="en">A separate agent judges every scene before I do</p></div></div></div>
+    <div class="sys card orc-arch rv" data-fx="scale"><h2 class="kicker"><i data-lucide="workflow"></i><span lang="pt">O que eu montei para isso funcionar</span><span lang="en">What I put together to make it work</span></h2><div class="sys-flow"><div class="sys-step"><span class="k"><i data-lucide="palette"></i><span lang="pt">Skill de desenho</span><span lang="en">Drawing skill</span></span><p lang="pt">Ensina o agente a desenhar a pixel art por código, no estilo do canal</p><p lang="en">Teaches the agent to draw the pixel art in code, in the channel's style</p></div><div class="sys-step"><span class="k"><i data-lucide="list-checks"></i><span lang="pt">Regras do canal</span><span lang="en">Channel rules</span></span><p lang="pt">Regras escritas, atualizadas a cada correção minha</p><p lang="en">Written rules, updated with every correction I make</p></div><div class="sys-step"><span class="k"><i data-lucide="code-xml"></i><span lang="pt">Motor de vídeo</span><span lang="en">Video engine</span></span><p lang="pt">Em Python, monta o vídeo. As vozes dos orcs sou eu que gero e aprovo</p><p lang="en">Python, assembles the video. I generate and approve the orcs' voices myself</p></div><div class="sys-step"><span class="k"><i data-lucide="link"></i><span lang="pt">APIs</span><span lang="en">APIs</span></span><p lang="pt">Conexões que programam a publicação no Instagram e no YouTube</p><p lang="en">Connections that schedule posts on Instagram and YouTube</p></div><div class="sys-step"><span class="k"><i data-lucide="bot"></i><span lang="pt">Verificador</span><span lang="en">Checker</span></span><p lang="pt">Um agente separado julga cada cena antes de mim</p><p lang="en">A separate agent judges every scene before I do</p></div></div></div>
 
     <div class="block rv" id="orcs-videos">
       <h2 class="kicker"><span lang="pt">Quatro vídeos do perfil · em inglês, com som</span><span lang="en">Four videos from the profile · with sound</span></h2>
@@ -1467,12 +1468,12 @@ html.choosing body { overflow: hidden; }
 
     <div class="block">
       <h2 class="kicker rv"><span lang="pt">Como eu meço o verificador</span><span lang="en">How I measure the checker</span></h2>
-      <dl class="orc-idx rv">
-        <div><dt><span lang="pt">Cobertura</span><span lang="en">Coverage</span></dt><dd><span lang="pt">Dos problemas que existiam, quantos ele achou?</span><span lang="en">Of the problems that existed, how many did it find?</span></dd><dd><span lang="pt">Apontados com problema ÷ total com problema</span><span lang="en">Flagged with a problem ÷ all with a problem</span></dd></div>
-        <div><dt><span lang="pt">Precisão</span><span lang="en">Precision</span></dt><dd><span lang="pt">Do que ele apontou, quanto era problema?</span><span lang="en">Of what it flagged, how much was a real problem?</span></dd><dd><span lang="pt">Apontados com problema ÷ total apontado</span><span lang="en">Flagged with a problem ÷ all flagged</span></dd></div>
-        <div class="main"><dt><span lang="pt">Confiança no “passa”</span><span lang="en">Trust in a “pass”</span><small><span lang="pt">É o que vai liberar a aprovação automática</span><span lang="en">The one that will unlock automatic approval</span></small></dt><dd><span lang="pt">Do que ele deixou passar, quanto estava bom?</span><span lang="en">Of what it let through, how much was good?</span></dd><dd><span lang="pt">Boas que passaram ÷ total que passou</span><span lang="en">Good ones passed ÷ all passed</span></dd></div>
-      </dl>
-      <p class="orc-note rv"><span lang="pt"><b>Em medição.</b> A primeira amostra foi pequena demais para tirar conclusões. Os resultados e o gráfico por vídeo entram aqui quando houver mais dados.</span><span lang="en"><b>Being measured.</b> The first sample was too small to draw conclusions. Results and the per-video chart go here once there is more data.</span></p>
+      <div class="grid3 idx-grid">
+        <div class="card idx rv" data-fx="scale"><div class="idx-h"><h3><span lang="pt">Cobertura</span><span lang="en">Coverage</span></h3></div><div class="idx-n"><strong>83%</strong><span lang="pt">20 de 24 cenas</span><span lang="en">20 of 24 scenes</span></div><p><span lang="pt">Dos problemas que existiam, quantos ele achou?</span><span lang="en">Of the problems that existed, how many did it find?</span></p><p class="calc"><span lang="pt">Apontados com problema ÷ total com problema</span><span lang="en">Flagged with a problem ÷ all with a problem</span></p></div>
+        <div class="card idx rv" data-fx="scale"><div class="idx-h"><h3><span lang="pt">Precisão</span><span lang="en">Precision</span></h3></div><div class="idx-n"><strong>65%</strong><span lang="pt">20 de 31 cenas</span><span lang="en">20 of 31 scenes</span></div><p><span lang="pt">Do que ele apontou, quanto era problema?</span><span lang="en">Of what it flagged, how much was a real problem?</span></p><p class="calc"><span lang="pt">Apontados com problema ÷ total apontado</span><span lang="en">Flagged with a problem ÷ all flagged</span></p></div>
+        <div class="card idx main rv" data-fx="scale"><div class="idx-h"><h3><span lang="pt">Confiança no “passa”</span><span lang="en">Trust in a “pass”</span></h3><span class="badge blue"><span lang="pt">O principal</span><span lang="en">The key one</span></span></div><div class="idx-n"><strong>81%</strong><span lang="pt">17 de 21 cenas</span><span lang="en">17 of 21 scenes</span></div><p><span lang="pt">Do que ele deixou passar, quanto estava bom?</span><span lang="en">Of what it let through, how much was good?</span></p><p class="calc"><span lang="pt">Boas que passaram ÷ total que passou</span><span lang="en">Good ones passed ÷ all passed</span></p></div>
+      </div>
+      <p class="orc-note rv"><span lang="pt"><b>Números provisórios.</b> São da primeira rodada, com 3 vídeos antigos e 52 cenas (27/12/2026). Pela margem de erro, a confiança no “passa” pode ser de só 60%. A cobertura conta 5 cenas que só entraram porque ele as apontou; sem elas, é de 79%. O gráfico por vídeo entra aqui quando houver mais dados.</span><span lang="en"><b>Provisional numbers.</b> They come from the first round, with 3 old videos and 52 scenes (Dec 27, 2026). Given the margin of error, trust in a “pass” could be as low as 60%. Coverage counts 5 scenes that only got in because it flagged them; without them, it is 79%. The per-video chart goes here once there is more data.</span></p>
     </div>
 
     <div class="block rv">
