@@ -17,7 +17,7 @@ from html import escape
 from html.parser import HTMLParser
 
 LANGS = {"en": {"html": "en", "prefix": ""}, "pt": {"html": "pt-BR", "prefix": "/pt"}}
-CASES = ["medir", "motor", "copiloto", "webinars", "napista", "seo"]
+CASES = ["medir", "motor", "copiloto", "webinars", "napista", "seo", "orcs"]
 
 META = {
     "home": {
@@ -55,6 +55,12 @@ META = {
                "An AI agent audits this portfolio every week, fixes what it can and explains each change. First run: 1 to 12 indexable pages."),
         "pt": ("Agente de SEO: o site no Google · Vitor Augusto",
                "Um agente de IA audita este portfolio toda semana, corrige o que pode e explica cada mudança. Primeira rodada: 1 para 12 páginas indexáveis."),
+    },
+    "orcs": {
+        "en": ("Two Clueless Orcs: evaluating an AI checker · Vitor Augusto",
+               "AI agents make short Warcraft videos, a separate agent judges every scene, and I measure how reliable that judge is. A v0."),
+        "pt": ("Two Clueless Orcs: um agente verificador · Vitor Augusto",
+               "Agentes de IA fazem vídeos curtos sobre Warcraft, outro julga cada cena e eu meço a confiabilidade desse juiz. Uma v0."),
     },
     "napista": {
         "en": ("Na Pista: driver training game · Vitor Augusto",

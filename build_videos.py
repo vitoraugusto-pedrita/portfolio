@@ -11,6 +11,7 @@ from pathlib import Path
 HERE = Path(__file__).parent
 OUT = HERE / "v"
 D = Path(r"D:\Cobli 2025")
+ORCS = Path.home() / "Desktop" / "Two Clueless Orcs"
 CAP_MB = 13.8
 
 VIDEOS = {  # nome: (arquivo, segundo da capa)
@@ -26,6 +27,10 @@ VIDEOS = {  # nome: (arquivo, segundo da capa)
     "ad-webinar-b": (D / "Anúncios SAL/2026.11_ads webinar nov26/Renders/webinar_nov26_B_final_9x16.mp4", 3),
     "chuva": (D / "Social/Chuva 5 checagens/Renders/Chuva 5 checagens - reels final 9x16.mp4", 3),
     "custos-escondidos": (D / "Social/03 custos escondidos/Renders/custos_escondidos_final_9x16.mp4", 3),
+    "orcs-dark-portal": (ORCS / "01 - The Dark Portal.mp4", 0.8),
+    "orcs-corrupted-blood": (ORCS / "02 - Corrupted Blood.mp4", 6),
+    "orcs-mankriks-wife": (ORCS / "03 - Mankrik's Wife.mp4", 12),
+    "orcs-frostmourne": (ORCS / "04 - Frostmourne.mp4", 0.8),
 }
 
 
