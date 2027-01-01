@@ -18,7 +18,7 @@ C = {
     "pt": {
         "file": "Curriculo - Vitor Augusto",
         "lang": "pt-BR",
-        "role": "Designer Sênior · Growth e Motion Design com IA",
+        "role": "AI Builder & Automation · agentes de IA, pipelines de conteúdo, IA generativa",
         "portfolio": "Portfólio",
         "city": "São Carlos, SP",
         "lang_h": "Idiomas",
@@ -70,7 +70,7 @@ C = {
     "en": {
         "file": "Resume - Vitor Augusto",
         "lang": "en",
-        "role": "Marketing AI & Automation · AI agents, content pipelines, generative AI",
+        "role": "AI Builder & Automation · AI agents, content pipelines, generative AI",
         "portfolio": "Portfolio",
         "city": "São Carlos, Brazil",
         "lang_h": "Languages",
@@ -264,7 +264,7 @@ p.style.zoom=s<1?s:'';};addEventListener('resize',fit);fit();}</script>"""
 web = build("en").replace("</style>", SCREEN_CSS + "</style>", 1)
 web = web.replace("<title>Resume - Vitor Augusto</title>",
                   "<title>Vitor Augusto · Resume</title>\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"
-                  "<meta name=\"claude:search\" content=\"One-page resume of a Marketing AI and Automation professional, laid out like a printed A4 CV "
+                  "<meta name=\"claude:search\" content=\"One-page resume of an AI Builder and Automation professional, laid out like a printed A4 CV "
                   "with a summary, work experience, key numbers, skills and tools. Also called a CV.\">", 1)
 web = web.replace("</body>", FIT_JS + "</body>", 1)
 art = HERE / "_artifact_en"
