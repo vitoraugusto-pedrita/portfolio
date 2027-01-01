@@ -176,9 +176,7 @@ def make(src, lang, view, site, person, verification):
         # quem já escolheu o outro idioma vai direto para a versão dele (o robô do Google não guarda escolha)
         f'<script>window.VA_LANG={json.dumps(lang)};window.VA_VIEW={json.dumps("" if view == "home" else view)};'
         f'window.VA_ALT={json.dumps(alt)};'
-        'try{var c=localStorage.getItem("va-lang-choice");if(c&&c!==window.VA_LANG)location.replace(window.VA_ALT+location.search+location.hash);'
-        # quem chegou direto num case já escolheu o modo site: a home não pergunta de novo site × jogo
-        'if(window.VA_VIEW)sessionStorage.setItem("va-mode","site")}catch(e){}</script>\n'
+        'try{var c=localStorage.getItem("va-lang-choice");if(c&&c!==window.VA_LANG)location.replace(window.VA_ALT+location.search+location.hash)}catch(e){}</script>\n'
     )
     s = sub1(s, "</title>", "</title>\n" + head)
 

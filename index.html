@@ -505,13 +505,7 @@ footer { padding-block: 32px 48px; font-size: 14px; color: var(--ink-3); display
 .motion { appearance: none; border: 0; background: none; padding: 6px 0; margin: -6px 0; font: inherit; color: var(--ink-2); display: inline-flex; align-items: center; gap: 6px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .motion:hover { color: var(--ink); }
 
-/* =====================================================================
-   MODO JOGO: tela de escolha (#chooser) + "Você aprova, o agente confere" (#view-game)
-   ===================================================================== */
-html.gaming body { overflow: hidden; }
-html.gaming .top, html.gaming main, html.gaming #contato, html.gaming footer { display: none !important; }
-
-/* ---------- escolha do formato ---------- */
+/* ---------- demo em tela cheia ---------- */
 .fs-ov { overscroll-behavior: contain; position: fixed; inset: 0; z-index: 200; display: flex; flex-direction: column; background: #070B45; }
 .fs-bar { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; height: calc(52px + env(safe-area-inset-top, 0px)); padding: env(safe-area-inset-top, 0px) max(14px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); background: var(--ink); color: #fff; font: 600 14px/1 var(--font); }
 .fs-bar > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #C7CCD6; }
@@ -519,94 +513,6 @@ html.gaming .top, html.gaming main, html.gaming #contato, html.gaming footer { d
 .fs-x svg { width: 18px; height: 18px; }
 .fs-ov iframe { flex: 1 1 auto; width: 100%; border: 0; background: #fff; }
 html.fs-open, html.fs-open body { overflow: hidden; }
-.chooser { overscroll-behavior: contain; position: fixed; inset: 0; z-index: 80; background: var(--bg); overflow-y: auto; display: flex; flex-direction: column; }
-.chooser[hidden] { display: none; }
-.ch-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: max(16px, env(safe-area-inset-top, 0px)) max(20px, env(safe-area-inset-right, 0px)) 0 max(20px, env(safe-area-inset-left, 0px)); }
-.ch-in { flex: 1; display: flex; flex-direction: column; justify-content: center; width: 100%; max-width: 980px; margin: 0 auto; padding: 32px 20px 40px; }
-.ch-in > * { flex-shrink: 0; }
-.ch-in .kick { font-size: 14px; font-weight: 700; color: var(--ink-3); letter-spacing: .06em; text-transform: uppercase; margin: 0 0 10px; }
-.ch-in h1 { font-size: clamp(34px, 5.4vw, 60px); line-height: 1.04; letter-spacing: -.035em; margin: 0 0 12px; text-wrap: balance; }
-.ch-in > p { font-size: 18px; color: var(--ink-2); margin: 0 0 32px; max-width: 46ch; }
-.ch-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
-@media (max-width: 720px) { .ch-grid { grid-template-columns: minmax(0, 1fr); } }
-.ch-card { appearance: none; text-align: left; font: inherit; color: inherit; cursor: pointer; background: var(--surface); border: 1.5px solid var(--line); border-radius: 24px; padding: 0; overflow: hidden; display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s, border-color .2s; animation: fxUp .8s cubic-bezier(.2,.7,.2,1) var(--d, 0ms) backwards; }
-.ch-card:hover { transform: translateY(-4px); box-shadow: 0 24px 50px -30px rgba(17,24,39,.35); border-color: var(--ink-3); }
-.ch-card .pv { height: 190px; position: relative; overflow: hidden; background: #F3F1EC; }
-.ch-card .tx { padding: 20px 22px 22px; display: grid; gap: 6px; }
-.ch-card .tx b { font-size: 22px; letter-spacing: -.02em; display: flex; align-items: center; gap: 10px; }
-.ch-card .tx b svg { font-size: 22px; }
-.ch-card .tx span { color: var(--ink-2); font-size: 16px; }
-.ch-card .tx em { font-style: normal; font-size: 13px; font-weight: 700; color: var(--ink-3); letter-spacing: .04em; text-transform: uppercase; margin-top: 4px; }
-.ch-card.is-game { border-color: transparent; background: linear-gradient(var(--surface), var(--surface)) padding-box, linear-gradient(90deg, var(--orange), var(--green), var(--blue), var(--violet)) border-box; }
-/* miniatura do site */
-.pv-site { position: absolute; inset: 22px 26px -10px; background: #fff; border-radius: 14px 14px 0 0; box-shadow: 0 10px 30px -14px rgba(0,0,0,.25); padding: 16px; display: grid; gap: 8px; align-content: start; }
-.pv-site i { display: block; height: 9px; border-radius: 9px; background: #ECEAE5; }
-.pv-site i.h { height: 18px; width: 70%; background: var(--ink); }
-.pv-site .row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 6px; }
-.pv-site .row i { height: 44px; border-radius: 8px; }
-/* miniatura do jogo: uma cena e os dois veredictos */
-.pv-game { position: absolute; inset: 0; background: #0F1420; display: flex; align-items: center; justify-content: center; gap: 16px; }
-.pv-game img { height: 170px; width: auto; border-radius: 10px; image-rendering: pixelated; }
-.pv-game .vd { display: grid; gap: 10px; }
-.ch-card .tx .vd b, .pv-game .vd b { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 7px 14px; font-size: 14px; }
-.pv-game .vd b.ok { background: #ECFDF3; color: #05603A; } .pv-game .vd b.no { background: #FEF3F2; color: #912018; }
-.ch-foot { margin-top: 22px; font-size: 14px; color: var(--ink-3); }
-
-/* ---------- jogo: três rodadas em uma coluna que rola ---------- */
-.game { position: fixed; inset: 0; z-index: 60; background: var(--bg); overflow-y: auto; overscroll-behavior: contain; }
-.game[hidden] { display: none; }
-.g-hud { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: max(12px, env(safe-area-inset-top, 0px)) max(14px, env(safe-area-inset-right, 0px)) 10px max(14px, env(safe-area-inset-left, 0px)); background: var(--bg); }
-.g-pill { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font: 700 14px/1 var(--font); color: var(--ink); text-decoration: none; white-space: nowrap; }
-a.g-pill:hover { border-color: var(--ink-3); }
-.g-prog { display: flex; gap: 6px; }
-.g-prog span { width: 34px; height: 8px; border-radius: 8px; background: var(--line); }
-.g-prog span.ok, .g-prog span.cur { background: var(--ink); }
-.g-prog span.cur { opacity: .55; }
-@media (max-width: 620px) { .g-pill .lbl { display: none; } .g-pill { padding: 0 12px; } .g-prog span { width: 24px; } }
-.g-stage { max-width: 760px; margin: 0 auto; padding: 16px 18px calc(48px + env(safe-area-inset-bottom, 0px)); }
-.g-stage.wide { max-width: 1040px; }
-.g-stage h2 { font-size: clamp(26px, 4.4vw, 38px); letter-spacing: -.03em; line-height: 1.08; margin: 10px 0 8px; text-wrap: balance; }
-.g-stage h2:focus { outline: none; }
-.gs-lead { color: var(--ink-2); margin: 0 0 16px; font-size: 17px; }
-.g-note { font-size: 13.5px; color: var(--ink-3); margin: 12px 0; }
-.g-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-.g-acts .btn { height: 46px; }
-.g-eval { display: grid; grid-template-columns: minmax(0, 270px) minmax(0, 1fr); gap: 22px; align-items: start; }
-.g-eval img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 18px; image-rendering: pixelated; background: var(--night, #0F1420); }
-.g-eval h3 { margin: 0 0 12px; font-size: 20px; }
-.g-eval .g-acts { margin-top: 0; }
-@media (max-width: 620px) { .g-eval { grid-template-columns: minmax(0, 1fr); gap: 14px; } .g-eval img { width: min(230px, 70%); margin: 0 auto; } }
-.g-verdicts { display: grid; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
-.g-verdicts li { display: flex; justify-content: space-between; align-items: center; gap: 12px; border: 1px solid var(--line); background: #fff; border-radius: 12px; padding: 10px 14px; font-weight: 600; font-size: 15px; }
-.g-verdicts b { border-radius: 999px; padding: 3px 12px; font-size: 13.5px; white-space: nowrap; }
-.g-verdicts b.ok, .g-data td.ok { background: #ECFDF3; color: #05603A; }
-.g-verdicts b.no { background: #FEF3F2; color: #912018; }
-.g-why { margin: 12px 0; color: var(--ink-2); }
-.g-data { width: 100%; border-collapse: collapse; background: #fff; font-size: 14.5px; font-variant-numeric: tabular-nums; }
-.g-data th, .g-data td { border-bottom: 1px solid var(--line); padding: 10px 6px; text-align: right; }
-.g-data th:first-child { text-align: left; }
-.g-data thead th { font-size: 12.5px; color: var(--ink-3); }
-@media (max-width: 520px) { .g-data { font-size: 12.5px; } .g-data thead th { font-size: 11px; } .g-data th, .g-data td { padding: 8px 3px; } }
-.g-pick { display: grid; gap: 8px; margin-top: 14px; }
-.g-pick button { appearance: none; text-align: left; font: 600 15px/1.3 var(--font); color: var(--ink); background: #fff; border: 1.5px solid var(--line); border-radius: 14px; padding: 13px 16px; cursor: pointer; }
-.g-pick button:hover { border-color: var(--ink-3); }
-.g-pick button[aria-pressed="true"] { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(17,24,39,.12); }
-.g-report { border: 1px solid var(--line); background: #fff; border-radius: 16px; padding: 16px 18px; margin-top: 16px; }
-.g-report h3 { margin: 0 0 8px; font-size: 16px; }
-.g-report ul { margin: 0 0 14px; padding-left: 18px; display: grid; gap: 6px; color: var(--ink-2); font-size: 15px; }
-.g-report ul:last-child { margin-bottom: 0; }
-.g-stage .kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 16px 0 0; }
-.g-stage .kpis div { background: #F7F6F3; border-radius: 14px; padding: 12px; font-size: 12.5px; line-height: 1.3; color: var(--ink-2); }
-.g-stage .kpis strong { display: block; font-size: 22px; letter-spacing: -.02em; color: var(--ink); }
-.g-stage .app.real .fit { height: 64vh; }
-/* final */
-.fin-list { display: grid; gap: 8px; margin: 0 0 16px; }
-.fin-list a { display: flex; align-items: center; gap: 10px; text-decoration: none; border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; font-weight: 600; font-size: 15px; }
-.fin-list a .ic { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; color: #fff; font-size: 16px; flex: 0 0 auto; }
-.fin-list a .ar { margin-left: auto; color: var(--ink-3); }
-.fin-list a small { display: block; font-size: 12.5px; font-weight: 500; color: var(--ink-3); }
-@media (prefers-reduced-motion: reduce) { .ch-card { animation: none !important; } }
-html.choosing body { overflow: hidden; }
 
 /* ---------- 5ª etapa: medir (atravessa o funil inteiro, por isso em destaque) ---------- */
 :root { --grad: linear-gradient(90deg, var(--orange), var(--green) 38%, var(--blue) 70%, var(--violet)); --night: #0F1420; }
@@ -811,7 +717,6 @@ html.choosing body { overflow: hidden; }
       <button type="button" id="lang-pt" data-set-lang="pt" aria-pressed="false">PT</button>
       <button type="button" id="lang-en" data-set-lang="en" aria-pressed="true">EN</button>
     </span>
-    <a class="btn" href="#jogo" title="Modo jogo / Game mode"><i data-lucide="gamepad-2"></i><span class="lbl"><span lang="pt">Jogo</span><span lang="en">Game</span></span></a>
     <a class="btn primary" href="#contato"><i data-lucide="message-circle"></i><span class="lbl"><span lang="pt">Falar comigo</span><span lang="en">Get in touch</span></span></a>
   </div>
 </header>
@@ -1371,46 +1276,6 @@ html.choosing body { overflow: hidden; }
 </footer>
 
 
-<!-- ======================= ESCOLHA DO FORMATO ======================= -->
-<div id="chooser" class="chooser" role="dialog" aria-modal="true" aria-labelledby="ch-t" hidden>
-  <div class="ch-top">
-    <span class="mark" translate="no"><span class="mark-dots" aria-hidden="true"><i style="background:var(--orange)"></i><i style="background:var(--green)"></i><i style="background:var(--blue)"></i><i style="background:var(--violet)"></i></span><img class="av" src="img/vitor-avatar.webp" width="34" height="34" alt="">Vitor Augusto</span>
-    <span class="lang" role="group" aria-label="Idioma / Language">
-      <button type="button" data-set-lang="pt" aria-pressed="false">PT</button>
-      <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
-    </span>
-  </div>
-  <div class="ch-in">
-    <p class="kick">AI Builder &amp; Automation</p>
-    <h1 id="ch-t" tabindex="-1"><span lang="pt">Como você quer conhecer meu trabalho?</span><span lang="en">How do you want to see my work?</span></h1>
-    <p><span lang="pt">Os mesmos projetos, de dois jeitos. Dá para trocar a qualquer momento.</span><span lang="en">Same projects, two ways. You can switch any time.</span></p>
-    <div class="ch-grid">
-      <button type="button" class="ch-card" data-pick="site" style="--d:80ms">
-        <span class="pv"><span class="pv-site"><i class="h"></i><i style="width:90%"></i><i style="width:60%"></i><span class="row"><i style="background:var(--orange-s)"></i><i style="background:var(--green-s)"></i><i style="background:var(--blue-s)"></i><i style="background:var(--violet-s)"></i></span></span></span>
-        <span class="tx"><b><i data-lucide="layout-template"></i><span lang="pt">Site</span><span lang="en">Website</span></b><span lang="pt">Leitura direta: projetos, números e contato.</span><span lang="en">Straight read: projects, numbers and contact.</span><em lang="pt">~3 min</em><em lang="en">~3 min</em></span>
-      </button>
-      <button type="button" class="ch-card is-game" data-pick="jogo" style="--d:180ms">
-        <span class="pv"><span class="pv-game"><img src="img/jogo/cena-3.webp" alt="" width="216" height="384" loading="lazy"><span class="vd"><b class="ok"><i data-lucide="check"></i><span lang="pt">Passa</span><span lang="en">Pass</span></b><b class="no"><i data-lucide="repeat"></i><span lang="pt">Refaz</span><span lang="en">Redo</span></b></span></span></span>
-        <span class="tx"><b><i data-lucide="gamepad-2"></i><span lang="pt">Jogo</span><span lang="en">Game</span></b><span lang="pt">Aprove o trabalho dos meus agentes e compare com eles.</span><span lang="en">Review my agents' work and compare your call with theirs.</span><em lang="pt">~2 min · celular ou computador</em><em lang="en">~2 min · phone or desktop</em></span>
-      </button>
-    </div>
-    <p class="ch-foot"><span lang="pt">Aberto a vagas remotas.</span><span lang="en">Open to remote roles.</span></p>
-  </div>
-</div>
-
-<!-- ======================= JOGO: VOCÊ APROVA, O AGENTE CONFERE ======================= -->
-<div id="view-game" class="game" role="region" aria-label="Game: you approve, the agent checks" data-label-en="Game: you approve, the agent checks" data-label-pt="Jogo: você aprova, o agente confere" hidden>
-  <div class="g-hud">
-    <a class="g-pill" href="#" data-exit aria-label="View as site" data-label-en="View as site" data-label-pt="Ver como site"><i data-lucide="layout-template"></i><span class="lbl"><span lang="pt">Ver como site</span><span lang="en">View as site</span></span></a>
-    <div class="g-prog" id="g-prog" role="group" aria-label="Progress" data-label-en="Progress" data-label-pt="Progresso"></div>
-    <span class="lang" role="group" aria-label="Idioma / Language">
-      <button type="button" data-set-lang="pt" aria-pressed="false">PT</button>
-      <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
-    </span>
-  </div>
-  <div class="g-stage" id="g-stage"></div>
-</div>
-
 <script>
 /* Ícones Lucide (licença ISC) embutidos por build_icons.py; não editar à mão entre os marcadores. */
 /*ICONS*/var ICONS={"arrow-down":'<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>',"arrow-left":'<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',"arrow-right":'<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',"bot":'<path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/>',"briefcase":'<path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/>',"calendar-check":'<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/>',"chart-column":'<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>',"chart-line":'<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/>',"chart-no-axes-column":'<path d="M5 21v-6"/><path d="M12 21V3"/><path d="M19 21V9"/>',"check":'<path d="M20 6 9 17l-5-5"/>',"circle-check":'<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',"clapperboard":'<path d="m12.296 3.464 3.02 3.956"/><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m6.18 5.276 3.1 3.899"/>',"code-xml":'<path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/>',"database":'<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/>',"external-link":'<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',"file-stack":'<path d="M11 21a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1"/><path d="M16 16a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1"/><path d="M21 6a2 2 0 0 0-.586-1.414l-2-2A2 2 0 0 0 17 2h-3a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1z"/>',"film":'<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M3 7.5h4"/><path d="M3 12h18"/><path d="M3 16.5h4"/><path d="M17 3v18"/><path d="M17 7.5h4"/><path d="M17 16.5h4"/>',"flask-conical":'<path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/>',"funnel":'<path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"/>',"gamepad-2":'<line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/>',"gauge":'<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>',"git-pull-request":'<circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><line x1="6" x2="6" y1="9" y2="21"/>',"graduation-cap":'<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>',"handshake":'<path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/>',"heart-handshake":'<path d="M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762"/>',"hourglass":'<path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/>',"info":'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',"kanban":'<path d="M5 3v14"/><path d="M12 3v8"/><path d="M19 3v18"/>',"layout-dashboard":'<rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>',"layout-template":'<rect width="18" height="7" x="3" y="3" rx="1"/><rect width="9" height="7" x="3" y="14" rx="1"/><rect width="5" height="7" x="16" y="14" rx="1"/>',"lightbulb":'<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>',"link":'<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',"lock":'<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',"mail":'<path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/>',"mails":'<path d="M17 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 1-1.732"/><path d="m22 5.5-6.419 4.179a2 2 0 0 1-2.162 0L7 5.5"/><rect x="7" y="3" width="15" height="12" rx="2"/>',"maximize-2":'<path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/>',"megaphone":'<path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14"/><path d="M8 6v8"/>',"message-circle":'<path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/>',"message-square-plus":'<path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/><path d="M12 8v6"/><path d="M9 11h6"/>',"messages-square":'<path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1"/>',"mic":'<path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/>',"mouse-pointer-click":'<path d="M14 4.1 12 6"/><path d="m5.1 8-2.9-.8"/><path d="m6 12-1.9 2"/><path d="M7.2 2.2 8 5.1"/><path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z"/>',"package":'<path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/>',"palette":'<path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/>',"list-checks":'<path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/>',"pause":'<rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/>',"pen-line":'<path d="M13 21h8"/><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/>',"pen-tool":'<path d="M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z"/><path d="m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18"/><path d="m2.3 2.3 7.286 7.286"/><circle cx="11" cy="11" r="2"/>',"play":'<path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/>',"plus":'<path d="M5 12h14"/><path d="M12 5v14"/>',"repeat":'<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',"search":'<path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/>',"settings-2":'<path d="M14 17H5"/><path d="M19 7h-9"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/>',"shuffle":'<path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/>',"smartphone":'<rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>',"sparkles":'<path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/>',"sprout":'<path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3"/><path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4"/><path d="M5 21h14"/>',"square-check":'<rect width="18" height="18" x="3" y="3" rx="2"/><path d="m9 12 2 2 4-4"/>',"target":'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',"terminal":'<path d="M12 19h8"/><path d="m4 17 6-6-6-6"/>',"timer":'<line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/>',"trophy":'<path d="M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978"/><path d="M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978"/><path d="M18 9h1.5a1 1 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"/><path d="M6 9H4.5a1 1 0 0 1 0-5H6"/>',"user-check":'<path d="m16 11 2 2 4-4"/><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>',"users":'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/>',"users-round":'<path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/>',"volume-2":'<path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/>',"workflow":'<rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/>',"wrench":'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/>',"x":'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',"zap":'<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>'};/*END ICONS*/
@@ -1799,7 +1664,7 @@ function renderIcons() {
     var url = a.getAttribute("href"), en = document.documentElement.dataset.lang === "en";
     var label = /copiloto/.test(url) ? (en ? "Sales tool" : "Ferramenta de vendas") : "Na Pista";
     if (a.hasAttribute("data-cp-full")) {
-      var box = a.closest(".cp-wrap") || a.closest(".g-stage") || document, f = box.querySelector(".app.real iframe");
+      var box = a.closest(".cp-wrap") || document, f = box.querySelector(".app.real iframe");
       try { var h = f && f.contentWindow.location.hash; if (h) url += h; } catch (er) {}
     }
     fsOpen(url, label, a);
@@ -1831,10 +1696,6 @@ function renderIcons() {
   var PROJ = ["medir", "motor", "copiloto", "webinars", "napista", "seo", "orcs"];
   function route() {
     var h = location.hash.slice(1), home = document.getElementById("view-home");
-    var isG = h === "jogo";
-    root.classList.toggle("gaming", isG);
-    if (isG) { gShow(); return; }
-    gHide();
     var isP = PROJ.indexOf(h) >= 0;
     home.hidden = isP;
     PROJ.forEach(function (p) { document.getElementById("view-" + p).hidden = p !== h; });
@@ -1853,9 +1714,9 @@ function renderIcons() {
     }
   }
   window.addEventListener("hashchange", function () {
-    var game = root.classList.contains("gaming"); route();
+    route();
     /* mudou de tela: o foco vai junto, senão o teclado continua num botão que sumiu */
-    if (location.hash !== "#jogo" && (game || PROJ.indexOf(location.hash.slice(1)) >= 0)) main.focus({ preventScroll: true });
+    if ((PROJ.indexOf(location.hash.slice(1)) >= 0)) main.focus({ preventScroll: true });
   });
   var main = document.getElementById("conteudo");
   document.querySelector(".skip").addEventListener("click", function (e) { e.preventDefault(); main.focus({ preventScroll: true }); main.scrollIntoView(); });
@@ -2005,142 +1866,6 @@ function renderIcons() {
   document.querySelectorAll("[data-set-lang]").forEach(function (b) { b.addEventListener("click", function () { setLang(b.getAttribute("data-set-lang"), true); }); });
   document.getElementById("yr").textContent = new Date().getFullYear();
 
-
-  /* =====================================================================
-     MODO JOGO: "Você aprova, o agente confere". Três rodadas: quem joga faz o papel
-     da pessoa no fim do fluxo e compara com o agente. Rota #jogo.
-     ===================================================================== */
-  function T(pt, en) { return '<span lang="pt">' + pt + '</span><span lang="en">' + en + "</span>"; }
-  var gStage = document.getElementById("g-stage"), gView = document.getElementById("view-game");
-  var G = { step: "intro", i: 0, you: 0, started: false };
-  /* Cenas e veredictos reais da rodada 3 do verificador (27/12/2026), escolhidas para o jogo.
-     juiz e eu: true = passa, false = refaz */
-  var SC = [
-    { juiz: true, eu: true, why: ["Passou nos dois.", "It passed with both."] },
-    { juiz: false, eu: false, why: ["Refeita. O meu motivo: o bruxo Gul'dan some no verde.", "Redone. My reason: the warlock Gul'dan gets lost in the green."] },
-    { juiz: true, eu: false, why: ["O verificador deixou escapar: a etiqueta está fora da cabeça do dono e a tumba ficou pequena.", "The checker missed it: the label isn't over its owner's head and the tomb looks small."] },
-    { juiz: false, eu: false, why: ["Eu tinha aprovado. Quando vi o alerta dele, concordei.", "I had approved it. When I saw its flag, I agreed."] },
-    { juiz: false, eu: false, why: ["Refeita. O meu motivo: o rosto do Anduin, o rei de Stormwind.", "Redone. My reason: the face of Anduin, the king of Stormwind."] }
-  ];
-  function gVerdict(v) { return '<b class="' + (v ? "ok" : "no") + '">' + (v ? T("Passa", "Pass") : T("Refaz", "Redo")) + "</b>"; }
-  function gBtn(act, icon, pt, en, cls) { return '<button type="button" class="btn ' + (cls || "") + '" data-g="' + act + '">' + ico(icon) + T(pt, en) + "</button>"; }
-  function gHead(n, pt, en, title) { return '<span class="badge">' + T("Rodada " + n + " de 3 · " + pt, "Round " + n + " of 3 · " + en) + '</span><h2 tabindex="-1">' + T(title[0], title[1]) + "</h2>"; }
-  function gHud() {
-    var at = { intro: -1, "eval": 0, sum: 0, copilot: 1, report: 2, end: 3 }[G.step];
-    document.getElementById("g-prog").innerHTML = [0, 1, 2].map(function (k) {
-      return '<span class="' + (k < at ? "ok" : k === at ? "cur" : "") + '" role="img" aria-label="' + L(["Rodada ", "Round "]) + (k + 1) + '"></span>';
-    }).join("");
-  }
-  var GV = {
-    intro: function () {
-      return '<span class="badge">' + T("Modo jogo", "Game mode") + '</span><h2 tabindex="-1">' + T("Você aprova, o agente confere", "You approve, the agent checks") + '</h2><p class="gs-lead">' +
-        T("Três rodadas, uns 2 minutos. Em cada uma você é a pessoa no fim do fluxo: decide e depois compara com o que o agente fez.", "Three rounds, about 2 minutes. In each one you're the person at the end of the workflow: make the call, then compare it with what the agent did.") +
-        '</p><div class="g-acts">' + gBtn("start", "play", "Começar", "Start", "primary") + "</div>";
-    },
-    "eval": function () {
-      return gHead(1, "Agente de eval", "Eval agent", ["Essa cena vai ao ar?", "Does this scene ship?"]) +
-        '<p class="gs-lead">' + T("Agentes de IA fazem vídeos sobre a história de Warcraft. Um agente separado julga cada cena antes de mim.", "AI agents make videos about Warcraft lore. A separate agent judges every scene before I do.") + "</p>" +
-        '<div class="g-eval"><img src="img/jogo/cena-' + (G.i + 1) + '.webp" width="216" height="384" alt="' + L(["Cena em pixel art do vídeo, com a legenda em inglês", "Pixel art scene from the video, with its caption"]) + '">' +
-        '<div><h3>' + T("Cena " + (G.i + 1) + " de " + SC.length, "Scene " + (G.i + 1) + " of " + SC.length) + '</h3><div class="g-acts" id="g-vote">' + gBtn("pass", "check", "Passa", "Pass") + gBtn("redo", "repeat", "Refaz", "Redo") + '</div><div id="g-res" role="status"></div></div></div>';
-    },
-    sum: function () {
-      var judge = SC.filter(function (c) { return c.juiz === c.eu; }).length;
-      return gHead(1, "Agente de eval", "Eval agent", ["Quanto dá para confiar no “passa”?", "How far can you trust a “pass”?"]) +
-        '<p class="gs-lead">' + T("Nessas cinco cenas, você decidiu como eu em " + G.you + " e o verificador em " + judge + ".", "On these five scenes, you matched my call on " + G.you + " and the checker on " + judge + ".") + "</p>" +
-        "<p>" + T("Escolhi as cinco para o jogo, então a conta acima não mede nada. Na rodada de teste completa, de tudo o que o verificador deixou passar, 81% estava bom (17 de 21 cenas, número provisório). Por isso a aprovação final ainda é minha.", "I picked these five for the game, so the count above measures nothing. In the full test round, 81% of what the checker let through was actually good (17 of 21 scenes, provisional). That's why final approval is still mine.") + "</p>" +
-        '<div class="g-acts">' + gBtn("copilot", "arrow-right", "Próxima rodada", "Next round", "primary") + '<a class="btn" href="#orcs">' + T("Ver o projeto", "See the project") + "</a></div>";
-    },
-    copilot: function () {
-      return gHead(2, "Copiloto de demo", "Demo copilot", ["Agora você é o vendedor", "Now you're the seller"]) +
-        '<p class="gs-lead">' + T("Escolha a dor do cliente, abra uma pergunta e monte a proposta. Esta é a ferramenta real.", "Pick the customer's pain, open a question and build the proposal. This is the real tool.") + "</p>" +
-        '<div class="cp-wrap">' + cpTour() + cpFrame() + "</div>" +
-        '<p class="g-why">' + T("React e TypeScript, com a API do Notion (OAuth) via Google Apps Script. Toda semana um agente lê pedidos e uso, propõe tarefas e eu aprovo.", "React and TypeScript, with the Notion API (OAuth) through Google Apps Script. Every week an agent reads requests and usage, proposes tasks and I approve them.") + "</p>" +
-        kpis([[T("1.611", "1,611"), "sessões desde maio de 2026", "sessions since May 2026"], ["55%", "das sessões são de quem volta", "of sessions are returning users"], ["~8 min", "por sessão, em média", "per session, on average"]]) +
-        '<div class="g-acts">' + gBtn("report", "arrow-right", "Próxima rodada", "Next round", "primary") + '<a class="btn" href="#copiloto">' + T("Ver o projeto", "See the project") + "</a></div>";
-    },
-    report: function () {
-      var rows = [["Dor: celular ao volante", "Pain: phone at the wheel", 7000, 1.1, 14, 5, 3], ["Oferta: diagnóstico grátis", "Offer: free assessment", 8000, 1.8, 26, 3, 1], ["Depoimento de cliente", "Customer testimonial", 3000, .8, 6, 3, 2]];
-      return gHead(3, "Relatório de funil", "Funnel report", ["O que você faz na próxima sprint?", "What do you do next sprint?"]) +
-        '<p class="gs-lead">' + T("Três campanhas em uma sprint. Números fictícios; o sistema que escreve o relatório é real.", "Three campaigns in one sprint. Fictional numbers; the system that writes the report is real.") + "</p>" +
-        '<table class="g-data"><thead><tr><th>' + T("Campanha", "Campaign") + "</th><th>" + T("Verba", "Spend") + "</th><th>CTR</th><th>MQL</th><th>SQL</th><th>" + T("Oport.", "Opps") + "</th></tr></thead><tbody>" +
-        rows.map(function (r) { return "<tr><th>" + T(r[0], r[1]) + "</th><td>" + T("R$ " + r[2] / 1000 + " mil", "$" + r[2] / 1000 + "k") + "</td><td>" + T(String(r[3]).replace(".", ",") + "%", r[3] + "%") + "</td><td>" + r[4] + "</td><td>" + r[5] + "</td><td>" + r[6] + "</td></tr>"; }).join("") + "</tbody></table>" +
-        '<div class="g-pick">' + [["Pôr mais verba na oferta, que tem o maior CTR e mais MQLs.", "Put more budget on the offer: highest CTR and most MQLs."], ["Passar verba da oferta para o depoimento.", "Move budget from the offer to the testimonial."], ["Cortar o depoimento, que tem o menor CTR.", "Cut the testimonial: lowest CTR."]].map(function (o, i) {
-          return '<button type="button" data-g="choose" data-i="' + i + '" aria-pressed="false">' + T(o[0], o[1]) + "</button>"; }).join("") + '</div><div id="g-res" role="status"></div>';
-    },
-    end: function () {
-      return '<span class="badge">' + T("Fim", "The end") + '</span><h2 tabindex="-1">' + T("O agente adianta, alguém aprova.", "The agent does the legwork, a person approves.") + '</h2><p class="gs-lead">' +
-        T("É assim que eu monto automação: o agente faz o trabalho repetitivo, uma pessoa decide, e eu meço quanto dá para confiar.", "That's how I build automation: the agent does the repetitive work, a person decides, and I measure how far it can be trusted.") + "</p>" +
-        "<p><b>" + T("Procuro vaga remota como Product Builder, AI Builder ou AI Automation.", "Looking for a remote Product Builder, AI Builder or AI Automation role.") + "</b></p>" +
-        '<div class="g-acts"><a class="btn primary" href="mailto:vitorgbs@hotmail.com">' + ico("mail") + 'E-mail</a><a class="btn" href="https://wa.me/5516981456737" target="_blank" rel="noopener">' + ico("message-circle") + 'WhatsApp</a><a class="btn" href="https://www.linkedin.com/in/vitor-augusto-7a34b2143/" target="_blank" rel="noopener">' + ico("external-link") + "LinkedIn</a></div>" +
-        '<div class="g-acts"><a class="btn" href="#" data-exit>' + ico("layout-template") + T("Ver a versão site", "See the website version") + "</a>" + gBtn("again", "repeat", "Jogar de novo", "Play again") + "</div>";
-    }
-  };
-  function kpis(arr) { return '<div class="kpis">' + arr.map(function (k) { return "<div><strong>" + k[0] + "</strong>" + T(k[1], k[2]) + "</div>"; }).join("") + "</div>"; }
-  function gGo(step) {
-    G.step = step; gStage.classList.toggle("wide", step === "copilot");
-    gStage.innerHTML = GV[step](); renderIcons(); gHud(); gView.scrollTop = 0;
-    var h = gStage.querySelector("h2"); if (h) h.focus({ preventScroll: true });
-    if (step === "copilot") requestAnimationFrame(cpFit);
-  }
-  function gVote(pass) {
-    var c = SC[G.i], last = G.i === SC.length - 1;
-    if (pass === c.eu) G.you++;
-    document.getElementById("g-vote").hidden = true;
-    var res = document.getElementById("g-res");
-    res.innerHTML = '<ul class="g-verdicts"><li>' + T("Você", "You") + gVerdict(pass) + "</li><li>" + T("Agente verificador", "Checker agent") + gVerdict(c.juiz) + "</li><li>" + T("Minha decisão", "My call") + gVerdict(c.eu) + '</li></ul><p class="g-why">' + T(c.why[0], c.why[1]) + '</p><div class="g-acts">' +
-      gBtn("next", "arrow-right", last ? "Ver o resultado" : "Próxima cena", last ? "See the result" : "Next scene", "primary") + "</div>";
-    renderIcons(); res.querySelector("button").focus();
-  }
-  function gChoose(b) {
-    if (document.getElementById("g-res").innerHTML) return;
-    b.setAttribute("aria-pressed", "true");
-    gStage.querySelectorAll(".g-pick button").forEach(function (x) { x.setAttribute("aria-disabled", "true"); });
-    var same = b.dataset.i === "1", res = document.getElementById("g-res");
-    res.innerHTML = '<div class="g-report"><h3>' + T(same ? "O agente recomendou o mesmo" : "O agente recomendou outra coisa", same ? "The agent recommended the same" : "The agent recommended something else") + "</h3><ul><li>" +
-      T("A oferta tem o maior CTR e mais da metade dos MQLs, mas só 1 das 6 oportunidades.", "The offer has the highest CTR and more than half of the MQLs, but only 1 of the 6 opportunities.") + "</li><li>" +
-      T("O depoimento tem o menor CTR e o menor custo por oportunidade: R$ 1.500.", "The testimonial has the lowest CTR and the lowest cost per opportunity: $1,500.") + "</li></ul><h3>" + T("Próximos passos", "Next steps") + "</h3><ul><li>" +
-      T("Passar R$ 3 mil da oferta para o depoimento.", "Move $3,000 from the offer to the testimonial.") + "</li><li>" +
-      T("Pôr uma pergunta de qualificação no formulário da oferta.", "Add a qualifying question to the offer's form.") + '</li></ul></div><p class="g-why">' +
-      T("O agente liga anúncios ao funil do HubSpot, lê o que o time disse no Slack e cobra na sprint seguinte o que ficou aberto. O time decide.", "The agent ties ads to the HubSpot funnel, reads what the team said on Slack and follows up next sprint on what's still open. The team decides.") + '</p><div class="g-acts">' +
-      gBtn("end", "arrow-right", "Terminar", "Finish", "primary") + '<a class="btn" href="#medir">' + T("Ver o relatório", "See the report") + "</a></div>";
-    renderIcons(); res.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "nearest" });
-  }
-  gStage.addEventListener("click", function (e) {
-    var b = e.target.closest("[data-g]"); if (!b) return;
-    var a = b.dataset.g;
-    if (a === "start" || a === "again") { G.i = 0; G.you = 0; gGo("eval"); }
-    else if (a === "pass" || a === "redo") gVote(a === "pass");
-    else if (a === "next") { G.i++; gGo(G.i < SC.length ? "eval" : "sum"); }
-    else if (a === "choose") gChoose(b);
-    else gGo(a);
-  });
-  function gShow() {
-    gView.hidden = false;
-    try { sessionStorage.setItem("va-mode", "jogo"); } catch (e) {}
-    chooserOff();
-    if (!G.started) { G.started = true; gGo("intro"); }
-    else if (G.step === "copilot") requestAnimationFrame(cpFit);
-  }
-  function gHide() { gView.hidden = true; }
-
-
-  /* escolha site × jogo: aparece na entrada (uma vez por sessão) */
-  var chooser = document.getElementById("chooser"), chooserUndo = null;
-  function chooserOff() { chooser.hidden = true; root.classList.remove("choosing"); if (chooserUndo) { chooserUndo(); chooserUndo = null; } }
-  function pickMode(m) {
-    try { sessionStorage.setItem("va-mode", m); } catch (e) {}
-    chooserOff();
-    if (m === "jogo") location.hash = "jogo";
-    else { window.scrollTo(0, 0); arm(document.getElementById("view-home")); main.focus({ preventScroll: true }); }
-  }
-  chooser.querySelectorAll("[data-pick]").forEach(function (b) { b.addEventListener("click", function () { pickMode(b.dataset.pick); }); });
-  document.addEventListener("click", function (e) {
-    var x = e.target.closest && e.target.closest("[data-exit]"); if (!x) return;
-    e.preventDefault(); try { sessionStorage.setItem("va-mode", "site"); } catch (er) {}
-    if (location.hash) location.hash = ""; else route();
-  });
-  var seenMode = null; try { seenMode = sessionStorage.getItem("va-mode"); } catch (e) {}
-  if (!location.hash && !seenMode) { chooser.hidden = false; root.classList.add("choosing"); chooserUndo = inertBehind(chooser); document.getElementById("ch-t").focus({ preventScroll: true }); }
 
   setLang(saved === "pt" ? "pt" : "en");
   var stage0 = (location.search.match(/[?&]stage=([a-z]+)/) || [])[1];
