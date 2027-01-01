@@ -341,9 +341,7 @@ h3 { font-size: 22px; letter-spacing: -.015em; line-height: 1.2; margin: 0 0 6px
 .cp-tour a { margin-left: auto; display: inline-flex; gap: 6px; align-items: center; font-size: 14px; font-weight: 600; color: var(--blue-d); text-decoration: none; white-space: nowrap; }
 .app.real .fit { position: relative; height: min(80vh, 760px); overflow: hidden; background: #070B45; }
 .app.real .fit iframe { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border: 0; transform-origin: 0 0; background: #070B45; }
-.g-sheet .app.real .fit { height: 64vh; }
 @media (max-width: 620px) { .cp-tour { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -7px; padding: 7px; margin-bottom: 5px; } .cp-tour a { margin-left: 4px; } .app.real .fit { height: 74vh; } }
-@media (min-width: 861px) { .g-sheet.wide { width: min(1040px, 76vw); } }
 /* ---------- mockup do copiloto (mesma hierarquia da ferramenta real, identidade deste site) ---------- */
 .app { background: #fff; border: 1px solid #DDE2EC; border-radius: 18px; box-shadow: 0 30px 70px -35px rgba(15,35,80,.35); overflow: hidden; font-size: 14px; color: #101828; }
 .app-bar { display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 14px; border-bottom: 1px solid #E8ECF2; background: #F8F9FB; }
@@ -508,7 +506,7 @@ footer { padding-block: 32px 48px; font-size: 14px; color: var(--ink-3); display
 .motion:hover { color: var(--ink); }
 
 /* =====================================================================
-   MODO JOGO: tela de escolha (#chooser) + "A estrada do funil" (#view-game)
+   MODO JOGO: tela de escolha (#chooser) + "Você aprova, o agente confere" (#view-game)
    ===================================================================== */
 html.gaming body { overflow: hidden; }
 html.gaming .top, html.gaming main, html.gaming #contato, html.gaming footer { display: none !important; }
@@ -546,165 +544,68 @@ html.fs-open, html.fs-open body { overflow: hidden; }
 .pv-site i.h { height: 18px; width: 70%; background: var(--ink); }
 .pv-site .row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 6px; }
 .pv-site .row i { height: 44px; border-radius: 8px; }
-/* miniatura do jogo: estrada com a van */
-.pv-game { position: absolute; inset: 0; background: linear-gradient(#FFF6EE, #F1EDFF); }
-.pv-game .hills { position: absolute; left: 0; right: 0; bottom: 46px; height: 70px; background: radial-gradient(60px 40px at 15% 100%, #FFD9BF 98%, transparent) , radial-gradient(90px 55px at 55% 100%, #CDEFE0 98%, transparent), radial-gradient(70px 45px at 90% 100%, #D9E1FF 98%, transparent); }
-.pv-game .road { position: absolute; left: 0; right: 0; bottom: 0; height: 46px; background: #2B303B; }
-.pv-game .road::after { content: ""; position: absolute; left: 0; right: 0; top: 21px; height: 4px; background: repeating-linear-gradient(90deg, #fff 0 22px, transparent 22px 44px); animation: pvRoad .6s linear infinite; }
-@keyframes pvRoad { to { background-position: -44px 0; } }
-.pv-game .van { position: absolute; left: 30%; bottom: 22px; width: 74px; height: 40px; animation: pvBob .5s ease-in-out infinite alternate; }
-@keyframes pvBob { to { transform: translateY(-2px); } }
-.pv-game .sign { position: absolute; bottom: 70px; width: 54px; height: 34px; border-radius: 8px; background: #fff; box-shadow: 0 4px 12px -6px rgba(0,0,0,.3); display: grid; place-items: center; color: #fff; }
-.pv-game .sign i { width: 20px; height: 20px; border-radius: 50%; display: block; }
+/* miniatura do jogo: uma cena e os dois veredictos */
+.pv-game { position: absolute; inset: 0; background: #0F1420; display: flex; align-items: center; justify-content: center; gap: 16px; }
+.pv-game img { height: 170px; width: auto; border-radius: 10px; image-rendering: pixelated; }
+.pv-game .vd { display: grid; gap: 10px; }
+.ch-card .tx .vd b, .pv-game .vd b { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 7px 14px; font-size: 14px; }
+.pv-game .vd b.ok { background: #ECFDF3; color: #05603A; } .pv-game .vd b.no { background: #FEF3F2; color: #912018; }
 .ch-foot { margin-top: 22px; font-size: 14px; color: var(--ink-3); }
 
-/* ---------- jogo ---------- */
-.game { position: fixed; inset: 0; z-index: 60; background: var(--bg); overflow: hidden; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+/* ---------- jogo: três rodadas em uma coluna que rola ---------- */
+.game { position: fixed; inset: 0; z-index: 60; background: var(--bg); overflow-y: auto; overscroll-behavior: contain; }
 .game[hidden] { display: none; }
-.game canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: pointer; }
-.g-hud { position: absolute; left: 0; right: 0; top: 0; z-index: 3; display: flex; align-items: center; gap: 10px; padding: max(12px, env(safe-area-inset-top, 0px)) max(14px, env(safe-area-inset-right, 0px)) 0 max(14px, env(safe-area-inset-left, 0px)); pointer-events: none; }
-.g-hud > * { pointer-events: auto; }
-.g-pill { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-radius: 999px; background: rgba(255,255,255,.9); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid var(--line); font: 700 14px/1 var(--font); color: var(--ink); text-decoration: none; white-space: nowrap; }
+.g-hud { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: max(12px, env(safe-area-inset-top, 0px)) max(14px, env(safe-area-inset-right, 0px)) 10px max(14px, env(safe-area-inset-left, 0px)); background: var(--bg); }
+.g-pill { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font: 700 14px/1 var(--font); color: var(--ink); text-decoration: none; white-space: nowrap; }
 a.g-pill:hover { border-color: var(--ink-3); }
-.g-pill svg.lucide { font-size: 17px; }
-.g-prog { margin: 0 auto; display: flex; gap: 6px; padding: 0 8px; }
-.g-prog > span { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 15px; color: var(--c); background: #fff; border: 2px solid currentColor; opacity: .45; transition: opacity .3s, transform .3s, background .3s, color .3s; }
-.g-prog span.cur { opacity: 1; transform: scale(1.12); }
-.g-prog span.ok { opacity: 1; background: var(--c); color: #fff; border-color: var(--c); }
-.g-prog span.ok svg { color: #fff; }
-.g-leads b { font-variant-numeric: tabular-nums; min-width: 2ch; text-align: right; }
-.g-leads.bump { animation: bump .3s; }
-@keyframes bump { 50% { transform: scale(1.12); } }
-.g-hud .lang { background: rgba(239,237,232,.92); }
-@media (max-width: 620px) {
-  .g-hud { flex-wrap: wrap; row-gap: 8px; }
-  .g-prog { order: 3; width: 100%; justify-content: center; }
-  .g-leads { margin-left: auto; }
-  .g-pill .lbl { display: none; }
-  .g-pill { padding: 0 12px; }
-}
-.g-hint { position: absolute; left: 50%; bottom: calc(118px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 2; font-size: 14px; font-weight: 600; color: var(--ink-2); background: rgba(255,255,255,.88); border-radius: 999px; padding: 8px 14px; white-space: nowrap; pointer-events: none; transition: opacity .4s; }
-.g-hint.off { opacity: 0; }
-.g-pedal { position: absolute; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 2; width: 82px; height: 82px; border-radius: 50%; border: 0; background: var(--ink); color: #fff; display: grid; place-items: center; font-size: 30px; cursor: pointer; touch-action: none; box-shadow: 0 14px 30px -12px rgba(17,24,39,.6), inset 0 -4px 0 rgba(255,255,255,.12); transition: transform .12s, background .2s; }
-.g-pedal small { position: absolute; bottom: -22px; font: 700 11px/1 var(--font); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
-.g-pedal.on { transform: translateX(-50%) scale(.92); background: #000; }
-.g-pedal.busy { opacity: .25; pointer-events: none; }
-@media (min-width: 861px) { .g-pedal { left: auto; right: 32px; transform: none; } .g-pedal.on { transform: scale(.92); } }
-
-/* intro do jogo */
-.g-intro { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; padding: 20px; background: rgba(251,250,248,.55); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
-.g-intro[hidden] { display: none; }
-.g-intro .card { max-width: 460px; width: 100%; background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: 26px; box-shadow: 0 30px 70px -30px rgba(17,24,39,.4); animation: fxScale .6s cubic-bezier(.2,.7,.2,1) backwards; }
-.g-intro h2 { font-size: 30px; letter-spacing: -.03em; line-height: 1.05; margin: 10px 0 8px; }
-.g-intro p { color: var(--ink-2); margin: 0 0 16px; }
-.g-stops { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 0 0 18px; }
-.g-stops div { border-radius: 14px; padding: 10px 8px; text-align: center; background: var(--s); color: var(--d); font-size: 12px; font-weight: 700; line-height: 1.2; }
-.g-stops div svg { display: block; margin: 0 auto 6px; font-size: 20px; }
-.g-keys { display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--ink-3); margin-top: 12px; }
-.g-keys kbd { font: 700 12px/1 var(--font); border: 1px solid var(--line); border-bottom-width: 3px; border-radius: 6px; padding: 4px 7px; color: var(--ink-2); background: #fff; }
-
-/* painel da parada */
-.g-sheet { position: absolute; z-index: 4; background: #fff; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; box-shadow: 0 -20px 60px -30px rgba(17,24,39,.45); user-select: text; -webkit-user-select: text; }
-.g-sheet[hidden] { display: none; }
-@media (max-width: 860px) {
-  .g-sheet { left: 0; right: 0; bottom: 0; max-height: 80dvh; max-height: 80vh; border-radius: 24px 24px 0 0; padding: 0 18px calc(22px + env(safe-area-inset-bottom, 0px)); animation: sheetUp .45s cubic-bezier(.2,.8,.2,1); }
-  @supports (height: 1dvh) { .g-sheet { max-height: 80dvh; } }
-}
-@media (min-width: 861px) {
-  .g-sheet { top: 72px; right: 16px; bottom: 16px; width: min(520px, 46vw); border-radius: 24px; padding: 0 26px 26px; border: 1px solid var(--line); animation: sheetIn .45s cubic-bezier(.2,.8,.2,1); }
-}
-@keyframes sheetUp { from { transform: translateY(100%); } to { transform: none; } }
-@keyframes sheetIn { from { transform: translateX(110%); } to { transform: none; } }
-.gs-top { position: sticky; top: 0; z-index: 2; background: #fff; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 16px 0 10px; }
-.gs-chip { display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 12px; border-radius: 999px; background: var(--s); color: var(--d); font-size: 13px; font-weight: 700; }
-.gs-x { appearance: none; border: 0; background: #F3F1EC; color: var(--ink-2); width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-size: 18px; cursor: pointer; }
-.g-sheet h2 { font-size: clamp(24px, 3vw, 30px); letter-spacing: -.03em; line-height: 1.08; margin: 4px 0 8px; }
-.gs-lead { color: var(--ink-2); margin: 0 0 16px; font-size: 16px; }
-.gs-task { display: flex; gap: 10px; align-items: flex-start; background: var(--s); color: var(--d); border-radius: 14px; padding: 12px 14px; font-weight: 600; font-size: 15px; margin-bottom: 14px; }
-.gs-task svg { font-size: 20px; margin-top: 1px; }
-.gs-skip { display: block; margin: 18px auto 0; appearance: none; border: 0; background: none; font: 600 14px/1 var(--font); color: var(--ink-3); text-decoration: underline; cursor: pointer; }
-.gs-win { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 16px; animation: fxUp .6s cubic-bezier(.2,.7,.2,1) backwards; }
-.gs-win[hidden] { display: none; }
-.gs-win .kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 14px; }
-.gs-win .kpis div { background: #F7F6F3; border-radius: 14px; padding: 12px; font-size: 12.5px; line-height: 1.3; color: var(--ink-2); }
-.gs-win .kpis strong { display: block; font-size: 22px; letter-spacing: -.02em; color: var(--d); margin-bottom: 2px; }
-.gs-win > p { margin: 0 0 14px; }
-.gs-acts { display: flex; flex-wrap: wrap; gap: 8px; }
-.gs-acts .btn { height: 44px; }
-.btn.go { background: var(--d); border-color: var(--d); color: #fff; }
-.btn.go:hover { filter: brightness(.95); }
-.shake { animation: shake .35s; }
-@keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
-
-/* 1 · motor: monte a esteira */
-.mo-slots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 12px; }
-.mo-slots div { height: 64px; border-radius: 12px; border: 2px dashed var(--line); display: grid; place-items: center; text-align: center; font-size: 11.5px; font-weight: 700; line-height: 1.15; color: var(--ink-3); padding: 4px; }
-.mo-slots div.ok { border: 0; background: var(--orange-d); color: #fff; animation: fxScale .4s backwards; }
-.mo-slots div.ok svg { display: block; margin: 0 auto 4px; font-size: 18px; }
-.mo-pick { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
-.mo-pick button { appearance: none; font: 600 14.5px/1.25 var(--font); color: var(--ink); background: #fff; border: 1.5px solid var(--line); border-radius: 14px; padding: 12px; display: flex; gap: 8px; align-items: center; text-align: left; cursor: pointer; min-height: 56px; }
-.mo-pick button svg { font-size: 18px; color: var(--orange); }
-.mo-pick button[aria-disabled="true"] { opacity: .3; cursor: default; }
-.mo-race { display: grid; gap: 10px; margin: 6px 0 14px; }
-.mo-lane { display: grid; grid-template-columns: 112px minmax(0, 1fr) 62px; gap: 10px; align-items: center; font-size: 13px; font-weight: 600; color: var(--ink-2); }
-.mo-lane .bar { height: 12px; border-radius: 12px; background: #EFEDE8; overflow: hidden; }
-.mo-lane .bar i { display: block; height: 100%; width: 0; border-radius: 12px; background: var(--ink-3); }
-.mo-lane.fast .bar i { background: var(--orange); }
-.mo-lane b { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink); }
-.mo-fmts { display: flex; align-items: flex-end; justify-content: center; gap: 10px; height: 104px; margin-bottom: 14px; }
-.mo-fmts div { background: linear-gradient(160deg, var(--orange), #FFB27D); border-radius: 8px; color: var(--ink); font-size: 11px; font-weight: 800; display: grid; place-items: center; animation: fxStack .5s cubic-bezier(.2,.8,.2,1) var(--d) backwards; }
-
-/* 2 · webinars: o agente monta, o time aprova */
-.we-board { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin: 12px 0 4px; }
-.we-card { appearance: none; text-align: left; font: inherit; color: inherit; cursor: pointer; border: 1.5px solid var(--line); background: #fff; border-radius: 14px; padding: 10px 12px; display: grid; gap: 4px; animation: fxStack .45s cubic-bezier(.2,.8,.2,1) var(--d) backwards; transition: border-color .2s, background .2s; }
-.we-card b { font-size: 14.5px; line-height: 1.2; }
-.we-card small { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; color: var(--ink-3); }
-.we-card.ok { border-color: var(--green); background: var(--green-s); }
-.we-card.ok small { color: var(--green-d); }
-.we-card:disabled, .we-card.ok { cursor: default; }
-.we-run { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--ink-2); }
-.we-dots i { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--green); margin-right: 3px; animation: wd 1s infinite; }
-.we-dots i:nth-child(2) { animation-delay: .15s; } .we-dots i:nth-child(3) { animation-delay: .3s; }
-@keyframes wd { 50% { opacity: .2; } }
-.we-fun { display: grid; gap: 6px; margin-bottom: 14px; }
-.we-fun div { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 10px; align-items: center; font-size: 13px; font-weight: 600; color: var(--ink-2); }
-.we-fun i { display: block; height: 22px; border-radius: 8px; background: var(--green); width: 0; transition: width 1s cubic-bezier(.2,.8,.2,1); }
-
-/* 3 · copiloto: dores → carrinho → proposta */
-.cp-bubble { display: flex; gap: 10px; align-items: flex-end; margin-bottom: 14px; }
-.cp-bubble .av { width: 34px; height: 34px; border-radius: 50%; background: #EFEDE8; display: grid; place-items: center; color: var(--ink-2); font-size: 17px; flex: 0 0 auto; }
-.cp-bubble p { margin: 0; background: #F3F1EC; border-radius: 16px 16px 16px 4px; padding: 10px 14px; font-weight: 600; }
-.cp-pains { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin-bottom: 12px; }
-.cp-pains button { appearance: none; font: 600 14.5px/1.2 var(--font); color: var(--ink); background: #fff; border: 1.5px solid var(--line); border-radius: 14px; padding: 12px; display: flex; gap: 8px; align-items: center; text-align: left; cursor: pointer; min-height: 54px; transition: border-color .2s, background .2s; }
-.cp-pains button svg { font-size: 18px; color: var(--pc); flex: 0 0 auto; }
-.cp-pains button[aria-pressed="true"] { border-color: var(--pc); background: color-mix(in srgb, var(--pc) 9%, #fff); }
-.cp-sol { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin-bottom: 8px; animation: fxUp .4s backwards; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: start; }
-.cp-sol b { font-size: 14.5px; }
-.cp-sol p { margin: 0; grid-column: 1; font-size: 13.5px; color: var(--ink-2); line-height: 1.4; }
-.cp-sol strong { grid-row: 1 / span 2; grid-column: 2; font-size: 22px; letter-spacing: -.02em; color: var(--blue-d); text-align: right; line-height: 1; }
-.cp-sol strong small { display: block; font-size: 11px; font-weight: 600; color: var(--ink-3); max-width: 9em; letter-spacing: 0; margin-top: 3px; }
-.cp-prop { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; margin-bottom: 14px; animation: fxMask .7s backwards; }
-.cp-prop .ph { background: var(--blue); color: #fff; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 14px; }
-.cp-prop ul { list-style: none; margin: 0; padding: 8px 14px; }
-.cp-prop li { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
-.cp-prop li:last-child { border-bottom: 0; }
-.cp-prop li b { color: var(--blue-d); white-space: nowrap; }
-.cp-prop .pf { background: var(--blue-s); color: var(--blue-d); padding: 10px 14px; font-size: 13px; font-weight: 700; display: flex; justify-content: space-between; }
-
-/* 4 · na pista: celular */
-.np-phone { width: min(300px, 100%); aspect-ratio: 9 / 18.5; max-height: 56vh; margin: 0 auto 12px; border-radius: 34px; background: #111; padding: 9px; box-shadow: 0 24px 50px -24px rgba(17,24,39,.6); }
-.np-phone iframe { width: 100%; height: 100%; border: 0; border-radius: 26px; background: #000; display: block; }
-@media (min-width: 861px) { .np-phone { max-height: 60vh; } }
-@media (max-width: 860px) { .g-sheet.tall { max-height: 94vh; } @supports (height: 1dvh) { .g-sheet.tall { max-height: 94dvh; } } .np-phone { width: 100%; aspect-ratio: auto; height: 72vh; max-height: none; padding: 5px; border-radius: 26px; } .np-phone iframe { border-radius: 21px; } }
-
+.g-prog { display: flex; gap: 6px; }
+.g-prog span { width: 34px; height: 8px; border-radius: 8px; background: var(--line); }
+.g-prog span.ok, .g-prog span.cur { background: var(--ink); }
+.g-prog span.cur { opacity: .55; }
+@media (max-width: 620px) { .g-pill .lbl { display: none; } .g-pill { padding: 0 12px; } .g-prog span { width: 24px; } }
+.g-stage { max-width: 760px; margin: 0 auto; padding: 16px 18px calc(48px + env(safe-area-inset-bottom, 0px)); }
+.g-stage.wide { max-width: 1040px; }
+.g-stage h2 { font-size: clamp(26px, 4.4vw, 38px); letter-spacing: -.03em; line-height: 1.08; margin: 10px 0 8px; text-wrap: balance; }
+.g-stage h2:focus { outline: none; }
+.gs-lead { color: var(--ink-2); margin: 0 0 16px; font-size: 17px; }
+.g-note { font-size: 13.5px; color: var(--ink-3); margin: 12px 0; }
+.g-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.g-acts .btn { height: 46px; }
+.g-eval { display: grid; grid-template-columns: minmax(0, 270px) minmax(0, 1fr); gap: 22px; align-items: start; }
+.g-eval img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 18px; image-rendering: pixelated; background: var(--night, #0F1420); }
+.g-eval h3 { margin: 0 0 12px; font-size: 20px; }
+.g-eval .g-acts { margin-top: 0; }
+@media (max-width: 620px) { .g-eval { grid-template-columns: minmax(0, 1fr); gap: 14px; } .g-eval img { width: min(230px, 70%); margin: 0 auto; } }
+.g-verdicts { display: grid; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+.g-verdicts li { display: flex; justify-content: space-between; align-items: center; gap: 12px; border: 1px solid var(--line); background: #fff; border-radius: 12px; padding: 10px 14px; font-weight: 600; font-size: 15px; }
+.g-verdicts b { border-radius: 999px; padding: 3px 12px; font-size: 13.5px; white-space: nowrap; }
+.g-verdicts b.ok, .g-data td.ok { background: #ECFDF3; color: #05603A; }
+.g-verdicts b.no { background: #FEF3F2; color: #912018; }
+.g-why { margin: 12px 0; color: var(--ink-2); }
+.g-data { width: 100%; border-collapse: collapse; background: #fff; font-size: 14.5px; font-variant-numeric: tabular-nums; }
+.g-data th, .g-data td { border-bottom: 1px solid var(--line); padding: 10px 6px; text-align: right; }
+.g-data th:first-child { text-align: left; }
+.g-data thead th { font-size: 12.5px; color: var(--ink-3); }
+@media (max-width: 520px) { .g-data { font-size: 12.5px; } .g-data thead th { font-size: 11px; } .g-data th, .g-data td { padding: 8px 3px; } }
+.g-pick { display: grid; gap: 8px; margin-top: 14px; }
+.g-pick button { appearance: none; text-align: left; font: 600 15px/1.3 var(--font); color: var(--ink); background: #fff; border: 1.5px solid var(--line); border-radius: 14px; padding: 13px 16px; cursor: pointer; }
+.g-pick button:hover { border-color: var(--ink-3); }
+.g-pick button[aria-pressed="true"] { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(17,24,39,.12); }
+.g-report { border: 1px solid var(--line); background: #fff; border-radius: 16px; padding: 16px 18px; margin-top: 16px; }
+.g-report h3 { margin: 0 0 8px; font-size: 16px; }
+.g-report ul { margin: 0 0 14px; padding-left: 18px; display: grid; gap: 6px; color: var(--ink-2); font-size: 15px; }
+.g-report ul:last-child { margin-bottom: 0; }
+.g-stage .kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 16px 0 0; }
+.g-stage .kpis div { background: #F7F6F3; border-radius: 14px; padding: 12px; font-size: 12.5px; line-height: 1.3; color: var(--ink-2); }
+.g-stage .kpis strong { display: block; font-size: 22px; letter-spacing: -.02em; color: var(--ink); }
+.g-stage .app.real .fit { height: 64vh; }
 /* final */
 .fin-list { display: grid; gap: 8px; margin: 0 0 16px; }
 .fin-list a { display: flex; align-items: center; gap: 10px; text-decoration: none; border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; font-weight: 600; font-size: 15px; }
 .fin-list a .ic { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; color: #fff; font-size: 16px; flex: 0 0 auto; }
 .fin-list a .ar { margin-left: auto; color: var(--ink-3); }
 .fin-list a small { display: block; font-size: 12.5px; font-weight: 500; color: var(--ink-3); }
-@media (prefers-reduced-motion: reduce) { .ch-card, .g-sheet, .gs-win, .we-card, .mo-fmts div, .cp-sol, .cp-prop, .we-dots i, .g-leads.bump, .shake, .g-intro .card { animation: none !important; } .pv-game .road::after, .pv-game .van { animation: none; } }
-html.still .pv-game .road::after, html.still .pv-game .van { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .ch-card { animation: none !important; } }
 html.choosing body { overflow: hidden; }
 
 /* ---------- 5ª etapa: medir (atravessa o funil inteiro, por isso em destaque) ---------- */
@@ -777,8 +678,8 @@ html.choosing body { overflow: hidden; }
 .cmp th:first-child, .cmp td:first-child { text-align: left; }
 .cmp tbody th { font-weight: 400; }
 .cmp thead th { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-3); }
-.cmp td.best::before, .me-cards.done .me-row b.best::before { content: "✓ "; }
-.cmp td.worst::before, .me-cards.done .me-row b.worst::before { content: "✕ "; }
+.cmp td.best::before { content: "✓ "; }
+.cmp td.worst::before { content: "✕ "; }
 .cmp tbody th { font-weight: 600; white-space: normal; min-width: 150px; }
 .dpanel h3 + .rep-list { margin-top: 10px; }
 .rep-list { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 14.5px; line-height: 1.45; color: var(--ink-2); }
@@ -799,25 +700,6 @@ html.choosing body { overflow: hidden; }
 .steps5 .q { display: block; font-size: 13px; font-weight: 700; margin: 10px 0 2px; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .steps5 h3 { font-size: 18px; }
 .steps5 p { margin: 0; font-size: 14.5px; color: var(--ink-2); }
-.g-stops div.gm { background: var(--night); color: #fff; box-shadow: inset 0 0 0 2px transparent; background: linear-gradient(var(--night), var(--night)) padding-box, var(--grad) border-box; border: 2px solid transparent; }
-.me-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
-.me-card { appearance: none; font: inherit; color: inherit; text-align: left; cursor: pointer; border: 1.5px solid var(--line); background: #fff; border-radius: 14px; padding: 12px; display: grid; gap: 6px; align-content: start; transition: border-color .15s, transform .15s, box-shadow .15s; }
-.me-card:hover:not([aria-disabled="true"]) { transform: translateY(-2px); border-color: var(--ink-3); }
-.me-card[aria-disabled="true"] { cursor: default; }
-.me-card .h { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 15px; }
-.me-card .h i.d { width: 10px; height: 10px; border-radius: 50%; flex: none; }
-.me-card .dsc { font-size: 12.5px; color: var(--ink-3); line-height: 1.3; margin-bottom: 2px; }
-.me-row { display: flex; justify-content: space-between; gap: 8px; font-size: 13.5px; border-top: 1px solid var(--line); padding-top: 6px; }
-.me-row .g { color: var(--ink-2); }
-.me-row b.best { color: #166534; } .me-row b.worst { color: #B42318; }
-.me-row.f { display: none; }
-.me-cards.done .me-row.f { display: flex; animation: fxUp .5s cubic-bezier(.2,.7,.2,1) backwards; }
-.me-cards.done .me-row.f1 { border-top: 1.5px dashed var(--ink-3); }
-.me-card.pick { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(17,24,39,.12); }
-.me-say:empty { display: none; }
-.me-say { border-radius: 12px; padding: 12px 14px; font-size: 15px; font-weight: 600; line-height: 1.45; }
-.me-say.ok { background: #ECFDF3; color: #05603A; } .me-say.no { background: #FEF3F2; color: #912018; } .me-say.mid { background: #FFF7E6; color: #93370D; }
-@media (max-width: 620px) { .me-cards { grid-template-columns: minmax(0, 1fr); } .g-stops { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 1000px) { .steps5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .steps5 { grid-template-columns: minmax(0, 1fr); } }
 
@@ -1508,51 +1390,25 @@ html.choosing body { overflow: hidden; }
         <span class="tx"><b><i data-lucide="layout-template"></i><span lang="pt">Site</span><span lang="en">Website</span></b><span lang="pt">Leitura direta: projetos, números e contato.</span><span lang="en">Straight read: projects, numbers and contact.</span><em lang="pt">~3 min</em><em lang="en">~3 min</em></span>
       </button>
       <button type="button" class="ch-card is-game" data-pick="jogo" style="--d:180ms">
-        <span class="pv"><span class="pv-game"><span class="hills"></span>
-          <span class="sign" style="left:62%"><i style="background:var(--orange)"></i></span><span class="sign" style="left:84%;bottom:78px"><i style="background:var(--green)"></i></span>
-          <span class="road"></span>
-          <svg class="van" viewBox="0 0 74 40" aria-hidden="true"><rect x="2" y="4" width="58" height="26" rx="6" fill="#fff" stroke="#111827" stroke-width="2"/><path d="M60 12h6l6 9v9H60z" fill="#fff" stroke="#111827" stroke-width="2" stroke-linejoin="round"/><rect x="2" y="20" width="58" height="5" fill="#7A5AF8"/><path d="M62 14h4l4 6h-8z" fill="#9DB4D6"/><circle cx="16" cy="32" r="6" fill="#111827"/><circle cx="56" cy="32" r="6" fill="#111827"/><circle cx="16" cy="32" r="2.4" fill="#D1D5DB"/><circle cx="56" cy="32" r="2.4" fill="#D1D5DB"/></svg>
-        </span></span>
-        <span class="tx"><b><i data-lucide="gamepad-2"></i><span lang="pt">Jogo</span><span lang="en">Game</span></b><span lang="pt">Dirija pela estrada do funil e jogue cada projeto.</span><span lang="en">Drive down the funnel road and play each project.</span><em lang="pt">~5 min · celular ou computador</em><em lang="en">~5 min · phone or desktop</em></span>
+        <span class="pv"><span class="pv-game"><img src="img/jogo/cena-3.webp" alt="" width="216" height="384" loading="lazy"><span class="vd"><b class="ok"><i data-lucide="check"></i><span lang="pt">Passa</span><span lang="en">Pass</span></b><b class="no"><i data-lucide="repeat"></i><span lang="pt">Refaz</span><span lang="en">Redo</span></b></span></span></span>
+        <span class="tx"><b><i data-lucide="gamepad-2"></i><span lang="pt">Jogo</span><span lang="en">Game</span></b><span lang="pt">Aprove o trabalho dos meus agentes e compare com eles.</span><span lang="en">Review my agents' work and compare your call with theirs.</span><em lang="pt">~2 min · celular ou computador</em><em lang="en">~2 min · phone or desktop</em></span>
       </button>
     </div>
     <p class="ch-foot"><span lang="pt">Aberto a vagas remotas.</span><span lang="en">Open to remote roles.</span></p>
   </div>
 </div>
 
-<!-- ======================= JOGO: A ESTRADA DO FUNIL ======================= -->
-<div id="view-game" class="game" role="region" aria-label="Game: the funnel road" data-label-en="Game: the funnel road" data-label-pt="Jogo: a estrada do funil" hidden>
-  <canvas id="g-cv" aria-hidden="true"></canvas>
+<!-- ======================= JOGO: VOCÊ APROVA, O AGENTE CONFERE ======================= -->
+<div id="view-game" class="game" role="region" aria-label="Game: you approve, the agent checks" data-label-en="Game: you approve, the agent checks" data-label-pt="Jogo: você aprova, o agente confere" hidden>
   <div class="g-hud">
     <a class="g-pill" href="#" data-exit aria-label="View as site" data-label-en="View as site" data-label-pt="Ver como site"><i data-lucide="layout-template"></i><span class="lbl"><span lang="pt">Ver como site</span><span lang="en">View as site</span></span></a>
     <div class="g-prog" id="g-prog" role="group" aria-label="Progress" data-label-en="Progress" data-label-pt="Progresso"></div>
-    <span class="g-pill g-leads" id="g-leads-pill" title="Leads"><i data-lucide="users"></i><b id="g-leads">0</b><span class="lbl">leads</span></span>
     <span class="lang" role="group" aria-label="Idioma / Language">
       <button type="button" data-set-lang="pt" aria-pressed="false">PT</button>
       <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
     </span>
   </div>
-  <div class="g-hint" id="g-hint"><span lang="pt">Segure para dirigir</span><span lang="en">Hold to drive</span></div>
-  <button type="button" class="g-pedal" id="g-pedal" aria-label="Hold to drive" data-label-en="Hold to drive" data-label-pt="Segure para dirigir"><i data-lucide="gauge"></i><small><span lang="pt">Segure</span><span lang="en">Hold</span></small></button>
-
-  <div class="g-intro" id="g-intro" role="dialog" aria-labelledby="g-intro-t">
-    <div class="card">
-      <span class="badge"><i data-lucide="gamepad-2"></i><span lang="pt">Modo jogo</span><span lang="en">Game mode</span></span>
-      <h2 id="g-intro-t"><span lang="pt">A estrada do funil</span><span lang="en">The funnel road</span></h2>
-      <p><span lang="pt">Cada parada é uma etapa do funil e um projeto meu. Dirija, pare e resolva o problema do jeito que eu resolvi.</span><span lang="en">Each stop is a funnel stage and one of my projects. Drive, stop and solve the problem the way I did.</span></p>
-      <div class="g-stops">
-        <div style="--s:var(--orange-s);--d:var(--orange-d)"><i data-lucide="megaphone"></i><span lang="pt">Atrair</span><span lang="en">Attract</span></div>
-        <div style="--s:var(--green-s);--d:var(--green-d)"><i data-lucide="sprout"></i><span lang="pt">Nutrir</span><span lang="en">Nurture</span></div>
-        <div style="--s:var(--blue-s);--d:var(--blue-d)"><i data-lucide="handshake"></i><span lang="pt">Converter</span><span lang="en">Convert</span></div>
-        <div style="--s:var(--violet-s);--d:var(--violet-d)"><i data-lucide="heart-handshake"></i><span lang="pt">Reter</span><span lang="en">Retain</span></div>
-        <div class="gm" style="--s:var(--night);--d:#fff"><i data-lucide="chart-line"></i><span lang="pt">Medir</span><span lang="en">Measure</span></div>
-      </div>
-      <button type="button" class="btn primary" id="g-start"><i data-lucide="play"></i><span lang="pt">Partiu</span><span lang="en">Let's go</span></button>
-      <div class="g-keys"><span lang="pt">Segure o botão, a tela ou</span><span lang="en">Hold the button, the screen or</span> <kbd><span lang="pt">espaço</span><span lang="en">space</span></kbd> <kbd>→</kbd></div>
-    </div>
-  </div>
-
-  <div class="g-sheet" id="g-sheet" hidden role="dialog" aria-modal="false" tabindex="-1" aria-label="Project stop" data-label-en="Project stop" data-label-pt="Parada do projeto"></div>
+  <div class="g-stage" id="g-stage"></div>
 </div>
 
 <script>
@@ -1943,7 +1799,7 @@ function renderIcons() {
     var url = a.getAttribute("href"), en = document.documentElement.dataset.lang === "en";
     var label = /copiloto/.test(url) ? (en ? "Sales tool" : "Ferramenta de vendas") : "Na Pista";
     if (a.hasAttribute("data-cp-full")) {
-      var box = a.closest(".cp-wrap") || a.closest(".g-sheet") || document, f = box.querySelector(".app.real iframe");
+      var box = a.closest(".cp-wrap") || a.closest(".g-stage") || document, f = box.querySelector(".app.real iframe");
       try { var h = f && f.contentWindow.location.hash; if (h) url += h; } catch (er) {}
     }
     fsOpen(url, label, a);
@@ -2151,485 +2007,122 @@ function renderIcons() {
 
 
   /* =====================================================================
-     MODO JOGO: "A estrada do funil". Uma van anda pela estrada; cada parada
-     é uma etapa do funil e um projeto, com uma mini-interação. Rota #jogo.
+     MODO JOGO: "Você aprova, o agente confere". Três rodadas: quem joga faz o papel
+     da pessoa no fim do fluxo e compara com o agente. Rota #jogo.
      ===================================================================== */
   function T(pt, en) { return '<span lang="pt">' + pt + '</span><span lang="en">' + en + "</span>"; }
-  var GC = { orange: ["#F26A1B", "#B4470A", "#FFF1E6"], green: ["#0E9F6E", "#057A55", "#E7F6EF"], blue: ["#2E5BFF", "#1E40CC", "#ECF0FF"], violet: ["#7A5AF8", "#5B3FD6", "#F1EDFF"], ink: ["#1E2A47", "#111827", "#EEF0F5"] };
-  var GST = [
-    { k: "motor", x: 1100, col: "orange", si: "megaphone", s: ["Atrair", "Attract"], sn: ["Motor de vídeo", "Video engine"], n: ["Motor de vídeo próprio", "In-house video engine"] },
-    { k: "webinars", x: 2700, col: "green", si: "sprout", s: ["Nutrir", "Nurture"], sn: ["Webinars", "Webinars"], n: ["Webinars que se organizam sozinhos", "Webinars that set themselves up"] },
-    { k: "copiloto", x: 4300, col: "blue", si: "handshake", s: ["Converter", "Convert"], sn: ["Copiloto de vendas", "Sales copilot"], n: ["Copiloto de demo para vendas", "A demo copilot for sales"] },
-    { k: "napista", x: 5900, col: "violet", si: "heart-handshake", s: ["Reter", "Retain"], sn: ["Na Pista", "Na Pista"], n: ["Na Pista: treino que parece jogo", "Na Pista: training that plays like a game"] },
-    { k: "medir", x: 7500, col: "ink", si: "chart-line", s: ["Medir", "Measure"], sn: ["Relatório de anúncios", "Ads report"], n: ["Qual criativo você escalaria?", "Which creative would you scale?"] }
+  var gStage = document.getElementById("g-stage"), gView = document.getElementById("view-game");
+  var G = { step: "intro", i: 0, you: 0, started: false };
+  /* Cenas e veredictos reais da rodada 3 do verificador (27/12/2026), escolhidas para o jogo.
+     juiz e eu: true = passa, false = refaz */
+  var SC = [
+    { juiz: true, eu: true, why: ["Passou nos dois.", "It passed with both."] },
+    { juiz: false, eu: false, why: ["Refeita. O meu motivo: o bruxo Gul'dan some no verde.", "Redone. My reason: the warlock Gul'dan gets lost in the green."] },
+    { juiz: true, eu: false, why: ["O verificador deixou escapar: a etiqueta está fora da cabeça do dono e a tumba ficou pequena.", "The checker missed it: the label isn't over its owner's head and the tomb looks small."] },
+    { juiz: false, eu: false, why: ["Eu tinha aprovado. Quando vi o alerta dele, concordei.", "I had approved it. When I saw its flag, I agreed."] },
+    { juiz: false, eu: false, why: ["Refeita. O meu motivo: o rosto do Anduin, o rei de Stormwind.", "Redone. My reason: the face of Anduin, the king of Stormwind."] }
   ];
-  var GEND = 9000, GFONT = "Figtree, system-ui, -apple-system, 'Segoe UI', sans-serif";
-  var G = { on: false, started: false, x: 0, v: 0, hold: false, done: {}, leads: 0, busy: false, raf: 0, last: 0, t: 0, puffs: [], pops: [], dots: [], w: 0, h: 0, ctx: null, cv: null, zi: -1, cur: null, hintOff: false, pt: 0 };
-  var BG = [251, 250, 248];
-  function hx(c) { return [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)]; }
-  function mixc(a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; }
-  function rgb(c, a) { return "rgba(" + (c[0] | 0) + "," + (c[1] | 0) + "," + (c[2] | 0) + "," + (a == null ? 1 : a) + ")"; }
-  var ZC = GST.map(function (s) { return hx(GC[s.col][0]); });
-  var ZB = GST.slice(1).map(function (st, i) { return (GST[i].x + st.x) / 2; }), ZN = ZB.length;
-  function zoneCol(x) {
-    for (var i = 0; i < ZN; i++) {
-      if (x < ZB[i] - 260) return ZC[i];
-      if (x < ZB[i] + 260) return mixc(ZC[i], ZC[i + 1], (x - ZB[i] + 260) / 520);
-    }
-    return ZC[ZN];
-  }
-  function zoneIdx(x) { for (var i = 0; i < ZN; i++) if (x < ZB[i]) return i; return ZN; }
-  // faixas da estrada por etapa: o funil (5 → 4 → 3 → 2, e Medir segue na mão dupla), com a transição em rampa entre as zonas
-  var GLANES = [5, 4, 3, 2, 2];
-  function lanesAt(x) {
-    for (var i = 0; i < ZN; i++) {
-      if (x < ZB[i] - 260) return GLANES[i];
-      if (x < ZB[i] + 260) { var t = (x - ZB[i] + 260) / 520; t = t * t * (3 - 2 * t); return GLANES[i] + (GLANES[i + 1] - GLANES[i]) * t; }
-    }
-    return GLANES[ZN];
-  }
-  function rnd(i) { var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
-  function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
-
-  /* ícones Lucide no canvas (mesmo ICONS do site) */
-  var IP = {};
-  function iconPaths(n) {
-    if (IP[n]) return IP[n];
-    var s = ICONS[n] || "", out = [], m, re = /<(path|circle|rect|line|ellipse|polyline|polygon)([^>]*)\/?>/g;
-    while ((m = re.exec(s))) {
-      var at = {}, ra = /([\w-]+)="([^"]*)"/g, q, p = new Path2D(), tag = m[1];
-      while ((q = ra.exec(m[2]))) at[q[1]] = q[2];
-      var f = function (k) { return parseFloat(at[k] || 0); };
-      if (tag === "path") p = new Path2D(at.d);
-      else if (tag === "circle") p.arc(f("cx"), f("cy"), f("r"), 0, Math.PI * 2);
-      else if (tag === "ellipse") p.ellipse(f("cx"), f("cy"), f("rx"), f("ry"), 0, 0, Math.PI * 2);
-      else if (tag === "rect") { if (p.roundRect) p.roundRect(f("x"), f("y"), f("width"), f("height"), f("rx")); else p.rect(f("x"), f("y"), f("width"), f("height")); }
-      else if (tag === "line") { p.moveTo(f("x1"), f("y1")); p.lineTo(f("x2"), f("y2")); }
-      else { var pts = (at.points || "").trim().split(/[\s,]+/).map(Number); for (var k = 0; k < pts.length; k += 2) { if (k) p.lineTo(pts[k], pts[k + 1]); else p.moveTo(pts[0], pts[1]); } if (tag === "polygon") p.closePath(); }
-      out.push(p);
-    }
-    return (IP[n] = out);
-  }
-  function drawIcon(c, n, x, y, size, color) {
-    c.save(); c.translate(x - size / 2, y - size / 2); c.scale(size / 24, size / 24);
-    c.strokeStyle = color; c.lineWidth = 2.2; c.lineCap = "round"; c.lineJoin = "round";
-    iconPaths(n).forEach(function (p) { c.stroke(p); }); c.restore();
-  }
-  function fitFont(c, txt, weight, size, max) { c.font = weight + " " + size + "px " + GFONT; while (size > 9 && c.measureText(txt).width > max) { size -= 1; c.font = weight + " " + size + "px " + GFONT; } }
-
-  function gDots() {
-    G.dots = [];
-    for (var x = 300; x < GEND - 200; x += 62) {
-      if (GST.some(function (s) { return Math.abs(s.x - x) < 180; })) continue;
-      G.dots.push({ x: x, got: false, ph: rnd(x) * 6 });
-    }
-  }
-  function gSize() {
-    var r = G.cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
-    G.w = r.width; G.h = r.height;
-    G.cv.width = Math.round(G.w * dpr); G.cv.height = Math.round(G.h * dpr);
-    G.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-  function hills(c, off, base, amp, fq, col, w) {
-    c.fillStyle = rgb(col); c.beginPath(); c.moveTo(0, base + 2);
-    for (var x = 0; x <= w + 20; x += 20) { var X = x + off; c.lineTo(x, base - amp * (.55 + .3 * Math.sin(X * fq) + .15 * Math.sin(X * fq * 2.7 + 1.3))); }
-    c.lineTo(w, base + 2); c.closePath(); c.fill();
-  }
-
-  function drawVan(c, x, y, s, col, t, v) {
-    var bob = REDUCED ? 0 : Math.sin(t * 22) * Math.min(1, v / 220) * 1.3;
-    c.save(); c.translate(x, y); c.scale(s, s);
-    c.fillStyle = "rgba(17,24,39,.16)"; c.beginPath(); c.ellipse(0, 1, 62, 6, 0, 0, Math.PI * 2); c.fill();
-    c.translate(0, -bob);
-    var body = new Path2D();
-    body.moveTo(-50, -60); body.lineTo(28, -60); body.quadraticCurveTo(37, -60, 42, -53); body.lineTo(55, -34);
-    body.quadraticCurveTo(59, -29, 59, -23); body.lineTo(59, -15); body.quadraticCurveTo(59, -10, 54, -10);
-    body.lineTo(-54, -10); body.quadraticCurveTo(-59, -10, -59, -15); body.lineTo(-59, -51); body.quadraticCurveTo(-59, -60, -50, -60); body.closePath();
-    c.fillStyle = "#fff"; c.fill(body);
-    c.save(); c.clip(body); c.fillStyle = rgb(col); c.fillRect(-60, -29, 120, 7); c.restore();
-    c.fillStyle = "#A9BCD9"; c.beginPath(); c.moveTo(27, -54); c.lineTo(37, -54); c.lineTo(50, -35); c.lineTo(27, -35); c.closePath(); c.fill();
-    c.fillStyle = "rgba(255,255,255,.55)"; c.beginPath(); c.moveTo(31, -54); c.lineTo(35, -54); c.lineTo(31, -45); c.closePath(); c.fill();
-    c.lineWidth = 2.6; c.strokeStyle = "#111827"; c.lineJoin = "round"; c.stroke(body);
-    c.lineWidth = 1.6; c.beginPath(); c.moveTo(22, -58); c.lineTo(22, -12); c.stroke();
-    // marca: os quatro pontos
-    var dc = ["#F26A1B", "#0E9F6E", "#2E5BFF", "#7A5AF8"];
-    for (var i = 0; i < 4; i++) { c.fillStyle = dc[i]; c.beginPath(); c.arc(-26 + (i % 2) * 9, -48 + Math.floor(i / 2) * 9, 3.4, 0, Math.PI * 2); c.fill(); }
-    c.fillStyle = "#FFD66B"; rr(c, 53, -22, 6, 6, 2); c.fill();
-    c.fillStyle = "#F04438"; rr(c, -59, -24, 4, 8, 1.5); c.fill();
-    var ang = G.x / 10;
-    [-34, 34].forEach(function (wx) {
-      c.fillStyle = "#111827"; c.beginPath(); c.arc(wx, -10, 11, 0, Math.PI * 2); c.fill();
-      c.fillStyle = "#D1D5DB"; c.beginPath(); c.arc(wx, -10, 4.6, 0, Math.PI * 2); c.fill();
-      c.strokeStyle = "#6B7280"; c.lineWidth = 1.6; c.beginPath();
-      for (var k = 0; k < 3; k++) { var a = ang + k * 2.094; c.moveTo(wx + Math.cos(a) * 4.6, -10 + Math.sin(a) * 4.6); c.lineTo(wx + Math.cos(a) * 9, -10 + Math.sin(a) * 9); }
-      c.stroke();
-    });
-    c.restore();
-  }
-
-  function gDraw() {
-    var c = G.ctx, w = G.w, h = G.h;
-    if (!w || !h) return;
-    var s = gScale(w, h);
-    var vanX = w < 700 ? w * .27 : w * .3, cam = G.x - vanX;
-    var gy = gGround(w, h), rh = 66 * s;
-    var zc = zoneCol(G.x);
-    var g = c.createLinearGradient(0, 0, 0, gy);
-    g.addColorStop(0, rgb(mixc(BG, zc, .03))); g.addColorStop(1, rgb(mixc(BG, zc, .17)));
-    c.fillStyle = g; c.fillRect(0, 0, w, gy + 2);
-    c.fillStyle = rgb(mixc(BG, zc, .2)); c.beginPath(); c.arc(w * .8 - cam * .02 % 40, gy * .36, Math.min(w, h) * .1, 0, Math.PI * 2); c.fill();
-    // nuvens e a etapa escrita no céu
-    c.fillStyle = "rgba(255,255,255,.75)";
-    for (var ci = 0; ci < 4; ci++) { var cx = ((ci * 420 - cam * .06) % (w + 400) + w + 400) % (w + 400) - 200, cy = gy * (.16 + .1 * (ci % 2)); c.beginPath(); c.arc(cx, cy, 26 * s, 0, 7); c.arc(cx + 30 * s, cy - 10 * s, 32 * s, 0, 7); c.arc(cx + 64 * s, cy, 24 * s, 0, 7); c.fill(); c.fillRect(cx, cy, 64 * s, 24 * s); }
-    var zw = L(GST[zoneIdx(G.x)].s).toUpperCase(); c.fillStyle = rgb(mixc(BG, zc, .13)); c.textAlign = "left";
-    fitFont(c, zw, 800, Math.round(Math.min(w * .17, 200)), w * .9); c.fillText(zw, Math.max(16, w * .05), gy * .5);
-    hills(c, cam * .12, gy, 110 * s, .0035, mixc(BG, zc, .16), w);
-    hills(c, cam * .25 + 500, gy, 64 * s, .006, mixc(BG, zc, .26), w);
-    // prédios e árvores (parallax .55)
-    var p = .55, step = 92 * s, i0 = Math.floor((cam * p) / step) - 2, i1 = i0 + Math.ceil(w / step) + 4;
-    for (var i = i0; i <= i1; i++) {
-      var r = rnd(i), bx = i * step - cam * p, col = zoneCol(cam + bx);
-      if (r < .55) {
-        var bw = (48 + rnd(i + 9) * 40) * s, bh = (50 + rnd(i + 3) * 110) * s;
-        c.fillStyle = rgb(mixc(BG, col, .34)); rr(c, bx, gy - bh, bw, bh + 4, 6 * s); c.fill();
-        c.fillStyle = rgb(mixc(BG, col, .12));
-        for (var wy = gy - bh + 12 * s; wy < gy - 14 * s; wy += 16 * s) for (var wx = bx + 9 * s; wx < bx + bw - 12 * s; wx += 14 * s) c.fillRect(wx, wy, 6 * s, 7 * s);
-      } else if (r < .85) {
-        var th = (26 + rnd(i + 5) * 24) * s;
-        c.fillStyle = rgb(mixc(BG, col, .5)); c.fillRect(bx + 18 * s, gy - th, 4 * s, th);
-        c.fillStyle = rgb(mixc(BG, col, .42)); c.beginPath(); c.arc(bx + 20 * s, gy - th - 10 * s, (16 + rnd(i + 7) * 8) * s, 0, Math.PI * 2); c.fill();
-      }
-    }
-    // placas das paradas
-    GST.forEach(function (st, k) {
-      var sx = st.x - cam, bw = 236 * s, bh = 96 * s, by = gy - 64 * s - bh;
-      if (sx < -bw || sx > w + bw) return;
-      var col = hx(GC[st.col][0]);
-      c.fillStyle = "#9CA3AF"; c.fillRect(sx - bw * .32, by + bh - 4, 6 * s, gy - by - bh + 4); c.fillRect(sx + bw * .32 - 6 * s, by + bh - 4, 6 * s, gy - by - bh + 4);
-      c.save(); c.shadowColor = "rgba(17,24,39,.18)"; c.shadowBlur = 20 * s; c.shadowOffsetY = 8 * s;
-      rr(c, sx - bw / 2, by, bw, bh, 18 * s); c.fillStyle = "#fff"; c.fill(); c.restore();
-      c.fillStyle = rgb(col); c.beginPath(); c.arc(sx - bw / 2 + 38 * s, by + bh / 2, 22 * s, 0, Math.PI * 2); c.fill();
-      drawIcon(c, st.si, sx - bw / 2 + 38 * s, by + bh / 2, 24 * s, "#fff");
-      var tx = sx - bw / 2 + 72 * s, max = bw - 72 * s - 16 * s;
-      c.textBaseline = "alphabetic"; c.textAlign = "left";
-      c.fillStyle = rgb(col); fitFont(c, (L(["Parada ", "Stop "]) + (k + 1) + " · " + L(st.s)).toUpperCase(), 800, Math.round(11 * s), max);
-      c.fillText((L(["Parada ", "Stop "]) + (k + 1) + " · " + L(st.s)).toUpperCase(), tx, by + 40 * s);
-      c.fillStyle = "#111827"; fitFont(c, L(st.sn), 800, Math.round(18 * s), max); c.fillText(L(st.sn), tx, by + 64 * s);
-      if (G.done[st.k]) {
-        c.fillStyle = rgb(col); c.beginPath(); c.arc(sx + bw / 2 - 6 * s, by + 6 * s, 14 * s, 0, Math.PI * 2); c.fill();
-        c.strokeStyle = "#fff"; c.lineWidth = 2.6 * s; c.lineCap = "round"; c.beginPath(); c.moveTo(sx + bw / 2 - 12 * s, by + 6 * s); c.lineTo(sx + bw / 2 - 8 * s, by + 10 * s); c.lineTo(sx + bw / 2 + 0 * s, by + 2 * s); c.stroke();
-      }
-    });
-    // calçada, chão e a estrada-funil: 5 faixas de mão única em Atrair, afunilando até a mão dupla simples em Reter
-    var top = gy + 8 * s, LW = 26 * s, SX = 8;
-    c.fillStyle = rgb(mixc(BG, zc, .08)); c.fillRect(0, gy - 2, w, 10 * s);
-    c.fillStyle = rgb(mixc(BG, zc, .14)); c.fillRect(0, top, w, h - top);
-    var bot = [];
-    for (var bx2 = 0; bx2 <= w + SX; bx2 += SX) bot.push(top + LW * lanesAt(cam + bx2));
-    c.fillStyle = rgb(mixc(BG, zc, .24)); c.beginPath(); c.moveTo(0, top);
-    bot.forEach(function (y, j) { c.lineTo(j * SX, y + 5 * s); }); c.lineTo(w + SX, top); c.closePath(); c.fill();
-    c.fillStyle = "#2B303B"; c.beginPath(); c.moveTo(0, top);
-    bot.forEach(function (y, j) { c.lineTo(j * SX, y); }); c.lineTo(w + SX, top); c.closePath(); c.fill();
-    // bordas contínuas (a de baixo acompanha o afunilamento)
-    c.fillStyle = "rgba(255,255,255,.85)"; c.fillRect(0, top + 3 * s, w, 2.5 * s);
-    c.strokeStyle = "rgba(255,255,255,.85)"; c.lineWidth = 2.5 * s; c.beginPath();
-    bot.forEach(function (y, j) { if (j) c.lineTo(j * SX, y - 4 * s); else c.moveTo(0, y - 4 * s); }); c.stroke();
-    // divisórias: brancas tracejadas na mão única; amarela na mão dupla (Reter)
-    var dash = 38 * s, gap = 30 * s, per = dash + gap, ofs = ((cam % per) + per) % per, two = ZB[2];
-    for (var k = 1; k < 5; k++) {
-      for (var dx = -ofs; dx < w; dx += per) {
-        var wx0 = cam + dx, n0 = Math.min(lanesAt(wx0), lanesAt(wx0 + dash));
-        if (k > n0 - .35) continue;
-        c.fillStyle = k === 1 && wx0 > two ? "#F5B70A" : "#FFFFFF";
-        c.fillRect(dx, top + k * LW - 1.5 * s, dash, 3.5 * s);
-      }
-    }
-    var laneY = top + LW * 1.6;
-    // leads
-    var dy0 = laneY - 36 * s;
-    G.dots.forEach(function (d) {
-      if (d.got) return;
-      var sx = d.x - cam; if (sx < -20 || sx > w + 20) return;
-      var col = zoneCol(d.x), yy = dy0 + Math.sin(G.t * 3 + d.ph) * 5 * s;
-      c.fillStyle = rgb(col, .18); c.beginPath(); c.arc(sx, yy, 12 * s, 0, Math.PI * 2); c.fill();
-      c.fillStyle = rgb(col); c.beginPath(); c.arc(sx, yy, 6 * s, 0, Math.PI * 2); c.fill();
-    });
-    G.puffs.forEach(function (pf) { c.fillStyle = "rgba(156,163,175," + Math.max(0, pf.a) + ")"; c.beginPath(); c.arc(pf.x - cam, pf.y, pf.r, 0, Math.PI * 2); c.fill(); });
-    drawVan(c, vanX, laneY, s * .92, zc, G.t, G.v);
-    G.pops.forEach(function (pp) {
-      c.globalAlpha = Math.max(0, 1 - pp.t / .7); c.fillStyle = rgb(pp.c); c.font = "800 " + Math.round(15 * s) + "px " + GFONT; c.textAlign = "center";
-      c.fillText("+1", pp.x - cam, dy0 - 18 * s - pp.t * 50 * s); c.globalAlpha = 1; c.textAlign = "left";
-    });
-    // pórtico final
-    var fx = GEND - cam;
-    if (fx > -200 && fx < w + 200) {
-      var top = gy - 150 * s, half = 150 * s;
-      c.fillStyle = "#111827"; c.fillRect(fx - half, top, 7 * s, laneY - top + 6 * s); c.fillRect(fx + half - 7 * s, top, 7 * s, laneY - top + 6 * s);
-      var gg = c.createLinearGradient(fx - half, 0, fx + half, 0);
-      gg.addColorStop(0, "#F26A1B"); gg.addColorStop(.35, "#0E9F6E"); gg.addColorStop(.68, "#2E5BFF"); gg.addColorStop(1, "#7A5AF8");
-      rr(c, fx - half - 10 * s, top - 22 * s, half * 2 + 20 * s, 50 * s, 14 * s); c.fillStyle = gg; c.fill();
-      c.fillStyle = "#fff"; fitFont(c, L(["Vamos conversar?", "Let's talk?"]), 800, Math.round(20 * s), half * 2 - 20 * s); c.textAlign = "center";
-      c.fillText(L(["Vamos conversar?", "Let's talk?"]), fx, top + 10 * s); c.textAlign = "left";
-    }
-  }
-
-  function gScale(w, h) { return Math.max(.7, Math.min(1.2, Math.min(h / 760, w / 400))); }
-  function gGround(w, h) { var gy = h > w * 1.3 ? h * .64 : h - Math.max(150, h * .24); return Math.min(gy, h - (8 + 26 * 5) * gScale(w, h) - 56); }
-  function gNext() { for (var i = 0; i < GST.length; i++) if (!G.done[GST[i].k]) return GST[i]; return null; }
-  function gStep(dt) {
-    var nxt = gNext(), stopX = nxt ? nxt.x - 40 : GEND;
-    if (G.hold && !G.busy && G.started) G.v = Math.min(560, G.v + 950 * dt);
-    else G.v = Math.max(0, G.v - 750 * dt);
-    var room = stopX - G.x;
-    if (room < 900) G.v = Math.min(G.v, Math.sqrt(2 * 950 * Math.max(0, room)) + 30);
-    G.x = Math.min(stopX, G.x + G.v * dt);
-    if (G.x >= stopX - .5 && !G.busy && G.started) { G.v = 0; G.busy = true; holdOff(); setTimeout(function () { if (nxt) gOpen(nxt); else gFinal(); }, 380); }
-    var s = gScale(G.w, G.h), front = G.x + 40 * s;
-    G.dots.forEach(function (d) {
-      if (!d.got && d.x < front && d.x > G.x - 70 * s) { d.got = true; G.leads++; G.pops.push({ x: d.x, t: 0, c: zoneCol(d.x) }); gLeads(); }
-    });
-    G.pops = G.pops.filter(function (pp) { pp.t += dt; return pp.t < .7; });
-    if (G.v > 60 && G.hold) { G.pt += dt; if (G.pt > .07) { G.pt = 0; var gy = gGround(G.w, G.h); G.puffs.push({ x: G.x - 66 * s, y: gy + 8 * s + 66 * s * .62 - 18 * s, r: 4 * s, a: .45 }); } }
-    G.puffs = G.puffs.filter(function (pf) { pf.x -= 30 * dt; pf.r += 16 * dt; pf.a -= .9 * dt; pf.y -= 6 * dt; return pf.a > 0; });
-    var zi = zoneIdx(G.x); if (zi !== G.zi) { G.zi = zi; gHud(); }
-    var off = G.v > 40 || G.busy || !G.started;
-    if (off !== G.hintOff) { G.hintOff = off; document.getElementById("g-hint").classList.toggle("off", off); }
-  }
-  function gLoop(ms) {
-    if (!G.on) return;
-    var dt = G.last ? Math.min(.05, (ms - G.last) / 1000) : 0; G.last = ms; G.t += dt;
-    gStep(dt); gDraw();
-    G.raf = requestAnimationFrame(gLoop);
-  }
-  function gLeads() { var b = document.getElementById("g-leads"), p = document.getElementById("g-leads-pill"); b.textContent = G.leads; p.classList.remove("bump"); void p.offsetWidth; p.classList.add("bump"); }
+  function gVerdict(v) { return '<b class="' + (v ? "ok" : "no") + '">' + (v ? T("Passa", "Pass") : T("Refaz", "Redo")) + "</b>"; }
+  function gBtn(act, icon, pt, en, cls) { return '<button type="button" class="btn ' + (cls || "") + '" data-g="' + act + '">' + ico(icon) + T(pt, en) + "</button>"; }
+  function gHead(n, pt, en, title) { return '<span class="badge">' + T("Rodada " + n + " de 3 · " + pt, "Round " + n + " of 3 · " + en) + '</span><h2 tabindex="-1">' + T(title[0], title[1]) + "</h2>"; }
   function gHud() {
-    var zi = zoneIdx(G.x);
-    document.getElementById("g-prog").innerHTML = GST.map(function (st, k) {
-      var d = G.done[st.k];
-      return '<span style="--c:' + GC[st.col][0] + '" class="' + (d ? "ok" : k === zi ? "cur" : "") + '" title="' + L(st.s) + '" role="img" aria-label="' + L(st.s) + (d ? L([": concluída", ": done"]) : k === zi ? L([": você está aqui", ": you are here"]) : "") + '">' + ico(d ? "check" : st.si) + "</span>";
+    var at = { intro: -1, "eval": 0, sum: 0, copilot: 1, report: 2, end: 3 }[G.step];
+    document.getElementById("g-prog").innerHTML = [0, 1, 2].map(function (k) {
+      return '<span class="' + (k < at ? "ok" : k === at ? "cur" : "") + '" role="img" aria-label="' + L(["Rodada ", "Round "]) + (k + 1) + '"></span>';
     }).join("");
-    renderIcons();
   }
-  var pedal = document.getElementById("g-pedal");
-  function holdOn(e) { if (G.busy || !G.started) return; G.hold = true; pedal.classList.add("on"); if (e && e.cancelable) e.preventDefault(); }
-  function holdOff() { G.hold = false; pedal.classList.remove("on"); }
-
-  /* ---------- paradas ---------- */
-  var sheet = document.getElementById("g-sheet");
-  function gActs(st) { return '<div class="gs-acts"><button type="button" class="btn go" data-next>' + T("Seguir viagem", "Keep driving") + ico("arrow-right") + '</button><a class="btn" href="#' + st.k + '">' + T("Ver o projeto completo", "See the full project") + "</a></div>"; }
-  function gOpen(st) {
-    var k = GST.indexOf(st), c = GC[st.col];
-    G.cur = st; pedal.classList.add("busy"); sheet.classList.toggle("wide", st.k === "copiloto" || st.k === "medir"); sheet.classList.toggle("tall", st.k === "napista");
-    sheet.style.setProperty("--c", c[0]); sheet.style.setProperty("--d", c[1]); sheet.style.setProperty("--s", c[2]);
-    sheet.innerHTML = '<div class="gs-top"><span class="gs-chip">' + ico(st.si) + T("Parada " + (k + 1) + " de " + GST.length + " · " + st.s[0], "Stop " + (k + 1) + " of " + GST.length + " · " + st.s[1]) + '</span><button type="button" class="gs-x" data-skip aria-label="' + L(["Fechar", "Close"]) + '">' + ico("x") + "</button></div>" +
-      '<h2 id="gs-t" tabindex="-1">' + T(st.n[0], st.n[1]) + "</h2>" + MINI[st.k].html() + '<div class="gs-win" hidden></div><button type="button" class="gs-skip" data-skip>' + T("Pular esta parada", "Skip this stop") + "</button>";
-    sheet.hidden = false; sheet.scrollTop = 0; renderIcons();
-    MINI[st.k].init(sheet, st); sheetFocus();
-  }
-  function sheetFocus() { var h = sheet.querySelector("h2"); sheet.setAttribute("aria-label", h.innerText); h.focus({ preventScroll: true }); }
-  function gWin(html, st, still) {
-    var w = sheet.querySelector(".gs-win");
-    w.innerHTML = html + gActs(st); w.hidden = false;
-    var sk = sheet.querySelector(".gs-skip"); if (sk) sk.remove();
-    renderIcons(); G.done[st.k] = true; gHud();
-    if (!still) setTimeout(function () { var r = w.getBoundingClientRect(), sr = sheet.getBoundingClientRect(); if (r.top > sr.bottom - 120) sheet.scrollTo({ top: sheet.scrollTop + r.top - sr.top - 80, behavior: REDUCED ? "auto" : "smooth" }); }, 60);
-    return w;
-  }
-  function gClose() { sheet.hidden = true; sheet.innerHTML = ""; G.busy = false; G.cur = null; pedal.classList.remove("busy"); gHud(); pedal.focus({ preventScroll: true }); }
-  sheet.addEventListener("click", function (e) {
-    if (e.target.closest("[data-skip]")) { if (G.cur) G.done[G.cur.k] = true; gClose(); }
-    else if (e.target.closest("[data-next]")) gClose();
-    else if (e.target.closest("[data-replay]")) gReset();
-  });
-
-  var MO = [["list-checks", "Pedido no Notion", "Request in Notion"], ["pen-line", "Roteiro e cenas", "Script and shots"], ["sparkles", "Imagem e vídeo com IA", "AI image and video"], ["clapperboard", "O motor monta", "The engine edits"]];
-  var WE = [["Convite por e-mail", "Email invite", "CRM", "CRM"], ["Landing page", "Landing page", "SEO e LP", "SEO & LP"], ["Roteiro do convidado", "Guest script", "Redação", "Copy"], ["Anúncios", "Ads", "Mídia paga", "Paid media"], ["Posts do evento", "Event posts", "Social", "Social"], ["Peças visuais", "Visuals", "Design", "Design"]];
-  function kpis(arr) { return '<div class="kpis">' + arr.map(function (k) { return "<div><strong>" + k[0] + "</strong>" + T(k[1], k[2]) + "</div>"; }).join("") + "</div>"; }
-  function tween(ms, fn, done) { var t0 = performance.now(); (function tick(now) { var t = Math.min(1, (now - t0) / ms); fn(1 - Math.pow(1 - t, 3)); if (t < 1) requestAnimationFrame(tick); else if (done) done(); })(t0); }
-
-  var MINI = {
-    motor: {
-      html: function () {
-        return '<p class="gs-lead">' + T("Chega um pedido de vídeo. Do jeito antigo, eram 3 dias no After Effects para sair em todos os formatos.", "A video request comes in. The old way, it took 3 days in After Effects to ship every format.") + "</p>" +
-          '<div class="gs-task" role="status">' + ico("mouse-pointer-click") + T("Monte a esteira: toque nas etapas na ordem em que o pedido anda.", "Build the pipeline: tap the steps in the order the request moves.") + "</div>" +
-          '<div class="mo-slots">' + [1, 2, 3, 4].map(function (n) { return "<div>" + n + "</div>"; }).join("") + "</div>" +
-          '<div class="mo-pick">' + [2, 0, 3, 1].map(function (i) { return '<button type="button" data-i="' + i + '">' + ico(MO[i][0]) + T(MO[i][1], MO[i][2]) + "</button>"; }).join("") + '</div><p class="sr" role="status" id="mo-msg"></p>';
-      },
-      init: function (el, st) {
-        var msg = el.querySelector("#mo-msg"), next = 0, slots = el.querySelectorAll(".mo-slots div");
-        el.querySelectorAll(".mo-pick button").forEach(function (b) {
-          b.addEventListener("click", function () {
-            var i = +b.dataset.i;
-            if (b.getAttribute("aria-disabled")) return;
-            msg.innerHTML = i !== next ? T("Ainda não é a vez dessa etapa.", "Not that step yet.") : T("Certo: etapa " + (i + 1) + " de 4.", "Right: step " + (i + 1) + " of 4.");
-            if (i !== next) { b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); return; }
-            b.setAttribute("aria-disabled", "true"); slots[i].className = "ok"; slots[i].innerHTML = ico(MO[i][0]) + T(MO[i][1], MO[i][2]); renderIcons(); next++;
-            if (next === 4) setTimeout(function () { var pk = el.querySelector(".mo-pick"); if (pk) { if (pk.contains(document.activeElement)) sheetFocus(); pk.remove(); } el.querySelector(".gs-task").innerHTML = ico("circle-check") + T("Esteira montada. Agora o motor roda.", "Pipeline built. Now the engine runs."); renderIcons(); motorRace(st); }, 350);
-          });
-        });
-      }
+  var GV = {
+    intro: function () {
+      return '<span class="badge">' + T("Modo jogo", "Game mode") + '</span><h2 tabindex="-1">' + T("Você aprova, o agente confere", "You approve, the agent checks") + '</h2><p class="gs-lead">' +
+        T("Três rodadas, uns 2 minutos. Em cada uma você é a pessoa no fim do fluxo: decide e depois compara com o que o agente fez.", "Three rounds, about 2 minutes. In each one you're the person at the end of the workflow: make the call, then compare it with what the agent did.") +
+        '</p><div class="g-acts">' + gBtn("start", "play", "Começar", "Start", "primary") + "</div>";
     },
-    webinars: {
-      html: function () {
-        return '<p class="gs-lead">' + T("Um webinar mexe com CRM, SEO, redação, mídia paga, social, design e convidados. Eu coordeno todo mundo.", "A webinar involves CRM, SEO, copy, paid media, social, design and guests. I coordinate everyone.") + "</p>" +
-          '<div class="gs-task" role="status" id="we-task">' + ico("bot") + T("Você deu o tema, a data e os convidados. Agora rode o agente: ele lê o playbook e monta tudo no Notion.", "You set the topic, date and guests. Now run the agent: it reads the playbook and sets everything up in Notion.") + "</div>" +
-          '<button type="button" class="btn go" id="we-go">' + ico("play") + T("Rodar o agente", "Run the agent") + "</button>" +
-          '<div class="we-board" id="we-board"></div>';
-      },
-      init: function (el, st) {
-        var go = el.querySelector("#we-go"), board = el.querySelector("#we-board"), task = el.querySelector("#we-task");
-        go.addEventListener("click", function () {
-          sheetFocus(); go.outerHTML = '<div class="we-run" id="we-run"><span class="we-dots"><i></i><i></i><i></i></span>' + T("O agente está montando o Notion…", "The agent is setting up Notion…") + "</div>";
-          board.innerHTML = WE.map(function (t, i) { return '<button type="button" class="we-card" disabled style="--d:' + (i * 220) + 'ms" data-i="' + i + '"><b>' + T(t[0], t[1]) + "</b><small>" + ico("bot") + T("Rascunho do agente", "Agent draft") + "</small></button>"; }).join("");
-          renderIcons();
-          setTimeout(function () {
-            var run = el.querySelector("#we-run"); if (run) run.remove();
-            task.innerHTML = ico("user-check") + T("O braçal está feito. Agora o time revisa: toque em cada card para aprovar.", "The grunt work is done. Now the team reviews: tap each card to approve.");
-            renderIcons();
-            var left = WE.length;
-            board.querySelectorAll(".we-card").forEach(function (b) {
-              b.disabled = false;
-              b.addEventListener("click", function () {
-                if (b.classList.contains("ok")) return;
-                var t = WE[+b.dataset.i]; b.classList.add("ok");
-                b.querySelector("small").innerHTML = ico("check") + T("Aprovado · " + t[2], "Approved · " + t[3]); renderIcons();
-                if (--left === 0) webWin(st);
-              });
-            });
-          }, WE.length * 220 + 500);
-        });
-      }
+    "eval": function () {
+      return gHead(1, "Agente de eval", "Eval agent", ["Essa cena vai ao ar?", "Does this scene ship?"]) +
+        '<p class="gs-lead">' + T("Agentes de IA fazem vídeos sobre a história de Warcraft. Um agente separado julga cada cena antes de mim.", "AI agents make videos about Warcraft lore. A separate agent judges every scene before I do.") + "</p>" +
+        '<div class="g-eval"><img src="img/jogo/cena-' + (G.i + 1) + '.webp" width="216" height="384" alt="' + L(["Cena em pixel art do vídeo, com a legenda em inglês", "Pixel art scene from the video, with its caption"]) + '">' +
+        '<div><h3>' + T("Cena " + (G.i + 1) + " de " + SC.length, "Scene " + (G.i + 1) + " of " + SC.length) + '</h3><div class="g-acts" id="g-vote">' + gBtn("pass", "check", "Passa", "Pass") + gBtn("redo", "repeat", "Refaz", "Redo") + '</div><div id="g-res" role="status"></div></div></div>';
     },
-    copiloto: {
-      html: function () {
-        return '<p class="gs-lead">' + T("O vendedor recebia 20 links do marketing, cada um fazia a demo de um jeito, e a proposta virava um deck de 20 a 30 páginas.", "Sellers got 20 links from marketing, each ran the demo their own way, and the proposal became a 20 to 30 page deck.") + "</p>" +
-          '<div class="gs-task" role="status">' + ico("mouse-pointer-click") + T("Use como um vendedor: escolha a dor do cliente, abra uma pergunta e monte a proposta. Esta é a ferramenta real.", "Use it like a seller: pick the customer's pain, open a question and build the proposal. This is the real tool.") + "</div>" +
-          '<div class="cp-wrap">' + cpTour() + cpFrame() + "</div>";
-      },
-      init: function (el, st) {
-        gWin("<p>" + T("Uma página, só com o que o cliente perguntou. Sem deck de 30 slides. O time de vendas usa toda semana:", "One page, only what the customer asked. No 30-slide deck. The sales team uses it every week:") + "</p>" +
-          kpis([['1<i class="ts"></i>611', "sessões desde maio de 2026", "sessions since May 2026"], ["55%", "das sessões são de quem volta", "of sessions are returning users"], ["~8 min", "por sessão, em média", "per session, on average"]]) + "<p>" + T("E ela melhora toda semana: um agente lê os pedidos e o uso, propõe tarefas, eu aprovo e a mudança entra por pull request.", "And it improves every week: an agent reads requests and usage, proposes tasks, I approve and the change ships as a pull request.") + "</p>", st, true);
-        requestAnimationFrame(cpFit); setTimeout(cpFit, 500);
-      }
+    sum: function () {
+      var judge = SC.filter(function (c) { return c.juiz === c.eu; }).length;
+      return gHead(1, "Agente de eval", "Eval agent", ["Quanto dá para confiar no “passa”?", "How far can you trust a “pass”?"]) +
+        '<p class="gs-lead">' + T("Nessas cinco cenas, você decidiu como eu em " + G.you + " e o verificador em " + judge + ".", "On these five scenes, you matched my call on " + G.you + " and the checker on " + judge + ".") + "</p>" +
+        "<p>" + T("Escolhi as cinco para o jogo, então a conta acima não mede nada. Na rodada de teste completa, de tudo o que o verificador deixou passar, 81% estava bom (17 de 21 cenas, número provisório). Por isso a aprovação final ainda é minha.", "I picked these five for the game, so the count above measures nothing. In the full test round, 81% of what the checker let through was actually good (17 of 21 scenes, provisional). That's why final approval is still mine.") + "</p>" +
+        '<div class="g-acts">' + gBtn("copilot", "arrow-right", "Próxima rodada", "Next round", "primary") + '<a class="btn" href="#orcs">' + T("Ver o projeto", "See the project") + "</a></div>";
     },
-    napista: {
-      html: function () {
-        return '<p class="gs-lead">' + T("Treinar motorista com vídeo feito para cada cliente não escala. A ideia: um jogo curto que o cliente manda para a equipe dele.", "Training drivers with a video made for each customer doesn't scale. The idea: a short game the customer sends to their team.") + "</p>" +
-          '<div class="gs-task" role="status">' + ico("smartphone") + T("Jogue uma rodada como motorista. Quando quiser, siga viagem.", "Play one round as the driver. Keep driving whenever you want.") + "</div>" +
-          '<div class="np-phone"><iframe src="na-pista-demo.html#motorista" title="Na Pista" loading="lazy"></iframe></div>';
-      },
-      init: function (el, st) {
-        gWin("<p>" + T("Um produto para muitos clientes, sem custo de produção por cliente, e o marketing perto do Customer Success. Ainda é protótipo: o próximo passo é um piloto de 8 semanas com 2 ou 3 clientes.", "One product for many customers, no production cost per customer, and marketing close to Customer Success. Still a prototype: next step is an 8-week pilot with 2 or 3 customers.") +
-          '</p><p><a href="na-pista-demo.html#motorista" target="_blank" rel="noopener" data-full>' + T("Abrir em tela cheia", "Open full screen") + "</a></p>", st, true);
-        el.querySelector(".gs-win").style.marginTop = "4px";
-      }
+    copilot: function () {
+      return gHead(2, "Copiloto de demo", "Demo copilot", ["Agora você é o vendedor", "Now you're the seller"]) +
+        '<p class="gs-lead">' + T("Escolha a dor do cliente, abra uma pergunta e monte a proposta. Esta é a ferramenta real.", "Pick the customer's pain, open a question and build the proposal. This is the real tool.") + "</p>" +
+        '<div class="cp-wrap">' + cpTour() + cpFrame() + "</div>" +
+        '<p class="g-why">' + T("React e TypeScript, com a API do Notion (OAuth) via Google Apps Script. Toda semana um agente lê pedidos e uso, propõe tarefas e eu aprovo.", "React and TypeScript, with the Notion API (OAuth) through Google Apps Script. Every week an agent reads requests and usage, proposes tasks and I approve them.") + "</p>" +
+        kpis([[T("1.611", "1,611"), "sessões desde maio de 2026", "sessions since May 2026"], ["55%", "das sessões são de quem volta", "of sessions are returning users"], ["~8 min", "por sessão, em média", "per session, on average"]]) +
+        '<div class="g-acts">' + gBtn("report", "arrow-right", "Próxima rodada", "Next round", "primary") + '<a class="btn" href="#copiloto">' + T("Ver o projeto", "See the project") + "</a></div>";
     },
-    medir: {
-      html: function () {
-        return '<p class="gs-lead">' + T("Três vídeos, mesmo público, mesma verba, 30 dias. O painel de mídia mostra isto. Dados fictícios.", "Three videos, same audience, same budget, 30 days. The ads dashboard shows this. Fictional data.") + "</p>" +
-          '<div class="gs-task" role="status">' + ico("mouse-pointer-click") + T("Escolha qual criativo recebe mais verba.", "Pick which creative gets more budget.") + "</div>" +
-          '<div class="me-cards">' + ME.map(function (c, i) {
-            return '<button type="button" class="me-card" data-i="' + i + '"><span class="h"><i class="d" style="background:' + c.col + '"></i>' + T("Criativo " + c.k, "Creative " + c.k) + '</span><small class="dsc">' + T(c.n[0], c.n[1]) + "</small>" +
-              meRow(["CTR", "CTR"], c.ctr, 0) + meRow(["Custo por lead", "Cost per lead"], c.cpl, 1) +
-              meRow(["MQL → SQL", "MQL → SQL"], c.m2s, 2, 2) + meRow(["Custo por SQL", "Cost per SQL"], c.csql, 3, 1) + meRow(["LTV:CAC", "LTV:CAC"], c.ltv, 4, 1) + "</button>";
-          }).join("") + '</div><div class="me-say" role="status"></div>';
-      },
-      init: function (el, st) {
-        el.querySelectorAll(".me-card").forEach(function (b) {
-          b.addEventListener("click", function () {
-            if (b.getAttribute("aria-disabled")) return;
-            var i = +b.dataset.i, box = el.querySelector(".me-cards"), say = el.querySelector(".me-say");
-            box.classList.add("done"); b.classList.add("pick");
-            el.querySelectorAll(".me-card").forEach(function (x) { x.setAttribute("aria-disabled", "true"); });
-            el.querySelector(".gs-task").innerHTML = ico("funnel") + T("Agora o funil inteiro: o que cada lead virou depois do clique.", "Now the full funnel: what each lead became after the click."); renderIcons();
-            say.className = "me-say " + ["mid", "no", "ok"][i]; say.innerHTML = T(ME[i].say[0], ME[i].say[1]);
-            setTimeout(function () {
-              gWin("<p>" + T("Clique barato não paga a conta. Por isso montei um agente que a cada sprint cruza anúncios e CRM e traz insights e próximos passos.", "Cheap clicks don't pay the bills. That's why I built an agent that joins ads and CRM data every sprint and brings insights and next steps.") + "</p>" +
-                kpis([["3 s", "o hook: quantos param de rolar", "the hook: who stops scrolling"], ["MQL → SQL", "se era a pessoa certa", "whether it was the right person"], ["3:1", "LTV:CAC mínimo para escalar", "minimum LTV:CAC to scale"]]), st);
-            }, 700);
-          });
-        });
-      }
+    report: function () {
+      var rows = [["Dor: celular ao volante", "Pain: phone at the wheel", 7000, 1.1, 14, 5, 3], ["Oferta: diagnóstico grátis", "Offer: free assessment", 8000, 1.8, 26, 3, 1], ["Depoimento de cliente", "Customer testimonial", 3000, .8, 6, 3, 2]];
+      return gHead(3, "Relatório de funil", "Funnel report", ["O que você faz na próxima sprint?", "What do you do next sprint?"]) +
+        '<p class="gs-lead">' + T("Três campanhas em uma sprint. Números fictícios; o sistema que escreve o relatório é real.", "Three campaigns in one sprint. Fictional numbers; the system that writes the report is real.") + "</p>" +
+        '<table class="g-data"><thead><tr><th>' + T("Campanha", "Campaign") + "</th><th>" + T("Verba", "Spend") + "</th><th>CTR</th><th>MQL</th><th>SQL</th><th>" + T("Oport.", "Opps") + "</th></tr></thead><tbody>" +
+        rows.map(function (r) { return "<tr><th>" + T(r[0], r[1]) + "</th><td>" + T("R$ " + r[2] / 1000 + " mil", "$" + r[2] / 1000 + "k") + "</td><td>" + T(String(r[3]).replace(".", ",") + "%", r[3] + "%") + "</td><td>" + r[4] + "</td><td>" + r[5] + "</td><td>" + r[6] + "</td></tr>"; }).join("") + "</tbody></table>" +
+        '<div class="g-pick">' + [["Pôr mais verba na oferta, que tem o maior CTR e mais MQLs.", "Put more budget on the offer: highest CTR and most MQLs."], ["Passar verba da oferta para o depoimento.", "Move budget from the offer to the testimonial."], ["Cortar o depoimento, que tem o menor CTR.", "Cut the testimonial: lowest CTR."]].map(function (o, i) {
+          return '<button type="button" data-g="choose" data-i="' + i + '" aria-pressed="false">' + T(o[0], o[1]) + "</button>"; }).join("") + '</div><div id="g-res" role="status"></div>';
+    },
+    end: function () {
+      return '<span class="badge">' + T("Fim", "The end") + '</span><h2 tabindex="-1">' + T("O agente adianta, alguém aprova.", "The agent does the legwork, a person approves.") + '</h2><p class="gs-lead">' +
+        T("É assim que eu monto automação: o agente faz o trabalho repetitivo, uma pessoa decide, e eu meço quanto dá para confiar.", "That's how I build automation: the agent does the repetitive work, a person decides, and I measure how far it can be trusted.") + "</p>" +
+        "<p><b>" + T("Procuro vaga remota como Product Builder, AI Builder ou AI Automation.", "Looking for a remote Product Builder, AI Builder or AI Automation role.") + "</b></p>" +
+        '<div class="g-acts"><a class="btn primary" href="mailto:vitorgbs@hotmail.com">' + ico("mail") + 'E-mail</a><a class="btn" href="https://wa.me/5516981456737" target="_blank" rel="noopener">' + ico("message-circle") + 'WhatsApp</a><a class="btn" href="https://www.linkedin.com/in/vitor-augusto-7a34b2143/" target="_blank" rel="noopener">' + ico("external-link") + "LinkedIn</a></div>" +
+        '<div class="g-acts"><a class="btn" href="#" data-exit>' + ico("layout-template") + T("Ver a versão site", "See the website version") + "</a>" + gBtn("again", "repeat", "Jogar de novo", "Play again") + "</div>";
     }
   };
-  /* parada Medir: três criativos com números fictícios */
-  var ME = [
-    { k: "A", col: "#F26A1B", n: ["Abre com a dor", "Opens with the pain"], ctr: 1.1, cpl: 63, m2s: 38, csql: 273, ltv: 3.3,
-      say: ["Bom palpite: o melhor hook e um funil saudável. Mas o C traz o cliente mais barato.", "Good call: best hook and a healthy funnel. But C brings in the cheapest customer."] },
-    { k: "B", col: "#2E5BFF", n: ["Abre com a oferta", "Opens with the offer"], ctr: 1.6, cpl: 38, m2s: 17, csql: 545, ltv: 2.2,
-      say: ["É o que o painel de mídia escolheria. Mas só 17% dos MQLs viram SQL e o LTV:CAC fica em 2,2: o lead barato que sai caro.", "That's what the ads dashboard would pick. But only 17% of MQLs become SQLs and LTV:CAC lands at 2.2: the cheap lead that ends up expensive."] },
-    { k: "C", col: "#0E9F6E", n: ["Abre com o cliente", "Opens with the customer"], ctr: 0.7, cpl: 115, m2s: 50, csql: 286, ltv: 3.5,
-      say: ["Isso. Pior CTR e lead mais caro, mas o melhor cliente: metade dos MQLs vira SQL e o LTV:CAC é o maior, 3,5.", "Exactly. Worst CTR and priciest lead, but the best customer: half of MQLs become SQLs and LTV:CAC is the highest, 3.5."] }
-  ];
-  var MEF = ["ctr", "cpl", "m2s", "csql", "ltv"], MEHI = [true, false, true, false, true];
-  function meFmt(v, j) {
-    if (j === 0) return T(String(v).replace(".", ",") + "%", v + "%");
-    if (j === 2) return v + "%";
-    if (j === 4) return T(String(v).replace(".", ",") + ":1", v + ":1");
-    return T("R$ " + v, "$" + v);
+  function kpis(arr) { return '<div class="kpis">' + arr.map(function (k) { return "<div><strong>" + k[0] + "</strong>" + T(k[1], k[2]) + "</div>"; }).join("") + "</div>"; }
+  function gGo(step) {
+    G.step = step; gStage.classList.toggle("wide", step === "copilot");
+    gStage.innerHTML = GV[step](); renderIcons(); gHud(); gView.scrollTop = 0;
+    var h = gStage.querySelector("h2"); if (h) h.focus({ preventScroll: true });
+    if (step === "copilot") requestAnimationFrame(cpFit);
   }
-  function meRow(lb, v, j, f) {
-    var vs = ME.map(function (c) { return c[MEF[j]]; }), mx = Math.max.apply(null, vs), mn = Math.min.apply(null, vs);
-    var cl = v === (MEHI[j] ? mx : mn) ? "best" : v === (MEHI[j] ? mn : mx) ? "worst" : "";
-    return '<span class="me-row' + (f ? " f" : "") + (f === 2 ? " f1" : "") + '"><span class="g">' + T(lb[0], lb[1]) + '</span><b class="' + (f ? cl : "") + '">' + meFmt(v, j) + "</b></span>";
+  function gVote(pass) {
+    var c = SC[G.i], last = G.i === SC.length - 1;
+    if (pass === c.eu) G.you++;
+    document.getElementById("g-vote").hidden = true;
+    var res = document.getElementById("g-res");
+    res.innerHTML = '<ul class="g-verdicts"><li>' + T("Você", "You") + gVerdict(pass) + "</li><li>" + T("Agente verificador", "Checker agent") + gVerdict(c.juiz) + "</li><li>" + T("Minha decisão", "My call") + gVerdict(c.eu) + '</li></ul><p class="g-why">' + T(c.why[0], c.why[1]) + '</p><div class="g-acts">' +
+      gBtn("next", "arrow-right", last ? "Ver o resultado" : "Próxima cena", last ? "See the result" : "Next scene", "primary") + "</div>";
+    renderIcons(); res.querySelector("button").focus();
   }
-  function motorRace(st) {
-    var w = gWin('<div class="mo-race"><div class="mo-lane"><span>' + T("À mão, no After Effects", "By hand, in After Effects") + '</span><span class="bar"><i id="mo-a"></i></span><b id="mo-at">0 h</b></div>' +
-      '<div class="mo-lane fast"><span>' + T("Com o motor", "With the engine") + '</span><span class="bar"><i id="mo-b"></i></span><b id="mo-bt">0 min</b></div></div><div class="mo-fmts" id="mo-f"></div>' +
-      "<p>" + T("Do pedido à primeira versão em 38 minutos, na mediana, com a edição do jeito que a marca pede. Depois sobe no Drive, avisa no Slack e atualiza o Notion.", "From request to first cut in 38 minutes on median, edited the way the brand needs. Then it uploads to Drive, pings Slack and updates Notion.") + "</p>" +
-      kpis([["38 min", "do pedido à primeira versão (era 3 dias)", "request to first cut (was 3 days)"], ["20+", "projetos em 6 semanas", "projects in 6 weeks"], ["10x+", "a receita da Cobli desde 2021; faço parte do time", "Cobli's revenue since 2021; I'm part of the team"]]), st);
-    var a = w.querySelector("#mo-a"), at = w.querySelector("#mo-at"), b = w.querySelector("#mo-b"), bt = w.querySelector("#mo-bt");
-    tween(REDUCED ? 1 : 1800, function (t) { b.style.width = t * 100 + "%"; bt.textContent = Math.round(t * 38) + " min"; a.style.width = t * 1.5 + "%"; at.textContent = (t * .5).toFixed(1).replace(".", LANG === "pt" ? "," : ".") + " h"; }, function () {
-      at.innerHTML = T("dia 1 de 3", "day 1 of 3");
-      w.querySelector("#mo-f").innerHTML = [["16:9", 96, 54], ["1:1", 66, 66], ["4:5", 62, 78], ["9:16", 54, 96]].map(function (f, i) { return '<div style="width:' + f[1] + "px;height:" + f[2] + "px;--d:" + i * 120 + 'ms">' + f[0] + "</div>"; }).join("");
-    });
+  function gChoose(b) {
+    if (document.getElementById("g-res").innerHTML) return;
+    b.setAttribute("aria-pressed", "true");
+    gStage.querySelectorAll(".g-pick button").forEach(function (x) { x.setAttribute("aria-disabled", "true"); });
+    var same = b.dataset.i === "1", res = document.getElementById("g-res");
+    res.innerHTML = '<div class="g-report"><h3>' + T(same ? "O agente recomendou o mesmo" : "O agente recomendou outra coisa", same ? "The agent recommended the same" : "The agent recommended something else") + "</h3><ul><li>" +
+      T("A oferta tem o maior CTR e mais da metade dos MQLs, mas só 1 das 6 oportunidades.", "The offer has the highest CTR and more than half of the MQLs, but only 1 of the 6 opportunities.") + "</li><li>" +
+      T("O depoimento tem o menor CTR e o menor custo por oportunidade: R$ 1.500.", "The testimonial has the lowest CTR and the lowest cost per opportunity: $1,500.") + "</li></ul><h3>" + T("Próximos passos", "Next steps") + "</h3><ul><li>" +
+      T("Passar R$ 3 mil da oferta para o depoimento.", "Move $3,000 from the offer to the testimonial.") + "</li><li>" +
+      T("Pôr uma pergunta de qualificação no formulário da oferta.", "Add a qualifying question to the offer's form.") + '</li></ul></div><p class="g-why">' +
+      T("O agente liga anúncios ao funil do HubSpot, lê o que o time disse no Slack e cobra na sprint seguinte o que ficou aberto. O time decide.", "The agent ties ads to the HubSpot funnel, reads what the team said on Slack and follows up next sprint on what's still open. The team decides.") + '</p><div class="g-acts">' +
+      gBtn("end", "arrow-right", "Terminar", "Finish", "primary") + '<a class="btn" href="#medir">' + T("Ver o relatório", "See the report") + "</a></div>";
+    renderIcons(); res.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "nearest" });
   }
-  function webWin(st) {
-    var w = gWin('<p class="we-h"><b>' + T("Depois do evento, o repique", "After the event, the follow-up") + '</b></p><div class="we-fun">' + [["E-mail", "Email", 100], ["LP", "LP", 72], ["MQL", "MQL", 44]].map(function (r) { return "<div><b>" + T(r[0], r[1]) + '</b><i data-w="' + r[2] + '"></i></div>'; }).join("") + "</div>" +
-      "<p>" + T("O agente faz o braçal; as pessoas revisam e assinam. Depois do evento, o repique continua nutrindo: trilhas de e-mail por tema, LP com vídeo de 1 minuto e um painel e-mail → LP → MQL atualizado todo dia.", "The agent does the grunt work; people review and sign off. After the event, the follow-up keeps nurturing: email tracks per topic, an LP with a 1-minute video and an email → LP → MQL dashboard updated daily.") + "</p>" +
-      kpis([["7/10", "tarefas já começam com uma v1 da IA", "tasks start with an AI first draft"], ["40 → 97", "contatos novos por edição, de agosto a outubro", "new contacts per edition, Aug to Oct"], ["3 → 7", "origens de inscrição rastreadas por UTM", "sign-up sources tracked by UTM"]]), st);
-    setTimeout(function () { w.querySelectorAll(".we-fun i").forEach(function (s) { s.style.width = s.dataset.w + "%"; }); }, 120);
-  }
-  function gFinal() {
-    G.cur = null; pedal.classList.add("busy"); sheet.classList.remove("wide", "tall");
-    sheet.style.setProperty("--c", "#111827"); sheet.style.setProperty("--d", "#111827"); sheet.style.setProperty("--s", "#F3F1EC");
-    sheet.innerHTML = '<div class="gs-top"><span class="gs-chip">' + ico("trophy") + T("Fim da estrada", "End of the road") + "</span></div>" +
-      '<h2 tabindex="-1">' + T("Funil completo.", "Funnel complete.") + "</h2>" +
-      '<p class="gs-lead">' + T("Você levou " + G.leads + " leads de Atrair a Reter e mediu o que valeu a pena. É assim que eu trabalho: design ligado a um número do funil, do vídeo à ferramenta de vendas.", "You took " + G.leads + " leads from Attract to Retain and measured what paid off. That's how I work: design tied to a funnel number, from video to sales tools.") + "</p>" +
-      '<div class="fin-list">' + GST.map(function (st) { return '<a href="#' + st.k + '"><span class="ic" style="background:' + GC[st.col][0] + '">' + ico(st.si) + "</span><span>" + T(st.n[0], st.n[1]) + "<small>" + T(st.s[0], st.s[1]) + "</small></span>" + ico("arrow-right").replace("<i ", '<i class="ar" ') + "</a>"; }).join("") + "</div>" +
-      "<p><b>" + T("Procuro vaga remota como Product Builder, AI Builder ou AI Automation.", "Looking for a remote Product Builder, AI Builder or AI Automation role.") + "</b></p>" +
-      '<div class="gs-acts" style="margin-bottom:10px"><a class="btn primary" href="mailto:vitorgbs@hotmail.com">' + ico("mail") + 'E-mail</a><a class="btn" href="https://wa.me/5516981456737" target="_blank" rel="noopener">' + ico("message-circle") + 'WhatsApp</a><a class="btn" href="https://www.linkedin.com/in/vitor-augusto-7a34b2143/" target="_blank" rel="noopener">' + ico("briefcase") + "LinkedIn</a></div>" +
-      '<div class="gs-acts"><a class="btn" href="#" data-exit>' + ico("layout-template") + T("Ver a versão site", "See the website version") + '</a><button type="button" class="btn" data-replay>' + ico("repeat") + T("Jogar de novo", "Play again") + "</button></div>";
-    sheet.hidden = false; sheet.scrollTop = 0; renderIcons(); sheetFocus();
-  }
-  function gReset() {
-    G.x = 0; G.v = 0; G.done = {}; G.leads = 0; G.pops = []; G.puffs = []; gDots();
-    document.getElementById("g-leads").textContent = "0"; gClose();
-  }
-  function gInit() {
-    G.cv = document.getElementById("g-cv"); G.ctx = G.cv.getContext("2d"); gDots();
-    G.cv.addEventListener("pointerdown", holdOn); pedal.addEventListener("pointerdown", holdOn);
-    [G.cv, pedal].forEach(function (el) { el.addEventListener("contextmenu", function (e) { e.preventDefault(); }); });
-    window.addEventListener("pointerup", holdOff); window.addEventListener("pointercancel", holdOff); window.addEventListener("blur", holdOff);
-    document.addEventListener("keydown", function (e) {
-      if (e.target === pedal && e.key === "Enter" && G.on) { holdOn(); e.preventDefault(); return; }
-      if (!G.on || (e.target !== pedal && e.target.closest && e.target.closest(".g-sheet, .g-intro, a, button"))) return;
-      if (e.key === " " || e.key === "ArrowRight" || e.key === "d" || e.key === "D") { holdOn(); e.preventDefault(); }
-    });
-    document.addEventListener("keyup", function (e) { if (e.key === " " || e.key === "Enter" || e.key === "ArrowRight" || e.key === "d" || e.key === "D") holdOff(); });
-    document.getElementById("g-start").addEventListener("click", function () { G.started = true; document.getElementById("g-intro").hidden = true; pedal.inert = false; pedal.focus({ preventScroll: true }); });
-    pedal.inert = true;
-    window.addEventListener("resize", function () { if (G.on) gSize(); });
-  }
+  gStage.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-g]"); if (!b) return;
+    var a = b.dataset.g;
+    if (a === "start" || a === "again") { G.i = 0; G.you = 0; gGo("eval"); }
+    else if (a === "pass" || a === "redo") gVote(a === "pass");
+    else if (a === "next") { G.i++; gGo(G.i < SC.length ? "eval" : "sum"); }
+    else if (a === "choose") gChoose(b);
+    else gGo(a);
+  });
   function gShow() {
-    document.getElementById("view-game").hidden = false;
+    gView.hidden = false;
     try { sessionStorage.setItem("va-mode", "jogo"); } catch (e) {}
     chooserOff();
-    if (!G.cv) gInit();
-    if (!G.started) document.getElementById("g-start").focus({ preventScroll: true });
-    gSize(); gHud(); G.on = true; G.last = 0; cancelAnimationFrame(G.raf); G.raf = requestAnimationFrame(gLoop);
+    if (!G.started) { G.started = true; gGo("intro"); }
+    else if (G.step === "copilot") requestAnimationFrame(cpFit);
   }
-  function gHide() { document.getElementById("view-game").hidden = true; if (G.on) { G.on = false; cancelAnimationFrame(G.raf); holdOff(); } }
+  function gHide() { gView.hidden = true; }
+
 
   /* escolha site × jogo: aparece na entrada (uma vez por sessão) */
   var chooser = document.getElementById("chooser"), chooserUndo = null;
