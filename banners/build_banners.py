@@ -22,7 +22,7 @@ T = {
                sub="Marketing AI & Automation. I build agents, content pipelines and tools for B2B marketing and sales.",
                stages=[("Attract", "In-house video engine"), ("Nurture", "Webinars run by an AI agent"),
                        ("Convert", "Sales demo copilot"), ("Retain", "Na Pista training")],
-               measure=("Measure", "Creative dashboard, from hook to LTV"),
+               measure=("Measure", "An ads report written by an agent"),
                stats=[("38 min", "to a first video cut, down from 3 days"), ("20/28", "webinar tasks start from an AI draft"),
                       ("1,611", "sales copilot sessions")],
                url="vitor-augusto.netlify.app",
