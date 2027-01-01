@@ -3,31 +3,38 @@
 - banner_portfolio_<lang>.png: 1920x1080 (16:9), capa do portfólio
 - banner_linkedin_<lang>.png: 1584x396 (tamanho recomendado pelo LinkedIn, 4:1); o texto fica à direita,
   longe da foto de perfil, que cobre o canto inferior esquerdo
-Uso: python build_banners.py   (precisa do Chrome; busca a Figtree no Google Fonts)
+Uso: python build_banners.py   (precisa do Chrome, ou CHROME_PATH apontando para ele; busca a Figtree no Google Fonts)
 """
+import os
 import subprocess
 from pathlib import Path
 
 HERE = Path(__file__).parent
-CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
+CHROME = os.environ.get("CHROME_PATH", r"C:\Program Files\Google\Chrome\Application\chrome.exe")
+
+# Os textos repetem o que a home diz (index.html): mudou o título ou um número lá, mude aqui e rode de novo.
+# A capa 16:9 também é a prévia do link no LinkedIn, WhatsApp e Slack (build_netlify.py a transforma em thumb.jpg).
+URL = "vitor-augusto.netlify.app"
 
 T = {
-    "pt": dict(badge="Aberto a vagas remotas", h1a="Design que", h1b="move o funil.",
-               sub="Growth Designer e Creative Technologist. Vídeo com IA, dados e ferramentas para marketing, vendas e CS.",
-               stages=[("Atrair", "Motor de vídeo com IA"), ("Nutrir", "Webinars com agente"), ("Converter", "Copiloto de vendas"), ("Reter", "Na Pista")],
-               li_sub="Growth & Motion Design · vídeo com IA, automação e ferramentas para marketing, vendas e CS",
-               li_tag="Portfólio no link do perfil"),
-    # EN atualizado em 2026-12-10 para o posicionamento Marketing AI & Automation (frases do site e números do currículo)
-    "en": dict(badge="Open to remote roles", h1a="AI tools that do", h1b="the repetitive work.", h1_size=100,
-               sub="Marketing AI & Automation. I build agents, content pipelines and tools for B2B marketing and sales.",
+    "pt": dict(badge="Aberto a vagas remotas", h1a="Construo ferramentas internas e automações com IA", h1b="para marketing e vendas.",
+               sub="AI Builder e automação. Venho do design e do marketing B2B na Cobli.",
+               stages=[("Atrair", "Motor de vídeo próprio"), ("Nutrir", "Webinars com agente de IA"),
+                       ("Converter", "Copiloto de demo para vendas"), ("Reter", "Treino Na Pista")],
+               measure=("Medir", "Relatório de anúncios por um agente"),
+               stats=[("38 min", "até o primeiro corte de um vídeo, antes eram 3 dias"), ("20/28", "tarefas do webinar começam com rascunho da IA"),
+                      ("1.611", "sessões no copiloto de vendas")],
+               li_h1a="Ferramentas e automações com IA", li_h1b="para marketing e vendas.",
+               li_sub="AI Builder e automação · agentes, integrações via API e ferramentas internas"),
+    "en": dict(badge="Open to remote roles", h1a="I build internal tools and automations with AI", h1b="for marketing and sales.",
+               sub="AI Builder & Automation. I come from design and B2B marketing at Cobli.",
                stages=[("Attract", "In-house video engine"), ("Nurture", "Webinars run by an AI agent"),
                        ("Convert", "Sales demo copilot"), ("Retain", "Na Pista training")],
                measure=("Measure", "An ads report written by an agent"),
                stats=[("38 min", "to a first video cut, down from 3 days"), ("20/28", "webinar tasks start from an AI draft"),
                       ("1,611", "sales copilot sessions")],
-               url="vitor-augusto.netlify.app",
-               li_sub="Marketing AI & Automation · agents, content pipelines and generative AI for B2B marketing",
-               li_tag="vitor-augusto.netlify.app"),
+               li_h1a="Tools and automations with AI", li_h1b="for marketing and sales.",
+               li_sub="AI Builder & Automation · agents, API integrations and internal tools"),
 }
 
 BASE = """
@@ -76,16 +83,12 @@ def stats_row(stats):
 
 def portfolio(lang):
     t = T[lang]
-    top = 250 if t.get("stats") else 300
-    stats = stats_row(t["stats"]) if t.get("stats") else ""
-    url = (f'<div style="position:absolute;right:130px;top:124px;font-size:28px;font-weight:700;color:var(--ink-2)">{t["url"]} →</div>'
-           if t.get("url") else "")
-    measure = ""
-    if t.get("measure"):
-        st, proj = t["measure"]
-        measure = (f'<div style="margin:6px auto 0;width:420px;padding:20px 0;border-radius:99px;background:var(--ink);color:#fff;text-align:center">'
+    top = 230
+    stats = stats_row(t["stats"])
+    url = f'<div style="position:absolute;right:130px;top:124px;font-size:28px;font-weight:700;color:var(--ink-2)">{URL} →</div>'
+    st, proj = t["measure"]
+    measure = (f'<div style="margin:6px auto 0;width:420px;padding:20px 0;border-radius:99px;background:var(--ink);color:#fff;text-align:center">'
                    f'<b style="font-size:30px;font-weight:800">{st}</b><span style="display:block;font-size:20px;font-weight:600;opacity:.85;margin-top:2px">{proj}</span></div>')
-    funnel_top = 190 if measure else 210
     return (BASE % {"w": 1920, "h": 1080}) + f"""
 <body style="background:var(--bg)">
 <div style="position:absolute;inset:0;background:radial-gradient(900px 600px at 82% 30%, #FFF1E6 0, transparent 60%), radial-gradient(800px 600px at 95% 95%, #F1EDFF 0, transparent 60%)"></div>
@@ -94,11 +97,11 @@ def portfolio(lang):
 {url}
 <div style="position:absolute;left:130px;top:{top}px;width:1000px">
   <span style="display:inline-flex;align-items:center;gap:14px;padding:12px 24px;border-radius:99px;background:#fff;border:2px solid var(--line);font-size:26px;font-weight:600;color:var(--ink-2)"><i style="width:14px;height:14px;border-radius:50%;background:var(--green);display:block"></i>{t['badge']}</span>
-  <h1 style="font-size:{t.get('h1_size', 124)}px;line-height:1;letter-spacing:-.04em;font-weight:800;margin:40px 0 36px">{t['h1a']}<br><span class="hl">{t['h1b']}</span></h1>
+  <h1 style="font-size:72px;line-height:1.08;letter-spacing:-.04em;font-weight:800;margin:40px 0 36px">{t['h1a']}<br><span class="hl">{t['h1b']}</span></h1>
   <p style="font-size:34px;line-height:1.4;color:var(--ink-2);font-weight:500;max-width:900px">{t['sub']}</p>
   {stats}
 </div>
-<div style="position:absolute;right:130px;top:{funnel_top}px">{funnel_v(t['stages'], compact=bool(measure))}{measure}</div>
+<div style="position:absolute;right:130px;top:190px">{funnel_v(t['stages'], compact=True)}{measure}</div>
 </body>"""
 
 
@@ -115,10 +118,10 @@ def linkedin(lang):
 <div style="position:absolute;inset:0;background:radial-gradient(500px 300px at 90% 0%, rgba(122,90,248,.28), transparent 70%)"></div>
 <div style="position:absolute;left:640px;top:62px;right:70px;color:#fff">
   <div style="display:flex;align-items:center;gap:12px;font-size:22px;font-weight:700;color:#C7CCD6">{mark(10, 4)}Vitor Augusto</div>
-  <h1 style="font-size:{70 if t.get('url') else 76}px;line-height:1.02;letter-spacing:-.035em;font-weight:800;margin:20px 0 20px">{t['h1a']}{'<br>' if t.get('url') else ' '}<span class="hl">{t['h1b']}</span></h1>
+  <h1 style="font-size:54px;line-height:1.02;letter-spacing:-.035em;font-weight:800;margin:20px 0 20px">{t['li_h1a']}<br><span class="hl">{t['li_h1b']}</span></h1>
   <p style="font-size:24px;line-height:1.4;color:#C7CCD6;font-weight:500;max-width:860px">{t['li_sub']}</p>
 </div>
-<div style="position:absolute;right:70px;bottom:34px;font-size:{22 if t.get('url') else 18}px;font-weight:700;color:{'#fff' if t.get('url') else '#8A919E'}">{t['li_tag']} →</div>
+<div style="position:absolute;right:70px;bottom:34px;font-size:22px;font-weight:700;color:#fff">{URL} →</div>
 </body>"""
 
 

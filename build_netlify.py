@@ -63,6 +63,8 @@ for f in (HERE / "v").iterdir():
 from datetime import date
 (OUT / "sitemap.xml").write_text(pages.sitemap(SITE, date.today().isoformat()), encoding="utf-8")
 
+(OUT / "llms.txt").write_text(pages.llms(SITE), encoding="utf-8")
+
 (OUT / "netlify.toml").write_text('[build]\n  publish = "."\n  command = ""\n', encoding="utf-8")
 
 # cache longo para vídeo e imagem; o HTML sempre revalida

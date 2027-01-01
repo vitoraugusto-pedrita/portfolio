@@ -6,7 +6,7 @@ Aqui fica só o que é deste site:
 | Arquivo | O que é |
 |---|---|
 | `site.json` | configuração do site para o agente: URL, build, o que ignorar, painel e notas |
-| `pages.py` | gera, a partir do `index.html`, uma página por idioma e por case (`/`, `/pt/`, `/cases/<case>/`, `/pt/cases/<case>/`), com título, descrição, canonical e hreflang. É parte do build (`build_netlify.py`) |
+| `pages.py` | gera, a partir do `index.html`, uma página por idioma e por case (`/`, `/pt/`, `/cases/<case>/`, `/pt/cases/<case>/`), com título, descrição, canonical e hreflang. O mesmo `META` monta o `llms.txt`. É parte do build (`build_netlify.py`) |
 | `history.json` | uma linha por rodada semanal (os números do painel) |
 | `findings.json` | os problemas da última rodada, com o "por quê" |
 | `changelog.json` | cada correção de SEO, com o porquê (o painel mostra esse histórico) |
