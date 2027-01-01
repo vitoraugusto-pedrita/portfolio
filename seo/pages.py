@@ -208,6 +208,34 @@ def make(src, lang, view, site, person, verification):
     return s
 
 
+def llms(site):
+    """llms.txt: o resumo do site em texto puro para assistentes de IA. Sai do META, então acompanha o site."""
+    def link(lang, view):
+        title, desc = META[view][lang]
+        return f"- [{title.removesuffix(' · Vitor Augusto')}]({site}{path(lang, view)}): {desc}"
+    return "\n".join([
+        "# Vitor Augusto",
+        "",
+        f"> AI Builder and Senior Designer at Cobli, in Brazil (UTC-3), open to remote roles. {META['home']['en'][1]}",
+        "",
+        "## Home",
+        "",
+        link("en", "home"),
+        "",
+        "## Projects",
+        "",
+        *[link("en", v) for v in CASES],
+        "",
+        "## Português",
+        "",
+        *[link("pt", v) for v in ["home"] + CASES],
+        "",
+        "## Contact",
+        "",
+        "- [LinkedIn](https://www.linkedin.com/in/vitor-augusto-7a34b2143/)",
+    ]) + "\n"
+
+
 def sitemap(site, today):
     rows = []
     for view in ["home"] + CASES:

@@ -15,7 +15,8 @@
   "deploy": "Manual na Netlify (site 2565edd3-0ac0-46be-9ca3-bc4febd62dda): rode build_netlify.py e publique _netlify/. A rotina semanal não publica, só abre PR.",
   "notas": [
     "Conteúdo único em index.html (EN e PT trocados por CSS). seo/pages.py gera 16 páginas: /, /pt/, /cases/<case>/ e /pt/cases/<case>/.",
-    "Títulos e descrições de cada página ficam em META, em seo/pages.py. robots.txt, sitemap e JSON-LD Person saem de build_netlify.py.",
+    "Títulos e descrições de cada página ficam em META, em seo/pages.py. robots.txt, sitemap, llms.txt e JSON-LD Person saem de build_netlify.py (o llms.txt é montado a partir do META).",
+    "A imagem de prévia do link (thumb.jpg) vem de banners/banner_portfolio_<lang>.png, gerada por banners/build_banners.py: se o título da home ou os números mudarem, atualize e rode o script.",
     "/copiloto/ e na-pista-demo.html são demos embutidos, fora do índice de propósito (Disallow no robots.txt).",
     "Mudança de layout ou navegação do site: só propor no PR, nunca aplicar sem a Pedrita aprovar."
   ]
