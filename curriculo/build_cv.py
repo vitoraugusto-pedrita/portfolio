@@ -18,7 +18,7 @@ C = {
     "pt": {
         "file": "Curriculo - Vitor Augusto",
         "lang": "pt-BR",
-        "role": "Designer Sênior · Growth e Motion Design com IA",
+        "role": "AI Builder & Automation · agentes de IA, pipelines de conteúdo, IA generativa",
         "portfolio": "Portfólio",
         "city": "São Carlos, SP",
         "lang_h": "Idiomas",
@@ -31,9 +31,10 @@ C = {
         "jobs": [
             ("Cobli", "SaaS B2B de gestão de frotas · remoto", "ago. 2021 – atual", [
                 ("Designer Sênior", "out. 2025 – atual", [
-                    "**Vídeo de 3 dias para 38 minutos** até a primeira versão: criei um pipeline com IA e um motor de edição em Python, do pedido no Notion à entrega no Drive. Mais de 20 projetos em 6 semanas.",
-                    "**20 de 28 tarefas do webinar** começam de um rascunho de IA: virou um playbook que um agente roda com 7 times, com UTM por criativo e painel até MQL.",
-                    "**1.611 sessões desde maio de 2026, 55% recorrentes:** criei o copiloto de demonstração que o comercial usa nas reuniões (React/TypeScript).",
+                    "**Copiloto de demo para vendas:** app em React/TypeScript, com API do Notion (OAuth) via Google Apps Script; um agente revisa pedidos e uso toda semana. Resultado: 1.611 sessões desde maio de 2026, 55% recorrentes.",
+                    "**Pipeline de vídeo com IA:** do pedido no Notion, com imagem e vídeo gerados por IA e um motor de edição em Python, até o Drive. Resultado: primeira versão de 3 dias para 38 minutos; 20+ projetos em 6 semanas.",
+                    "**Relatório de funil com agente:** defini métricas e lógica; o agente liga mídia a MQL, SQL e vendas (Databricks, HubSpot) e lê o Slack. Resultado: insights e próximos passos a cada sprint.",
+                    "**Agente de webinars:** um playbook que o agente executa no Notion e no HubSpot, com 7 times e UTM por criativo. Resultado: 20 de 28 tarefas começam com rascunho da IA.",
                     "Escrevi as regras e checagens que os agentes de IA seguem, para a entrega sair dentro da marca.",
                 ]),
                 ("Motion Designer Pleno", "jan. 2023 – nov. 2025", [
@@ -58,19 +59,19 @@ C = {
         ],
         "skills_h": "Competências",
         "skills": [
-            ("Design", "orange", ["Motion design", "Animação 2D", "Edição de vídeo", "Direção de arte"]),
+            ("IA e automação", "blue", ["Agentes de IA", "Eval agents", "Automação", "APIs", "MCP", "IA generativa", "Ferramentas internas"]),
             ("Growth", "green", ["Criativos de performance", "Landing pages", "Testes A/B", "Nutrição por e-mail", "Funil até MQL"]),
-            ("IA e código", "blue", ["Vídeo e imagem com IA", "Automação de produção", "Protótipos", "Ferramentas internas"]),
+            ("Design", "orange", ["Motion design", "Animação 2D", "Edição de vídeo", "Direção de arte"]),
         ],
         "tools_h": "Ferramentas",
-        "tools": "After Effects · Premiere · Figma · Kling · Gemini · ElevenLabs · HeyGen · HubSpot · Notion · Python · TypeScript · React · Claude Code",
+        "tools": "Claude Code · Python · TypeScript · React · Google Apps Script · Notion API · OAuth · HubSpot · Databricks · Slack · Kling · Gemini · ElevenLabs · HeyGen · After Effects · Premiere · Figma",
         "edu_h": "Formação",
         "edu": ("Bacharelado em Design Gráfico", "Unesp, Bauru", "2018 – 2023"),
     },
     "en": {
         "file": "Resume - Vitor Augusto",
         "lang": "en",
-        "role": "Marketing AI & Automation · AI agents, content pipelines, generative AI",
+        "role": "AI Builder & Automation · AI agents, content pipelines, generative AI",
         "portfolio": "Portfolio",
         "city": "São Carlos, Brazil",
         "lang_h": "Languages",
@@ -83,9 +84,10 @@ C = {
         "jobs": [
             ("Cobli", "B2B fleet management SaaS · remote", "Aug 2021 – present", [
                 ("Senior Designer", "Oct 2025 – present", [
-                    "**Video production from 3 days to 38 minutes** per first cut: built an AI pipeline with a Python editing engine, from request in Notion to delivery in Drive. 20+ projects in 6 weeks.",
-                    "**20 of 28 webinar tasks** now start from an AI draft: turned the monthly webinar into a playbook an agent runs across 7 teams, with a UTM per creative and a dashboard down to MQL.",
-                    "**1,611 sessions since May 2026, 55% returning:** built the sales demo copilot reps use in live meetings (React/TypeScript).",
+                    "**Sales demo copilot:** React/TypeScript app with the Notion API (OAuth) through Google Apps Script; an agent reviews requests and usage weekly. Result: 1,611 sessions since May 2026, 55% returning.",
+                    "**AI video pipeline:** from a Notion request, through AI image and video generation and a Python editing engine, to Drive. Result: first cut from 3 days to 38 minutes; 20+ projects in 6 weeks.",
+                    "**Funnel report agent:** I defined the metrics and logic; it ties ad spend to MQLs, SQLs and deals (Databricks, HubSpot) and reads Slack. Result: insights and next steps every sprint.",
+                    "**Webinar agent:** a playbook the agent runs across Notion and HubSpot, with 7 teams and a UTM per creative. Result: 20 of 28 tasks start with an AI draft.",
                     "Wrote the rules and checks the AI agents follow, so output ships on brand.",
                 ]),
                 ("Motion Designer", "Jan 2023 – Nov 2025", [
@@ -110,12 +112,12 @@ C = {
         ],
         "skills_h": "Skills",
         "skills": [
-            ("AI & automation", "blue", ["AI agents", "Marketing automation", "Content pipelines", "Generative AI", "Internal tools"]),
+            ("AI & automation", "blue", ["AI agents", "Eval agents", "Automation", "APIs", "MCP", "Generative AI", "Internal tools"]),
             ("Growth", "green", ["Performance creatives", "Landing pages", "A/B testing", "Email nurturing", "Funnel to MQL"]),
             ("Design", "orange", ["Motion design", "Video editing", "2D animation", "Art direction"]),
         ],
         "tools_h": "Tools",
-        "tools": "Claude Code · Python · TypeScript · React · HubSpot · Notion · Slack · Kling · Gemini · ElevenLabs · HeyGen · After Effects · Premiere · Figma",
+        "tools": "Claude Code · Python · TypeScript · React · Google Apps Script · Notion API · OAuth · HubSpot · Databricks · Slack · Kling · Gemini · ElevenLabs · HeyGen · After Effects · Premiere · Figma",
         "edu_h": "Education",
         "edu": ("B.A. in Graphic Design", "São Paulo State University (Unesp), Bauru", "2018 – 2023"),
     },
@@ -264,7 +266,7 @@ p.style.zoom=s<1?s:'';};addEventListener('resize',fit);fit();}</script>"""
 web = build("en").replace("</style>", SCREEN_CSS + "</style>", 1)
 web = web.replace("<title>Resume - Vitor Augusto</title>",
                   "<title>Vitor Augusto · Resume</title>\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"
-                  "<meta name=\"claude:search\" content=\"One-page resume of a Marketing AI and Automation professional, laid out like a printed A4 CV "
+                  "<meta name=\"claude:search\" content=\"One-page resume of an AI Builder and Automation professional, laid out like a printed A4 CV "
                   "with a summary, work experience, key numbers, skills and tools. Also called a CV.\">", 1)
 web = web.replace("</body>", FIT_JS + "</body>", 1)
 art = HERE / "_artifact_en"

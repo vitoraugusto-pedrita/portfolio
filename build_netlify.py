@@ -27,7 +27,7 @@ person = {
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Vitor Augusto",
-    "jobTitle": "Senior Designer · AI Builder & Automation",
+    "jobTitle": "AI Builder & Senior Designer",
     "worksFor": {"@type": "Organization", "name": "Cobli"},
     "url": f"{SITE}/",
     "image": f"{SITE}/img/vitor.webp",

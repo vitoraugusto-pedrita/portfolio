@@ -176,9 +176,7 @@ def make(src, lang, view, site, person, verification):
         # quem já escolheu o outro idioma vai direto para a versão dele (o robô do Google não guarda escolha)
         f'<script>window.VA_LANG={json.dumps(lang)};window.VA_VIEW={json.dumps("" if view == "home" else view)};'
         f'window.VA_ALT={json.dumps(alt)};'
-        'try{var c=localStorage.getItem("va-lang-choice");if(c&&c!==window.VA_LANG)location.replace(window.VA_ALT+location.search+location.hash);'
-        # quem chegou direto num case já escolheu o modo site: a home não pergunta de novo site × jogo
-        'if(window.VA_VIEW)sessionStorage.setItem("va-mode","site")}catch(e){}</script>\n'
+        'try{var c=localStorage.getItem("va-lang-choice");if(c&&c!==window.VA_LANG)location.replace(window.VA_ALT+location.search+location.hash)}catch(e){}</script>\n'
     )
     s = sub1(s, "</title>", "</title>\n" + head)
 
@@ -196,7 +194,6 @@ def make(src, lang, view, site, person, verification):
 
     # JavaScript: começa na view da página, troca de idioma mudando de endereço
     s = sub1(s, 'var h = location.hash.slice(1), home', 'var h = location.hash.slice(1) || window.VA_VIEW, home')
-    s = sub1(s, 'if (!location.hash && !seenMode)', 'if (!location.hash && !seenMode && !window.VA_VIEW)')
     s = sub1(s, 'setLang(saved === "pt" ? "pt" : "en");', 'setLang(window.VA_LANG);')
     s = sub1(s, 'b.addEventListener("click", function () { setLang(b.getAttribute("data-set-lang"), true); });',
              'b.addEventListener("click", function () { var l = b.getAttribute("data-set-lang"); '
