@@ -33,6 +33,7 @@ C = {
                 ("Designer Sênior", "out. 2025 – atual", [
                     "**Vídeo de 3 dias para 38 minutos** até a primeira versão: criei um pipeline com IA e um motor de edição em Python, do pedido no Notion à entrega no Drive. Mais de 20 projetos em 6 semanas.",
                     "**20 de 28 tarefas do webinar** começam de um rascunho de IA: virou um playbook que um agente roda com 7 times, com UTM por criativo e painel até MQL.",
+                    "**Relatório de anúncios escrito por um agente a cada sprint:** defini as métricas e a lógica; ele consulta anúncios e funil do HubSpot no Databricks, lê o Slack, compara com a sprint anterior e sugere próximos passos.",
                     "**1.611 sessões desde maio de 2026, 55% recorrentes:** criei o copiloto de demonstração que o comercial usa nas reuniões (React/TypeScript).",
                     "Escrevi as regras e checagens que os agentes de IA seguem, para a entrega sair dentro da marca.",
                 ]),
@@ -85,6 +86,7 @@ C = {
                 ("Senior Designer", "Oct 2025 – present", [
                     "**Video production from 3 days to 38 minutes** per first cut: built an AI pipeline with a Python editing engine, from request in Notion to delivery in Drive. 20+ projects in 6 weeks.",
                     "**20 of 28 webinar tasks** now start from an AI draft: turned the monthly webinar into a playbook an agent runs across 7 teams, with a UTM per creative and a dashboard down to MQL.",
+                    "**Ads report written by an agent every sprint:** defined its metrics and logic; it queries ad and HubSpot funnel data in Databricks, reads Slack, compares with the last sprint and suggests next steps.",
                     "**1,611 sessions since May 2026, 55% returning:** built the sales demo copilot reps use in live meetings (React/TypeScript).",
                     "Wrote the rules and checks the AI agents follow, so output ships on brand.",
                 ]),
