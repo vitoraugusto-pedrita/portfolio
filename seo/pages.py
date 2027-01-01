@@ -28,9 +28,9 @@ META = {
     },
     "medir": {
         "en": ("An AI agent writes the ads report · Vitor Augusto",
-               "Every sprint an AI agent joins ad and CRM data, reads Slack, remembers past reports and brings insights and next steps."),
+               "Every sprint an AI agent reads ad data, the funnel and Slack, remembers past reports and brings insights and next steps."),
         "pt": ("Relatório de anúncios com agente de IA · Vitor Augusto",
-               "A cada sprint um agente de IA cruza anúncios e CRM, lê o Slack, lembra o relatório anterior e traz insights e próximos passos."),
+               "A cada sprint um agente de IA lê anúncios, funil e Slack, lembra o relatório anterior e traz insights e próximos passos."),
     },
     "motor": {
         "en": ("In-house AI video engine · Vitor Augusto",
