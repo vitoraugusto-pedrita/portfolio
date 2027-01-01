@@ -27,10 +27,10 @@ META = {
                "Ferramentas internas, automações e integrações via API construídas com IA para resolver problemas reais de marketing e vendas."),
     },
     "medir": {
-        "en": ("How I read a creative: video to revenue · Vitor Augusto",
-               "A model of how I join ad, YouTube and CRM data per creative to see which video brought customers who pay back."),
-        "pt": ("Como eu leio um criativo: do vídeo à receita · Vitor Augusto",
-               "Um modelo de como junto mídia, YouTube e CRM por criativo para ver qual vídeo trouxe cliente que se paga."),
+        "en": ("An AI agent writes the ads report · Vitor Augusto",
+               "Every sprint an AI agent joins ad and CRM data, reads Slack, remembers past reports and brings insights and next steps."),
+        "pt": ("Relatório de anúncios com agente de IA · Vitor Augusto",
+               "A cada sprint um agente de IA cruza anúncios e CRM, lê o Slack, lembra o relatório anterior e traz insights e próximos passos."),
     },
     "motor": {
         "en": ("In-house AI video engine · Vitor Augusto",

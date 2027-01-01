@@ -756,12 +756,11 @@ html.choosing body { overflow: hidden; }
 .dash-src { display: flex; flex-wrap: wrap; gap: 6px; }
 .dash-src span { font-size: 12px; font-weight: 600; padding: 4px 9px; border-radius: 999px; background: #F3F4F6; color: var(--ink-2); }
 .dash-src span.fake { background: #FEF3C7; color: #92400E; }
-.dash-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.dash-tab { appearance: none; font: inherit; color: inherit; text-align: left; cursor: pointer; border: 1.5px solid var(--line); background: var(--bg); border-radius: 14px; padding: 10px 12px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1px 10px; align-items: center; transition: border-color .15s, box-shadow .15s; }
-.dash-tab .dot { width: 12px; height: 12px; border-radius: 50%; grid-row: span 2; }
+.dash-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 260px)); gap: 8px; }
+.dash-tab { appearance: none; font: inherit; color: inherit; text-align: left; cursor: pointer; border: 1.5px solid var(--line); background: var(--bg); border-radius: 14px; padding: 10px 12px; display: grid; gap: 1px; transition: border-color .15s, box-shadow .15s; }
 .dash-tab b { font-size: 15px; } .dash-tab small { font-size: 12.5px; color: var(--ink-3); line-height: 1.3; }
 .dash-tab[aria-pressed="true"] { border-color: var(--ink); background: var(--surface); box-shadow: 0 8px 20px -12px rgba(17,24,39,.45); }
-.dash-kpis { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.dash-kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
 .kpi { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: grid; gap: 2px; align-content: start; }
 .kpi .q { font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
 .kpi strong { font-variant-numeric: tabular-nums; font-size: 23px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; }
@@ -772,63 +771,34 @@ html.choosing body { overflow: hidden; }
 .dpanel { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; min-width: 0; position: relative; }
 .dpanel h3 { margin: 0 0 2px; font-size: 15px; line-height: 1.55; letter-spacing: -.01em; }
 .dpanel .sub { margin: 0 0 10px; font-size: 12.5px; color: var(--ink-3); }
-.ret svg { width: 100%; height: auto; display: block; touch-action: pan-y; }
-.ret .tip { position: absolute; pointer-events: none; background: var(--ink); color: #fff; font-size: 12px; line-height: 1.45; padding: 7px 9px; border-radius: 8px; white-space: nowrap; transform: translate(-50%, -100%); opacity: 0; transition: opacity .12s; }
-.ret .tip.on { opacity: 1; }
-.ret .tip i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
-.leg { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--ink-2); margin-top: 6px; }
-.leg i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
-.fun { display: grid; gap: 7px; }
-.fun .row { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; gap: 10px; align-items: center; font-size: 13px; }
-.fun .nm { font-weight: 600; color: var(--ink-2); line-height: 1.15; }
-.fun .nm small { display: block; font-weight: 600; font-size: 11px; color: var(--ink-3); }
-.fun .bar { position: relative; height: 26px; border-radius: 7px; background: #F3F4F6; }
-.fun .bar i { position: absolute; inset: 0 auto 0 0; border-radius: 7px; transition: width .6s cubic-bezier(.2,.7,.2,1); }
-.fun .bar b { position: absolute; top: 50%; transform: translateY(-50%); font-size: 12.5px; transition: left .6s cubic-bezier(.2,.7,.2,1); }
-.fun .cost { font-size: 12px; color: var(--ink-3); text-align: right; min-width: 74px; }
 .cmp .scroll { overflow-x: auto; }
 .cmp table { font-variant-numeric: tabular-nums; width: 100%; border-collapse: collapse; font-size: 13.5px; }
 .cmp th, .cmp td { padding: 9px 8px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
 .cmp th:first-child, .cmp td:first-child { text-align: left; }
 .cmp tbody th { font-weight: 400; }
 .cmp thead th { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-3); }
-.cmp th.split { border-left: 2px solid var(--line); }
-.cmp td.split { border-left: 2px solid var(--line); }
-.cmp tr.sel > * { background: #F9FAFB; }
-.cmp td.best { color: #166534; font-weight: 800; }
-.cmp td.worst { color: #991B1B; }
 .cmp td.best::before, .me-cards.done .me-row b.best::before { content: "✓ "; }
 .cmp td.worst::before, .me-cards.done .me-row b.worst::before { content: "✕ "; }
-.cmp th .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 7px; }
-.cmp .grp { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 4px; }
-.verdict { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin-top: 12px; }
-.verdict div { border-radius: 10px; padding: 10px 12px; font-size: 13.5px; line-height: 1.4; }
-.verdict b { display: block; font-size: 11px; letter-spacing: .05em; text-transform: uppercase; margin-bottom: 2px; }
-.verdict .m { background: #EFF4FF; } .verdict .m b { color: var(--blue-d); }
-.verdict .f { background: #ECFDF3; } .verdict .f b { color: var(--green-d); }
-.cmp .foot { margin: 10px 0 0; font-size: 12px; color: var(--ink-3); }
-.read { background: var(--night); color: #fff; border-color: transparent; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; padding: 16px 18px; }
+.cmp tbody th { font-weight: 600; white-space: normal; min-width: 150px; }
+.dpanel h3 + .rep-list { margin-top: 10px; }
+.rep-list { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 14.5px; line-height: 1.45; color: var(--ink-2); }
+.rep-done { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 14.5px; color: var(--ink-2); }
+.rep-done li { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 12px; align-items: baseline; }
+.rep-done .rk { margin: 0; }
+.read { background: var(--night); color: #fff; border-color: transparent; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; padding: 16px 18px; align-content: start; }
 .read .ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-size: 20px; background: var(--grad); }
-.read h3 { color: #fff; margin-bottom: 6px; }
-.read p { margin: 0 0 8px; font-size: 15px; color: #E5E7EB; }
-.read p.nx { color: #fff; font-weight: 600; }
-.read p.nx span.t { color: #93B4FF; }
+.read h3 { color: #fff; margin-bottom: 10px; }
+.read .rep-list { color: #E5E7EB; margin-bottom: 12px; }
 .read small { font-size: 12.5px; color: #9CA3AF; }
-@media (max-width: 1100px) { .dash-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 1100px) { .dash-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 900px) { .dash-grid { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 620px) { .cmp th, .cmp td { padding-inline: 4px; } .dash { padding: 12px; } .dash-tabs { grid-template-columns: minmax(0, 1fr); } .dash-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .verdict { grid-template-columns: minmax(0, 1fr); } .fun .row { grid-template-columns: 64px minmax(0, 1fr) auto; } .fun .cost { min-width: 0; } }
+@media (max-width: 620px) { .cmp th, .cmp td { padding-inline: 4px; } .dash { padding: 12px; } .dash-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dash-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rep-done li { grid-template-columns: minmax(0, 1fr); gap: 2px; } .rep-done .rk { justify-self: start; } .read { grid-template-columns: minmax(0, 1fr); } }
 .steps5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
 .steps5 .card { padding: 18px; }
 .steps5 .n { font-size: 12px; font-weight: 800; color: var(--ink-3); }
 .steps5 .q { display: block; font-size: 13px; font-weight: 700; margin: 10px 0 2px; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .steps5 h3 { font-size: 18px; }
 .steps5 p { margin: 0; font-size: 14.5px; color: var(--ink-2); }
-.ret .ax { font-size: 11px; fill: var(--ink-3); }
-.ret .zl { font-size: 10.5px; font-weight: 800; letter-spacing: .08em; }
-.ret .vl { font-size: 13px; font-weight: 800; }
-.ret path.sel { stroke-dasharray: 1; stroke-dashoffset: 0; animation: drawLine 1.1s cubic-bezier(.2,.7,.2,1); }
-@keyframes drawLine { from { stroke-dashoffset: 1; } }
-@media (prefers-reduced-motion: reduce) { .ret path.sel { animation: none; stroke-dashoffset: 0; } }
 .g-stops div.gm { background: var(--night); color: #fff; box-shadow: inset 0 0 0 2px transparent; background: linear-gradient(var(--night), var(--night)) padding-box, var(--grad) border-box; border: 2px solid transparent; }
 .me-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
 .me-card { appearance: none; font: inherit; color: inherit; text-align: left; cursor: pointer; border: 1.5px solid var(--line); background: #fff; border-radius: 14px; padding: 12px; display: grid; gap: 6px; align-content: start; transition: border-color .15s, transform .15s, box-shadow .15s; }
@@ -1038,9 +1008,9 @@ html.choosing body { overflow: hidden; }
           <div class="thumb"><canvas data-scene="medir" aria-hidden="true"></canvas></div>
           <div class="body">
             <div class="badges"><span class="badge grad"><span lang="pt">Medir</span><span lang="en">Measure</span></span><span class="badge"><span lang="pt">Dados fictícios</span><span lang="en">Fictional data</span></span></div>
-            <h3><span lang="pt">Painel de criativos: do hook ao LTV</span><span lang="en">Creative dashboard: from hook to LTV</span></h3>
-            <p lang="pt">Modelo de painel que junta mídia, YouTube e CRM por criativo e liga cada vídeo ao funil e ao LTV:CAC.</p><p lang="en">A dashboard model that joins ad, YouTube and CRM data per creative and ties each video to the funnel and LTV:CAC.</p>
-            <span class="more"><span lang="pt">Ver como eu leio</span><span lang="en">See how I read it</span><i data-lucide="arrow-right"></i></span>
+            <h3><span lang="pt">Relatório de anúncios escrito por um agente</span><span lang="en">An ads report written by an agent</span></h3>
+            <p lang="pt">A cada sprint, o agente cruza anúncios com o CRM, lê o Slack e traz insights e próximos passos.</p><p lang="en">Every sprint, the agent joins ads with the CRM, reads Slack and brings insights and next steps.</p>
+            <span class="more"><span lang="pt">Ver o relatório</span><span lang="en">See the report</span><i data-lucide="arrow-right"></i></span>
           </div>
         </a>
         <a class="pcard ink rv" href="#orcs" data-stages="medir atrair">
@@ -1134,25 +1104,29 @@ html.choosing body { overflow: hidden; }
   </section>
 </div>
 
-<!-- ======================= MEDIR (painel de criativos, dados fictícios) ======================= -->
+<!-- ======================= MEDIR (relatório de anúncios com agente, dados fictícios) ======================= -->
 <article id="view-medir" class="pview c-ink" hidden>
   <section class="pv-hero ink">
     <div class="bg" data-parallax><canvas data-scene="medir" aria-hidden="true"></canvas></div>
     <div class="wrap">
       <a class="back" href="#projetos"><i data-lucide="arrow-left"></i><span lang="pt">Projetos</span><span lang="en">Work</span></a>
       <div class="p-head">
-        <div class="badges"><span class="badge grad"><i data-lucide="chart-line"></i><span lang="pt">Medir</span><span lang="en">Measure</span></span><span class="badge"><i data-lucide="database"></i>Meta · LinkedIn · YouTube · CRM</span></div>
-        <h1><span lang="pt">Como eu leio um criativo</span><span lang="en">How I read a creative</span></h1>
-        <p><span lang="pt">Um modelo de como junto mídia, YouTube e CRM por criativo para ver <span class="mk">qual vídeo trouxe cliente que se paga.</span></span><span lang="en">A model of how I join ad, YouTube and CRM data per creative to see <span class="mk">which video brought customers who pay back.</span></span></p>
+        <div class="badges"><span class="badge grad"><i data-lucide="chart-line"></i><span lang="pt">Medir</span><span lang="en">Measure</span></span><span class="badge"><i data-lucide="database"></i>Databricks · HubSpot · Slack</span></div>
+        <h1><span lang="pt">Um agente escreve o relatório de anúncios</span><span lang="en">An agent writes the ads report</span></h1>
+        <p><span lang="pt">A cada sprint ele cruza anúncios e CRM, lê o que o time conversou e <span class="mk">diz o que fazer em seguida.</span></span><span lang="en">Every sprint it joins ads and CRM data, reads what the team discussed and <span class="mk">says what to do next.</span></span></p>
       </div>
     </div>
   </section>
   <div class="pv-body"><div class="wrap">
-    <div class="sys card rv" data-fx="scale"><h2 class="kicker"><i data-lucide="workflow"></i><span lang="pt">O sistema em uma olhada</span><span lang="en">The system at a glance</span></h2><div class="sys-flow"><div class="sys-step"><span class="k"><i data-lucide="zap"></i><span lang="pt">Gatilho</span><span lang="en">Trigger</span></span><p lang="pt">Agenda diária</p><p lang="en">Daily schedule</p></div><div class="sys-step"><span class="k"><i data-lucide="bot"></i><span lang="pt">IA</span><span lang="en">AI</span></span><p lang="pt">Scripts feitos com Claude Code juntam as fontes</p><p lang="en">Scripts written with Claude Code join the sources</p></div><div class="sys-step"><span class="k"><i data-lucide="wrench"></i><span lang="pt">Ferramentas</span><span lang="en">Tools</span></span><p lang="pt">Meta, LinkedIn, YouTube e HubSpot; um utm_content por criativo</p><p lang="en">Meta, LinkedIn, YouTube and HubSpot; one utm_content per creative</p></div><div class="sys-step"><span class="k"><i data-lucide="user-check"></i><span lang="pt">Revisão humana</span><span lang="en">Human checkpoint</span></span><p lang="pt">A decisão sai com vendas e com quem compra mídia</p><p lang="en">The call is made with sales and the media buyer</p></div><div class="sys-step"><span class="k"><i data-lucide="package"></i><span lang="pt">Entrega</span><span lang="en">Output</span></span><p lang="pt">Um painel, do hook ao LTV:CAC</p><p lang="en">One dashboard, from hook to LTV:CAC</p></div><div class="sys-step"><span class="k"><i data-lucide="gauge"></i><span lang="pt">Métrica</span><span lang="en">Metric</span></span><p lang="pt">Qual criativo traz cliente que se paga</p><p lang="en">Which creative brings customers who pay back</p></div></div></div>
-    <p class="dash-note rv"><i data-lucide="info"></i><span lang="pt"><b>Dados fictícios, estrutura real.</b> O tipo de painel que eu monto com dados de campanha e de YouTube. Clique em cada criativo.</span><span lang="en"><b>Fictional data, real structure.</b> The kind of dashboard I build from campaign and YouTube data. Click each creative.</span></p>
+    <div class="sys card rv" data-fx="scale"><h2 class="kicker"><i data-lucide="workflow"></i><span lang="pt">O sistema em uma olhada</span><span lang="en">The system at a glance</span></h2><div class="sys-flow"><div class="sys-step"><span class="k"><i data-lucide="zap"></i><span lang="pt">Gatilho</span><span lang="en">Trigger</span></span><p lang="pt">Começo de cada sprint</p><p lang="en">The start of each sprint</p></div><div class="sys-step"><span class="k"><i data-lucide="bot"></i><span lang="pt">IA</span><span lang="en">AI</span></span><p lang="pt">Claude consulta as tabelas, compara com a sprint anterior e escreve</p><p lang="en">Claude queries the tables, compares with the last sprint and writes</p></div><div class="sys-step"><span class="k"><i data-lucide="wrench"></i><span lang="pt">Ferramentas</span><span lang="en">Tools</span></span><p lang="pt">Tabelas prontas no Databricks, com mídia e dados do HubSpot; Slack e notas de reunião</p><p lang="en">Ready-made Databricks tables with ad and HubSpot data; Slack and meeting notes</p></div><div class="sys-step"><span class="k"><i data-lucide="user-check"></i><span lang="pt">Revisão humana</span><span lang="en">Human checkpoint</span></span><p lang="pt">O time lê, corrige no canal e decide o que fazer</p><p lang="en">The team reads it, corrects it in the channel and decides</p></div><div class="sys-step"><span class="k"><i data-lucide="package"></i><span lang="pt">Entrega</span><span lang="en">Output</span></span><p lang="pt">Relatório num link e resumo no Slack</p><p lang="en">A report on a link and a summary on Slack</p></div><div class="sys-step"><span class="k"><i data-lucide="gauge"></i><span lang="pt">Métrica</span><span lang="en">Metric</span></span><p lang="pt">MQL, SQL, oportunidades, vendas e custo por oportunidade</p><p lang="en">MQL, SQL, opportunities, deals and cost per opportunity</p></div></div></div>
+    <p class="dash-note rv"><i data-lucide="info"></i><span lang="pt"><b>Sistema real, números fictícios.</b> O exemplo segue o formato do relatório que roda hoje. Troque de sprint para ver a memória.</span><span lang="en"><b>Real system, fictional numbers.</b> The example follows the format of the report that runs today. Switch sprints to see the memory.</span></p>
     <div class="dash rv" id="dash" data-fx="scale"></div>
 
-
+    <div class="block">
+      <h2 class="kicker rv"><span lang="pt">Por que não é só um painel</span><span lang="en">Why it isn't just a dashboard</span></h2>
+      <ol class="plain-list rv"><li><h3><span class="n">1</span><span lang="pt">Lembra</span><span lang="en">It remembers</span></h3><p lang="pt">Compara com a sprint anterior e cobra o próximo passo que ficou aberto.</p><p lang="en">It compares with the last sprint and follows up on the next step left open.</p></li><li><h3><span class="n">2</span><span lang="pt">Tem contexto</span><span lang="en">It has context</span></h3><p lang="pt">Lê o canal de anúncios e as notas de reunião para saber o que mudou na verba e nos criativos.</p><p lang="en">It reads the ads channel and meeting notes to learn what changed in budget and creatives.</p></li><li><h3><span class="n">3</span><span lang="pt">Diz o que não sabe</span><span lang="en">It says what it doesn't know</span></h3><p lang="pt">Quando ninguém explicou uma queda ou uma pausa, ele não inventa o motivo: pergunta ao time.</p><p lang="en">When nobody has explained a drop or a pause, it doesn't make up a reason: it asks the team.</p></li></ol>
+      <p class="plain-note rv"><span lang="pt">Hoje o relatório vai até a campanha. Retenção de vídeo e CTR por criativo são o próximo passo.</span><span lang="en">Today the report goes down to campaign level. Video retention and CTR per creative are the next step.</span></p>
+    </div>
 
     <a class="next rv" href="#copiloto"><span><small lang="pt">Próximo projeto</small><small lang="en">Next project</small><b lang="pt">Copiloto de demo para vendas</b><b lang="en">Sales demo copilot</b></span><span class="arr"><i data-lucide="arrow-right"></i></span></a>
   </div></div>
@@ -1352,7 +1326,7 @@ html.choosing body { overflow: hidden; }
       <div class="vrow mix"><button class="vid w169" type="button" data-v="lp-nutricao"><img src="v/lp-nutricao.jpg" alt="" width="720" height="406" loading="lazy"><span class="play"><i data-lucide="play"></i><span class="sr"><span lang="pt">Assistir:</span><span lang="en">Watch:</span></span></span><span class="cap"><small><span lang="pt">Landing page</span><span lang="en">Landing page</span> · 16:9</small><span lang="pt">Vídeo de 1 minuto da LP de nutrição</span><span lang="en">1-minute video for the nurture landing page</span></span></button><button class="vid w916" type="button" data-v="ad-webinar-a"><img src="v/ad-webinar-a.jpg" alt="" width="540" height="960" loading="lazy"><span class="play"><i data-lucide="play"></i><span class="sr"><span lang="pt">Assistir:</span><span lang="en">Watch:</span></span></span><span class="cap"><small><span lang="pt">Anúncio</span><span lang="en">Ad</span> · 9:16</small><span lang="pt">Depoimento e IA generativa</span><span lang="en">Testimonial and generative AI</span></span></button><button class="vid w916" type="button" data-v="ad-webinar-b"><img src="v/ad-webinar-b.jpg" alt="" width="540" height="960" loading="lazy"><span class="play"><i data-lucide="play"></i><span class="sr"><span lang="pt">Assistir:</span><span lang="en">Watch:</span></span></span><span class="cap"><small><span lang="pt">Anúncio</span><span lang="en">Ad</span> · 9:16</small><span lang="pt">Motion e locução</span><span lang="en">Motion and voiceover</span></span></button></div>
     </div>
 
-    <a class="next rv" href="#medir"><span><small lang="pt">Próximo projeto</small><small lang="en">Next project</small><b lang="pt">Painel de criativos: do hook ao LTV</b><b lang="en">Creative dashboard: from hook to LTV</b></span><span class="arr"><i data-lucide="arrow-right"></i></span></a>
+    <a class="next rv" href="#medir"><span><small lang="pt">Próximo projeto</small><small lang="en">Next project</small><b lang="pt">Relatório de anúncios escrito por um agente</b><b lang="en">An ads report written by an agent</b></span><span class="arr"><i data-lucide="arrow-right"></i></span></a>
   </div></div>
 </article>
 
@@ -2013,7 +1987,6 @@ function renderIcons() {
       window.scrollTo(0, 0);
       if (h === "napista") { var f = document.getElementById("pista-frame"); if (!f.src) f.src = f.dataset.src; }
       if (h === "copiloto") cpMount(document.getElementById("cp-site"));
-      if (h === "medir" && window.dashLang) requestAnimationFrame(window.dashLang);
       requestAnimationFrame(function () { playHead(v); arm(v, true); parallax(); });
     } else {
       requestAnimationFrame(function () {
@@ -2033,184 +2006,79 @@ function renderIcons() {
   document.querySelector("[data-home]").addEventListener("click", function (e) { e.preventDefault(); if (location.hash) location.hash = ""; else window.scrollTo({ top: 0, behavior: REDUCED ? "auto" : "smooth" }); });
 
   /* =====================================================================
-     MEDIR: painel de criativos com dados FICTÍCIOS (hook, retenção, CTA, funil até o cliente, CAC contra LTV).
-     Os números são inventados mas coerentes entre si: o B ganha na mídia e perde no funil, o C é o contrário.
+     MEDIR: o relatório de anúncios que um agente escreve a cada sprint, com dados FICTÍCIOS.
+     Duas sprints para mostrar a memória: a segunda confere o que da primeira foi feito.
+     Os números são inventados mas fecham entre si (totais = soma das campanhas).
      ===================================================================== */
   (function () {
     var box = document.getElementById("dash"); if (!box) return;
     function tt(pt, en) { return '<span lang="pt">' + pt + '</span><span lang="en">' + en + "</span>"; }
-    function isEn() { return document.documentElement.getAttribute("data-lang") === "en"; }
     function nf(v, d, loc) { return v.toLocaleString(loc, { minimumFractionDigits: d, maximumFractionDigits: d }); }
     function num(v, d) { return tt(nf(v, d || 0, "pt-BR"), nf(v, d || 0, "en-US")); }
-    function pct(v, d) { d = d || 0; return tt(nf(v, d, "pt-BR") + "%", nf(v, d, "en-US") + "%"); }
     function brl(v) { return tt("R$ " + nf(v, 0, "pt-BR"), "$" + nf(v, 0, "en-US")); }
-    var SALES = 2400, LTV = 12000;
-    var CR = [
-      { k: "A", col: "#F26A1B", n: ["Abre com a dor", "Opens with the pain"], d: ["Motorista no celular nos 3 primeiros segundos", "Driver on the phone in the first 3 seconds"],
-        imp: 100000, clk: 1100, leads: 96, mql: 58, sql: 22, won: 5, spend: 6000,
-        c: [[0, 100], [1, 68], [2, 50], [3, 38], [5, 29], [8, 20], [12, 15.5], [15, 13.7], [20, 11.6], [24, 10], [30, 8]] },
-      { k: "B", col: "#2E5BFF", n: ["Abre com a oferta", "Opens with the offer"], d: ["“Diagnóstico grátis” na primeira cena", "“Free assessment” in the first shot"],
-        imp: 100000, clk: 1600, leads: 160, mql: 64, sql: 11, won: 2, spend: 6000,
-        c: [[0, 100], [1, 62], [2, 42], [3, 29], [5, 21], [8, 14], [12, 11], [15, 9.6], [20, 8.4], [24, 7.5], [30, 6]] },
-      { k: "C", col: "#0E9F6E", n: ["Abre com o cliente", "Opens with the customer"], d: ["Depoimento de um gestor de frota", "A fleet manager's testimonial"],
-        imp: 100000, clk: 700, leads: 52, mql: 42, sql: 21, won: 6, spend: 6000,
-        c: [[0, 100], [1, 55], [2, 35], [3, 24], [5, 20], [8, 17.5], [12, 15.2], [15, 13.9], [20, 12.6], [24, 11.8], [30, 10.5]] }
+    /* por campanha: [investimento, CTR %, MQL, SQL, oportunidades] */
+    var CAMP = [["Dor: celular ao volante", "Pain: phone at the wheel"], ["Oferta: diagnóstico grátis", "Offer: free assessment"], ["Depoimento de cliente", "Customer testimonial"]];
+    var SP = [
+      { camp: [[7000, 1.1, 14, 5, 3], [8000, 1.8, 26, 3, 1], [3000, 0.8, 6, 3, 2]],
+        ins: [["A oferta tem o maior CTR e mais da metade dos MQLs, mas só 1 das 6 oportunidades.", "The offer has the highest CTR and more than half of the MQLs, but only 1 of the 6 opportunities."],
+              ["O depoimento tem o menor CTR e o menor custo por oportunidade: R$ 1.500.", "The testimonial has the lowest CTR and the lowest cost per opportunity: $1,500."],
+              ["Um MQL veio de uma campanha antiga, sem custo. Pela regra que o time já deu no Slack, é lead orgânico e ficou fora da conta.", "One MQL came from an old campaign with no spend. Under a rule the team had given on Slack, it's an organic lead, so it was left out."]],
+        nx: [["Passar R$ 3 mil da oferta para o depoimento.", "Move $3,000 from the offer to the testimonial."],
+             ["Pôr uma pergunta de qualificação no formulário da oferta.", "Add a qualifying question to the offer's form."],
+             ["Avisar no canal quando um criativo novo entrar no ar.", "Post in the channel when a new creative goes live."]] },
+      { camp: [[7000, 1.1, 13, 5, 3], [5000, 1.7, 16, 2, 1], [6000, 0.8, 12, 6, 4]],
+        done: [[1, "Verba movida", "Budget moved", "O time confirmou no canal na segunda-feira.", "The team confirmed it in the channel on Monday."],
+               [0, "Formulário igual", "Form unchanged", "Nenhuma mensagem sobre a mudança. O passo continua aberto.", "No message about the change. The step stays open."],
+               [1, "Criativo avisado", "Creative announced", "Uma versão nova do depoimento foi anunciada no canal.", "A new cut of the testimonial was announced in the channel."]],
+        ins: [["Com o mesmo investimento, as oportunidades foram de 6 para 8. Vieram menos MQLs e mais gente certa.", "On the same spend, opportunities went from 6 to 8. Fewer MQLs, more of the right people."],
+              ["O depoimento dobrou de verba e manteve o custo por oportunidade em R$ 1.500.", "The testimonial got twice the budget and held its cost per opportunity at $1,500."],
+              ["A oferta continua com muito MQL e pouco SQL: 2 de 16.", "The offer still brings many MQLs and few SQLs: 2 of 16."]],
+        nx: [["Cobrar a pergunta de qualificação no formulário, que ficou da sprint passada.", "Follow up on the form's qualifying question, still open from last sprint."],
+             ["Testar uma segunda versão do depoimento antes de pôr mais verba.", "Test a second cut of the testimonial before adding budget."],
+             ["Não ler a versão nova ainda: são poucos dias no ar.", "Don't judge the new cut yet: it has only run a few days."]] }
     ];
-    function at(c, s) { for (var i = 1; i < c.length; i++) if (s <= c[i][0]) { var a = c[i - 1], b = c[i]; return a[1] + (b[1] - a[1]) * (s - a[0]) / (b[0] - a[0]); } return c[c.length - 1][1]; }
-    CR.forEach(function (r) {
-      r.hook = at(r.c, 3); r.hold = at(r.c, 15) / r.hook * 100; r.ctr = r.clk / r.imp * 100; r.cta = at(r.c, 24);
-      r.cpl = r.spend / r.leads; r.csql = r.spend / r.sql; r.cac = r.spend / r.won + SALES; r.ltv = LTV / r.cac; r.m2s = r.sql / r.mql * 100;
-    });
-    var K = [
-      { f: "hook", hi: true, q: ["Pararam?", "Stopped?"], l: ["hook: passam dos 3 s", "hook: past 3 s"], v: function (r) { return pct(r.hook); } },
-      { f: "hold", hi: true, q: ["Ficaram?", "Stayed?"], l: ["de quem parou chega aos 15 s", "of those who stopped reach 15 s"], v: function (r) { return pct(r.hold); } },
-      { f: "ctr", hi: true, q: ["Clicaram?", "Clicked?"], l: ["CTR", "CTR"], v: function (r) { return pct(r.ctr, 1); } },
-      { f: "cta", hi: true, q: ["Viram o CTA?", "Saw the CTA?"], l: ["chegam ao CTA, no segundo 24", "reach the CTA at second 24"], v: function (r) { return pct(r.cta, 1); } },
-      { f: "cpl", hi: false, q: ["Lead", "Lead"], l: ["custo por lead", "cost per lead"], v: function (r) { return brl(r.cpl); } },
-      { f: "csql", hi: false, q: ["Qualificou?", "Qualified?"], l: ["custo por SQL", "cost per SQL"], v: function (r) { return brl(r.csql); } },
-      { f: "ltv", hi: true, q: ["Se paga?", "Pays back?"], l: ["LTV:CAC, meta de 3:1", "LTV:CAC, target 3:1"], v: function (r) { return num(r.ltv, 1) + ":1"; } }
-    ];
-    var RK = { best: ["melhor dos 3", "best of 3"], worst: ["pior dos 3", "worst of 3"], mid: ["no meio", "middle"] };
-    function rank(f, hi, r) { var vs = CR.map(function (c) { return c[f]; }), mx = Math.max.apply(null, vs), mn = Math.min.apply(null, vs); return r[f] === (hi ? mx : mn) ? "best" : r[f] === (hi ? mn : mx) ? "worst" : "mid"; }
-    var RD = [
-      { p: ["O melhor hook dos três: 38% passam dos 3 segundos. Mas a curva despenca logo depois, e no segundo 15 só 36% de quem parou continua: a abertura promete mais do que o meio entrega. No funil vai bem, com 38% dos MQLs virando SQL e LTV:CAC de 3,3.",
-             "Best hook of the three: 38% get past 3 seconds. But the curve drops right after, and by second 15 only 36% of those who stopped are still there: the opening promises more than the middle delivers. The funnel holds up, with 38% of MQLs becoming SQLs and an LTV:CAC of 3.3."],
-        n: ["manter esta abertura e trocar o meio pelo depoimento do C.", "keep this opening and swap the middle for C's testimonial."] },
-      { p: ["Ganha no painel de mídia: maior CTR e menor custo por lead. Só que a oferta atrai quem quer o grátis: só 17% dos MQLs viram SQL, o custo por SQL dobra e o LTV:CAC fica em 2,2, abaixo da meta.",
-             "Wins on the ads dashboard: highest CTR, lowest cost per lead. But the offer pulls in people who want the freebie: only 17% of MQLs become SQLs, cost per SQL doubles and LTV:CAC lands at 2.2, below target."],
-        n: ["não escalar. Pôr uma pergunta de qualificação no formulário antes de colocar mais verba.", "don't scale. Add a qualifying question to the form before adding budget."] },
-      { p: ["O pior hook e o melhor cliente. Quem passa dos 3 segundos fica: 58% chegam ao segundo 15, e 81% dos leads viram MQL. Lead caro, cliente barato: menor CAC dos três e LTV:CAC de 3,5.",
-             "Worst hook, best customer. Whoever gets past 3 seconds stays: 58% reach second 15, and 81% of leads become MQLs. Expensive lead, cheap customer: lowest CAC of the three and an LTV:CAC of 3.5."],
-        n: ["abrir com o hook do A e seguir com este depoimento. Vira o criativo C2.", "open with A's hook and follow with this testimonial. That becomes creative C2."] }
-    ];
-    var FS = [["imp", "Impressões", "Impressions", null], ["clk", "Cliques", "Clicks", ["clique", "click"]], ["leads", "Leads", "Leads", ["lead", "lead"]],
-              ["mql", "MQL", "MQL", ["MQL", "MQL"]], ["sql", "SQL", "SQL", ["SQL", "SQL"]], ["won", "Clientes", "Customers", ["cliente", "customer"]]];
-    var CC = [["ctr", "CTR", "CTR", true, function (r) { return pct(r.ctr, 1); }], ["cpl", "Custo por lead", "Cost per lead", false, function (r) { return brl(r.cpl); }],
-              ["m2s", "MQL → SQL", "MQL → SQL", true, function (r) { return pct(r.m2s); }], ["csql", "Custo por SQL", "Cost per SQL", false, function (r) { return brl(r.csql); }],
-              ["ltv", "LTV:CAC", "LTV:CAC", true, function (r) { return num(r.ltv, 1) + ":1"; }]];
     var sel = 1;
-
-    function funHtml(r) {
-      var mx = Math.log10(r.imp + 1);
-      return FS.map(function (f, i) {
-        var v = r[f[0]], w = Math.max(4, Math.log10(v + 1) / mx * 100), conv = i ? v / r[FS[i - 1][0]] * 100 : null, inside = w > 62;
-        var cost = f[3] ? brl(r.spend / v) + tt(" por " + f[3][0], " per " + f[3][1]) : brl(r.spend) + tt(" investidos", " spent");
-        return '<div class="row"><span class="nm">' + tt(f[1], f[2]) + "<small>" + (conv == null ? "&nbsp;" : pct(conv, conv < 10 ? 1 : 0)) + "</small></span>" +
-          '<span class="bar"><i style="width:' + w + "%;background:" + r.col + '"></i><b style="left:' + (inside ? "8px" : "calc(" + w + "% + 8px)") + ";color:" + (inside && r.col === "#2E5BFF" ? "#fff" : "var(--ink)") + '">' + num(v) + "</b></span>" +
-          '<span class="cost">' + cost + "</span></div>";
-      }).join("");
+    function total(s) {
+      var t = SP[s].camp.reduce(function (a, c) { return [a[0] + c[0], 0, a[2] + c[2], a[3] + c[3], a[4] + c[4]]; }, [0, 0, 0, 0, 0]);
+      return { spend: t[0], mql: t[2], sql: t[3], opp: t[4], cpo: t[0] / t[4] };
     }
-    function cmpHtml() {
-      var head = '<tr><td></td><th colspan="2" scope="colgroup">' + tt("O que a mídia vê", "What ads see") + '</th><th colspan="3" scope="colgroup" class="split">' + tt("O que o funil vê", "What the funnel sees") + "</th></tr>" +
-        "<tr><th scope=\"col\">" + tt("Criativo", "Creative") + "</th>" + CC.map(function (c, j) { return '<th scope="col"' + (j === 2 ? ' class="split"' : "") + ">" + tt(c[1], c[2]) + "</th>"; }).join("") + "</tr>";
-      var rows = CR.map(function (r, i) {
-        return "<tr" + (i === sel ? ' class="sel"' : "") + '><th scope="row"><span class="dot" style="background:' + r.col + '"></span>' + r.k + " · " + tt(r.n[0], r.n[1]) + "</th>" +
-          CC.map(function (c, j) { var rk = rank(c[0], c[3], r); return '<td class="' + (j === 2 ? "split " : "") + (rk === "mid" ? "" : rk) + '">' + c[4](r) + "</td>"; }).join("") + "</tr>";
-      }).join("");
-      return '<div class="dpanel cmp"><h3>' + tt("Métricas de mídia vs. métricas de funil", "Ads metrics vs. funnel metrics") + '</h3><p class="sub">' +
-        tt("Em cada coluna, verde com ✓ é o melhor dos três e vermelho com ✕, o pior.", "In each column, green with ✓ is the best of the three and red with ✕ the worst.") + '</p><div class="scroll"><table><thead>' + head + "</thead><tbody>" + rows + "</tbody></table></div>" +
-        '<div class="verdict"><div class="m"><b>' + tt("Só o painel de mídia", "Ads dashboard only") + "</b>" + tt("Escalaria o B: maior CTR e menor custo por lead.", "Would scale B: highest CTR, lowest cost per lead.") + "</div>" +
-        '<div class="f"><b>' + tt("Funil inteiro", "Full funnel") + "</b>" + tt("Escolhe o C: menor CAC e maior LTV:CAC. O B é o único abaixo de 3:1.", "Picks C: lowest CAC, highest LTV:CAC. B is the only one below 3:1.") + "</div></div>" +
-        '<p class="foot">' + tt("CAC cheio = mídia por cliente + R$ 2.400 de custo de vendas por contrato, contra um LTV de R$ 12.000. Tudo fictício.", "Full CAC = media per customer + $2,400 sales cost per deal, against an LTV of $12,000. All fictional.") + "</p></div>";
+    var K = [["spend", "Investimento", "Spend", brl, 0], ["mql", "MQL", "MQL", num, 1], ["sql", "SQL", "SQL", num, 1], ["opp", "Oportunidades", "Opportunities", num, 1], ["cpo", "Custo por oportunidade", "Cost per opportunity", brl, -1]];
+    function delta(k, dir) {
+      if (!sel) return '<span class="rk mid">' + tt("primeira do exemplo", "first in this example") + "</span>";
+      var d = Math.round((total(sel)[k] / total(sel - 1)[k] - 1) * 100);
+      var cls = !d || !dir ? "mid" : d * dir > 0 ? "best" : "worst", sg = d > 0 ? "+" : "";
+      return '<span class="rk ' + cls + '">' + (d ? tt(sg + d + "% vs. sprint 1", sg + d + "% vs. sprint 1") : tt("igual à sprint 1", "same as sprint 1")) + "</span>";
     }
+    function list(items) { return '<ol class="rep-list">' + items.map(function (x) { return "<li>" + tt(x[0], x[1]) + "</li>"; }).join("") + "</ol>"; }
     function render() {
-      var r = CR[sel], d = RD[sel];
+      var s = SP[sel], t = total(sel);
       box.innerHTML =
-        '<div class="dash-top"><div><b>' + tt("Painel de criativos", "Creative dashboard") + "</b><small>" +
-        tt("Campanha de demo grátis · 3 vídeos de 30 s · mesmo público, mesma verba · 30 dias", "Free demo campaign · 3 videos, 30 s each · same audience, same budget · 30 days") + "</small></div>" +
-        '<div class="dash-src"><span>Meta Ads</span><span>LinkedIn Ads</span><span>YouTube</span><span>CRM</span><span class="fake">' + tt("Dados fictícios", "Fictional data") + "</span></div></div>" +
-        '<div class="dash-tabs" role="group">' + CR.map(function (c, i) {
-          return '<button type="button" class="dash-tab" data-cr="' + i + '" aria-pressed="' + (i === sel) + '"><span class="dot" style="background:' + c.col + '"></span><b>' +
-            tt("Criativo " + c.k + " · " + c.n[0], "Creative " + c.k + " · " + c.n[1]) + "</b><small>" + tt(c.d[0], c.d[1]) + "</small></button>";
+        '<div class="dash-top"><div><b>' + tt("Relatório de anúncios", "Ads report") + "</b><small>" + tt("Meta Ads e PMax, do MQL à oportunidade", "Meta Ads and PMax, from MQL to opportunity") + "</small></div>" +
+        '<div class="dash-src"><span class="fake">' + tt("Dados fictícios", "Fictional data") + "</span></div></div>" +
+        '<div class="dash-tabs" role="group">' + [0, 1].map(function (i) {
+          return '<button type="button" class="dash-tab" data-sp="' + i + '" aria-pressed="' + (i === sel) + '"><b>Sprint ' + (i + 1) + "</b><small>" +
+            (i ? tt("com memória da anterior", "remembers the last one") : tt("a primeira leitura", "the first read")) + "</small></button>";
         }).join("") + "</div>" +
         '<div class="dash-kpis">' + K.map(function (k) {
-          var rk = rank(k.f, k.hi, r);
-          return '<div class="kpi"><span class="q">' + tt(k.q[0], k.q[1]) + "</span><strong>" + k.v(r) + '</strong><span class="l">' + tt(k.l[0], k.l[1]) + '</span><span class="rk ' + rk + '">' + tt(RK[rk][0], RK[rk][1]) + "</span></div>";
+          return '<div class="kpi"><span class="q">' + tt(k[1], k[2]) + "</span><strong>" + k[3](t[k[0]]) + "</strong>" + delta(k[0], k[4]) + "</div>";
         }).join("") + "</div>" +
-        '<div class="dash-grid"><div class="dpanel ret"><h3>' + tt("Retenção ao longo do vídeo", "Retention across the video") + '</h3><p class="sub">' +
-        tt("% das impressões ainda assistindo, segundo a segundo. Passe o mouse, toque ou use as setas do teclado para comparar.", "% of impressions still watching, second by second. Hover, tap or use the arrow keys to compare.") + '</p><div class="ret-svg" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="30"></div><div class="leg">' +
-        CR.map(function (c) { return '<span><i style="background:' + c.col + '"></i>' + c.k + " · " + tt(c.n[0], c.n[1]) + "</span>"; }).join("") + '</div><div class="tip"></div></div>' +
-        '<div class="dpanel"><h3>' + tt("Do clique ao cliente", "From click to customer") + '</h3><p class="sub">' +
-        tt("Criativo " + r.k + ": conversão entre etapas e custo de cada uma (barras em escala log)", "Creative " + r.k + ": conversion between stages and the cost of each (log-scale bars)") + '</p><div class="fun">' + funHtml(r) + "</div></div></div>" +
-        cmpHtml() +
-        '<div class="dpanel read"><span class="ic">' + ico("lightbulb") + "</span><div><h3>" + tt("Minha leitura do criativo " + r.k, "My read on creative " + r.k) + "</h3><p>" + tt(d.p[0], d.p[1]) + "</p>" +
-        '<p class="nx"><span class="t">' + tt("Próximo teste:", "Next test:") + "</span> " + tt(d.n[0], d.n[1]) + "</p><small>" +
-        tt("Amostra pequena: de 2 a 6 vendas por criativo. Isso é hipótese para o próximo teste, não conclusão.", "Small sample: 2 to 6 deals per creative. This is a hypothesis for the next test, not a conclusion.") + "</small></div></div>";
-      renderIcons(); drawRet();
+        (s.done ? '<div class="dpanel"><h3>' + tt("O que foi feito da sprint passada", "What happened to last sprint's steps") + '</h3><p class="sub">' + tt("Conferido pelo agente no canal do Slack", "Checked by the agent in the Slack channel") + '</p><ul class="rep-done">' + s.done.map(function (d) {
+          return '<li><span class="rk ' + (d[0] ? "best" : "worst") + '">' + (d[0] ? "✓ " : "✕ ") + tt(d[1], d[2]) + "</span><span>" + tt(d[3], d[4]) + "</span></li>";
+        }).join("") + "</ul></div>" : "") +
+        '<div class="dpanel cmp"><h3 id="rep-camp">' + tt("Por campanha", "By campaign") + '</h3><div class="scroll" tabindex="0" role="region" aria-labelledby="rep-camp"><table><thead><tr><th scope="col">' + tt("Campanha", "Campaign") + "</th>" +
+        [["Investimento", "Spend"], ["CTR", "CTR"], ["MQL", "MQL"], ["SQL", "SQL"], ["Oport.", "Opps"], ["Custo/oport.", "Cost/opp"]].map(function (h) { return '<th scope="col">' + tt(h[0], h[1]) + "</th>"; }).join("") +
+        "</tr></thead><tbody>" + s.camp.map(function (c, i) {
+          return '<tr><th scope="row">' + tt(CAMP[i][0], CAMP[i][1]) + "</th><td>" + brl(c[0]) + "</td><td>" + tt(nf(c[1], 1, "pt-BR") + "%", nf(c[1], 1, "en-US") + "%") + "</td><td>" + c[2] + "</td><td>" + c[3] + "</td><td>" + c[4] + "</td><td>" + brl(c[0] / c[4]) + "</td></tr>";
+        }).join("") + "</tbody></table></div></div>" +
+        '<div class="dash-grid"><div class="dpanel"><h3>' + tt("Insights do agente", "The agent's insights") + "</h3>" + list(s.ins) + "</div>" +
+        '<div class="dpanel read"><span class="ic">' + ico("lightbulb") + "</span><div><h3>" + tt("Próximos passos", "Next steps") + "</h3>" + list(s.nx) +
+        "<small>" + tt("Poucas vendas por sprint: são hipóteses para o time testar, não conclusões.", "Few deals per sprint: these are hypotheses for the team to test, not conclusions.") + "</small></div></div></div>";
+      renderIcons();
     }
-
-    /* curva de retenção: SVG na largura real do painel (texto em tamanho de verdade no celular) */
-    var W = 560, H = 236, X0 = 40, X1 = 548, Y0 = 22, Y1 = 210;
-    function sx(s) { return X0 + (X1 - X0) * s / 30; }
-    function sy(v) { return Y1 - (Y1 - Y0) * v / 100; }
-    function mono(pts) {   /* cúbica monotônica (Fritsch-Carlson): suave sem passar do ponto */
-      var n = pts.length, xs = [], ys = [], dx = [], m = [], tg = [], i;
-      for (i = 0; i < n; i++) { xs[i] = sx(pts[i][0]); ys[i] = sy(pts[i][1]); }
-      for (i = 0; i < n - 1; i++) { dx[i] = xs[i + 1] - xs[i]; m[i] = (ys[i + 1] - ys[i]) / dx[i]; }
-      tg[0] = m[0]; tg[n - 1] = m[n - 2];
-      for (i = 1; i < n - 1; i++) tg[i] = m[i - 1] * m[i] <= 0 ? 0 : (m[i - 1] + m[i]) / 2;
-      for (i = 0; i < n - 1; i++) { if (!m[i]) { tg[i] = tg[i + 1] = 0; continue; } var a = tg[i] / m[i], b = tg[i + 1] / m[i], hh = a * a + b * b; if (hh > 9) { var q = 3 / Math.sqrt(hh); tg[i] = q * a * m[i]; tg[i + 1] = q * b * m[i]; } }
-      var dd = "M" + xs[0].toFixed(1) + " " + ys[0].toFixed(1);
-      for (i = 0; i < n - 1; i++) { var h3 = dx[i] / 3; dd += "C" + (xs[i] + h3).toFixed(1) + " " + (ys[i] + tg[i] * h3).toFixed(1) + " " + (xs[i + 1] - h3).toFixed(1) + " " + (ys[i + 1] - tg[i + 1] * h3).toFixed(1) + " " + xs[i + 1].toFixed(1) + " " + ys[i + 1].toFixed(1); }
-      return dd;
-    }
-    var RCD = ["#B4470A", "#1E40CC", "#057A55"], retS = 3;   /* cor escura de cada criativo, para texto; segundo marcado no gráfico */
-    function drawRet() {
-      var host = box.querySelector(".ret-svg"); if (!host) return;
-      var en = isEn(), loc = en ? "en-US" : "pt-BR", r = CR[sel];
-      W = Math.max(280, Math.round(host.clientWidth || 560)); H = W < 440 ? 214 : 240; X0 = 40; X1 = W - 12; Y0 = 22; Y1 = H - 26;
-      var g = '<rect x="' + sx(0) + '" y="' + Y0 + '" width="' + (sx(3) - sx(0)) + '" height="' + (Y1 - Y0) + '" fill="#FFF1E6"/>' +
-        '<rect x="' + sx(24) + '" y="' + Y0 + '" width="' + (sx(30) - sx(24)) + '" height="' + (Y1 - Y0) + '" fill="#ECF0FF"/>' +
-        '<text x="' + sx(1.5) + '" y="' + (Y0 - 8) + '" text-anchor="middle" class="zl" fill="#B4470A">HOOK</text>' +
-        '<text x="' + sx(27) + '" y="' + (Y0 - 8) + '" text-anchor="middle" class="zl" fill="#1E40CC">CTA</text>';
-      [0, 25, 50, 75, 100].forEach(function (v) { g += '<line x1="' + X0 + '" x2="' + X1 + '" y1="' + sy(v) + '" y2="' + sy(v) + '" stroke="#E8E6E1"' + (v ? ' stroke-dasharray="3 4"' : "") + '/><text x="' + (X0 - 6) + '" y="' + (sy(v) + 4) + '" text-anchor="end" class="ax">' + v + "%</text>"; });
-      [0, 5, 10, 15, 20, 25, 30].forEach(function (s) { g += '<text x="' + sx(s) + '" y="' + (Y1 + 18) + '" text-anchor="middle" class="ax">' + s + " s</text>"; });
-      CR.forEach(function (c, i) { if (i !== sel) g += '<path d="' + mono(c.c) + '" fill="none" stroke="' + c.col + '" stroke-opacity=".3" stroke-width="2"/>'; });
-      g += '<path class="sel" pathLength="1" d="' + mono(r.c) + '" fill="none" stroke="' + r.col + '" stroke-width="3.5" stroke-linecap="round"/>';
-      [[3, r.hook], [15, at(r.c, 15)]].forEach(function (p) { g += '<circle cx="' + sx(p[0]) + '" cy="' + sy(p[1]) + '" r="4.5" fill="#fff" stroke="' + r.col + '" stroke-width="2.5"/>'; });
-      g += '<text x="' + (sx(3) + 9) + '" y="' + (sy(r.hook) - 9) + '" class="vl" fill="' + RCD[sel] + '">' + nf(r.hook, 0, loc) + "%</text>";
-      g += '<line class="gd" x1="0" x2="0" y1="' + Y0 + '" y2="' + Y1 + '" stroke="#111827" stroke-opacity=".35" visibility="hidden"/>';
-      host.innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" width="' + W + '" height="' + H + '" aria-hidden="true">' + g + "</svg>";
-      var svg = host.firstChild, gd = svg.querySelector(".gd"), tip = box.querySelector(".tip");
-      tip.classList.remove("on");
-      host.setAttribute("aria-label", en ? "Retention curve of the three creatives, second" : "Curva de retenção dos três criativos, segundo");
-      function say(s) {
-        retS = s; host.setAttribute("aria-valuenow", s);
-        host.setAttribute("aria-valuetext", (isEn() ? "Second " : "Segundo ") + nf(s, s % 1 ? 1 : 0, loc) + ". " + CR.map(function (c) { return c.k + ": " + nf(at(c.c, s), 1, loc) + "%"; }).join(", "));
-      }
-      say(retS);
-      function move(e) {
-        var rc = svg.getBoundingClientRect(), x = (e.clientX - rc.left) * (W / rc.width);
-        show(Math.round(Math.max(0, Math.min(30, (x - X0) / (X1 - X0) * 30)) * 2) / 2);
-      }
-      function show(s) {
-        var rc = svg.getBoundingClientRect(), X = sx(s); say(s);
-        gd.setAttribute("x1", X); gd.setAttribute("x2", X); gd.setAttribute("visibility", "visible");
-        var lc = isEn() ? "en-US" : "pt-BR";
-        tip.innerHTML = "<b>" + (isEn() ? "Second " : "Segundo ") + nf(s, s % 1 ? 1 : 0, lc) + "</b><br>" + CR.map(function (c) { return '<i style="background:' + c.col + '"></i>' + c.k + ": " + nf(at(c.c, s), 1, lc) + "%"; }).join("<br>");
-        var pr = host.parentNode.getBoundingClientRect(), top = Math.max.apply(null, CR.map(function (c) { return at(c.c, s); }));
-        tip.style.left = Math.max(64, Math.min(pr.width - 64, rc.left - pr.left + X * rc.width / W)) + "px";
-        tip.style.top = Math.max(84, rc.top - pr.top + sy(top) * rc.height / H - 10) + "px";
-        tip.classList.add("on");
-      }
-      svg.addEventListener("pointermove", move); svg.addEventListener("pointerdown", move);
-      function hide() { gd.setAttribute("visibility", "hidden"); tip.classList.remove("on"); }
-      svg.addEventListener("pointerleave", hide);
-      host.onfocus = function () { if (host.matches(":focus-visible")) show(retS); };
-      host.onblur = hide;
-      host.onkeydown = function (e) {
-        var to = { ArrowRight: retS + 1, ArrowUp: retS + 1, ArrowLeft: retS - 1, ArrowDown: retS - 1, PageUp: retS + 5, PageDown: retS - 5, Home: 0, End: 30 }[e.key];
-        if (to === undefined) return;
-        e.preventDefault(); show(Math.max(0, Math.min(30, to)));
-      };
-      /* tabela que rola de lado no celular: precisa receber foco para rolar pelo teclado */
-      var sc = box.querySelector(".cmp .scroll");
-      if (sc.scrollWidth > sc.clientWidth) { sc.tabIndex = 0; sc.setAttribute("role", "region"); sc.setAttribute("aria-label", en ? "Metrics table" : "Tabela de métricas"); }
-      else ["tabindex", "role", "aria-label"].forEach(function (a) { sc.removeAttribute(a); });
-    }
-    box.addEventListener("click", function (e) { var b = e.target.closest("[data-cr]"); if (!b) return; sel = +b.getAttribute("data-cr"); render(); box.querySelector('[data-cr="' + sel + '"]').focus({ preventScroll: true }); });
-    var rt = 0; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(drawRet, 150); });
-    window.dashLang = drawRet;
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-sp]"); if (!b) return;
+      sel = +b.dataset.sp; render(); box.querySelector('[data-sp="' + sel + '"]').focus();
+    });
     render();
   })();
 
@@ -2274,7 +2142,6 @@ function renderIcons() {
     if (chosen) { try { localStorage.setItem("va-lang-choice", l); } catch (e) {} }
     labels();
     if (window.reelLang) window.reelLang(l);
-    if (window.dashLang) window.dashLang();
     if (window.cpLang) window.cpLang();
   }
   var saved = null;
@@ -2294,7 +2161,7 @@ function renderIcons() {
     { k: "webinars", x: 2700, col: "green", si: "sprout", s: ["Nutrir", "Nurture"], sn: ["Webinars", "Webinars"], n: ["Webinars que se organizam sozinhos", "Webinars that set themselves up"] },
     { k: "copiloto", x: 4300, col: "blue", si: "handshake", s: ["Converter", "Convert"], sn: ["Copiloto de vendas", "Sales copilot"], n: ["Copiloto de demo para vendas", "A demo copilot for sales"] },
     { k: "napista", x: 5900, col: "violet", si: "heart-handshake", s: ["Reter", "Retain"], sn: ["Na Pista", "Na Pista"], n: ["Na Pista: treino que parece jogo", "Na Pista: training that plays like a game"] },
-    { k: "medir", x: 7500, col: "ink", si: "chart-line", s: ["Medir", "Measure"], sn: ["Painel de criativos", "Creative dashboard"], n: ["Qual criativo você escalaria?", "Which creative would you scale?"] }
+    { k: "medir", x: 7500, col: "ink", si: "chart-line", s: ["Medir", "Measure"], sn: ["Relatório de anúncios", "Ads report"], n: ["Qual criativo você escalaria?", "Which creative would you scale?"] }
   ];
   var GEND = 9000, GFONT = "Figtree, system-ui, -apple-system, 'Segoe UI', sans-serif";
   var G = { on: false, started: false, x: 0, v: 0, hold: false, done: {}, leads: 0, busy: false, raf: 0, last: 0, t: 0, puffs: [], pops: [], dots: [], w: 0, h: 0, ctx: null, cv: null, zi: -1, cur: null, hintOff: false, pt: 0 };
@@ -2677,7 +2544,7 @@ function renderIcons() {
             el.querySelector(".gs-task").innerHTML = ico("funnel") + T("Agora o funil inteiro: o que cada lead virou depois do clique.", "Now the full funnel: what each lead became after the click."); renderIcons();
             say.className = "me-say " + ["mid", "no", "ok"][i]; say.innerHTML = T(ME[i].say[0], ME[i].say[1]);
             setTimeout(function () {
-              gWin("<p>" + T("É assim que eu leio um criativo: hook, retenção, CTA, qualificação e CAC contra LTV no mesmo painel, juntando mídia, YouTube e CRM. Clique barato não paga a conta.", "That's how I read a creative: hook, retention, CTA, lead quality and CAC vs LTV in one dashboard, joining ads, YouTube and CRM. Cheap clicks don't pay the bills.") + "</p>" +
+              gWin("<p>" + T("Clique barato não paga a conta. Por isso montei um agente que a cada sprint cruza anúncios e CRM e traz insights e próximos passos.", "Cheap clicks don't pay the bills. That's why I built an agent that joins ads and CRM data every sprint and brings insights and next steps.") + "</p>" +
                 kpis([["3 s", "o hook: quantos param de rolar", "the hook: who stops scrolling"], ["MQL → SQL", "se era a pessoa certa", "whether it was the right person"], ["3:1", "LTV:CAC mínimo para escalar", "minimum LTV:CAC to scale"]]), st);
             }, 700);
           });
@@ -2685,7 +2552,7 @@ function renderIcons() {
       }
     }
   };
-  /* parada Medir: os mesmos números fictícios do painel da página #medir */
+  /* parada Medir: três criativos com números fictícios */
   var ME = [
     { k: "A", col: "#F26A1B", n: ["Abre com a dor", "Opens with the pain"], ctr: 1.1, cpl: 63, m2s: 38, csql: 273, ltv: 3.3,
       say: ["Bom palpite: o melhor hook e um funil saudável. Mas o C traz o cliente mais barato.", "Good call: best hook and a healthy funnel. But C brings in the cheapest customer."] },
