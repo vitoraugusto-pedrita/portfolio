@@ -71,5 +71,27 @@
     "gsc_impressoes": 1,
     "gsc_ctr": 0,
     "gsc_posicao": 9
+  },
+  {
+    "data": "2026-12-28T11:37:59+00:00",
+    "rodada": "2026-12-28",
+    "commit": "66e35af",
+    "agente": "fc976ab",
+    "problemas_alta": 0,
+    "problemas_media": 0,
+    "problemas_baixa": 0,
+    "paginas_indexaveis": 16,
+    "urls_no_sitemap": 16,
+    "problemas_total": 0,
+    "lh_seo": 100,
+    "lh_performance": 85,
+    "lh_acessibilidade": 100,
+    "lh_boas_praticas": 100,
+    "lcp_s": 2.85,
+    "fcp_s": 2.85,
+    "gsc_cliques": 0,
+    "gsc_impressoes": 0,
+    "gsc_ctr": 0,
+    "gsc_posicao": null
   }
 ]
