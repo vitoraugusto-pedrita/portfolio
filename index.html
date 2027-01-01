@@ -1282,6 +1282,7 @@ function renderIcons() {
     return function () { off.forEach(function (el) { el.inert = false; }); };
   }
   function ico(name) { return '<i data-lucide="' + name + '"></i>'; }
+  function T(pt, en) { return '<span lang="pt">' + pt + '</span><span lang="en">' + en + "</span>"; }
 
   /* =====================================================================
      CENAS EM CANVAS (uma por projeto). draw(ctx, w, h, t, s) com t em segundos.

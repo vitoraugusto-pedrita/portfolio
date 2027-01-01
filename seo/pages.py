@@ -194,7 +194,6 @@ def make(src, lang, view, site, person, verification):
 
     # JavaScript: começa na view da página, troca de idioma mudando de endereço
     s = sub1(s, 'var h = location.hash.slice(1), home', 'var h = location.hash.slice(1) || window.VA_VIEW, home')
-    s = sub1(s, 'if (!location.hash && !seenMode)', 'if (!location.hash && !seenMode && !window.VA_VIEW)')
     s = sub1(s, 'setLang(saved === "pt" ? "pt" : "en");', 'setLang(window.VA_LANG);')
     s = sub1(s, 'b.addEventListener("click", function () { setLang(b.getAttribute("data-set-lang"), true); });',
              'b.addEventListener("click", function () { var l = b.getAttribute("data-set-lang"); '
